@@ -1,8 +1,8 @@
 {
   "app": "universal-polling",
   "appVersion": "0.1.0",
-  "generated": "2026-10-10",
-  "noticesCount": 24,
+  "generated": "2026-12-01",
+  "noticesCount": 26,
   "ships": [
     {
       "name": "@capacitor/*",
