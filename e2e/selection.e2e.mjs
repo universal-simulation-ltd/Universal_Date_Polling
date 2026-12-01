@@ -1,6 +1,7 @@
-// "Your polls": tick boxes, Select all, then Delete selected / Clear — the
+// "Your polls": tick boxes, then Select all, Delete selected / Clear — the
 // suite's select-several bar (@unisim/sdk SelectionBar), driven in a real
-// browser.
+// browser. Select all only shows once a row is ticked (SDK 0.256.0, James's
+// 2026-11-30 global rule).
 //
 // What it has to get right: the boxes start unticked, Select all covers only
 // the rows on screen (expired ones only while they are shown), the confirm
@@ -88,16 +89,17 @@ try {
   const delSelected = page.getByRole('button', { name: 'Delete selected' })
   const clear = page.getByRole('button', { name: 'Clear' })
 
-  console.log('Starts quiet: boxes unticked, only Select all')
+  console.log('Starts quiet: boxes unticked, no Select all yet')
   check('a box per live row', (await box('Team lunch').count()) === 1 && (await box('Book club').count()) === 1)
   check('no box for a hidden expired row', (await box('Old offsite').count()) === 0)
   check('boxes start unticked', !(await box('Team lunch').isChecked()) && !(await box('Book club').isChecked()))
-  check('Select all is there', (await all.count()) === 1)
+  check('no Select all until a row is ticked', (await all.count()) === 0)
   check('no Delete selected yet', (await delSelected.count()) === 0)
 
   console.log('Tick one, then Select all, then Clear')
   await box('Book club').check()
   check('count shows 1 selected', (await page.getByText('1 selected').count()) === 1)
+  check('Select all appears once a row is ticked', (await all.count()) === 1)
   check('Delete selected appears', (await delSelected.count()) === 1)
   await all.check()
   check('Select all ticks both live rows', (await box('Team lunch').isChecked()) && (await box('Book club').isChecked()))
@@ -105,11 +107,13 @@ try {
   await clear.click()
   check('Clear unticks everything', !(await box('Team lunch').isChecked()) && !(await box('Book club').isChecked()))
   check('Delete selected gone again', (await delSelected.count()) === 0)
+  check('Select all gone again', (await all.count()) === 0)
 
   console.log('Expired rows join once shown')
   await page.getByRole('button', { name: /Show 1 expired/ }).click()
   check('the expired row gets a box', (await box('Old offsite').count()) === 1)
-  await page.getByRole('checkbox', { name: /Select all|selected/ }).first().check()
+  await box('Old offsite').check()
+  await all.check()
   check('Select all now covers 3', (await page.getByText('3 selected').count()) === 1)
 
   console.log('Delete selected: Cancel deletes nothing')
