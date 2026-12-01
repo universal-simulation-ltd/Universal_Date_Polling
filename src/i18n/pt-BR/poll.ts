@@ -54,9 +54,9 @@ const poll: Draft['poll'] = {
   'manage_done': 'Agora você pode gerenciar esta enquete neste navegador.',
   'manage_failed': 'Esse link expirou ou já foi usado. Peça um novo aqui embaixo.',
   'admin_failed_email': 'Você informou seu e-mail ao criar a enquete? Peça um link aqui embaixo.',
-  'on_device_elsewhere': "Este navegador tem o link de administração privado desta enquete, mas no momento ela é gerenciada em outro lugar, geralmente outro dispositivo que abriu o mesmo link.",
+  'on_device_elsewhere': "Este navegador tem o link de administração privado desta enquete, mas no momento não a gerencia, geralmente porque a sessão daqui terminou.",
   'on_device_manage_here': "Gerenciar aqui",
-  'on_device_failed': "O link de administração deste navegador não conseguiu recuperar a enquete. Talvez ela agora seja gerenciada por uma conta conectada.",
+  'on_device_failed': "O link de administração deste navegador não funcionou para esta enquete. Recarregue a página para tentar de novo ou abra o próprio link de administração.",
   'signed_in_as': 'Você entrou como {email}: {signout}',
   'sign_out': 'Sair',
 

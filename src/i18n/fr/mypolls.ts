@@ -32,7 +32,7 @@ const mypolls: Draft['mypolls'] = {
   'undo': 'Annuler',
 
   'on_device_title': 'Conservés sur cet appareil',
-  'on_device_note': "Ce navigateur conserve leur lien d’administration privé, mais ils sont gérés ailleurs pour l’instant : sur un autre appareil qui a ouvert le lien, ou dans une session terminée ici. Ouvrez-en un pour le gérer d’ici.",
+  'on_device_note': "Ce navigateur conserve leur lien d’administration privé, mais ne les gère pas pour l’instant, en général parce que sa session ici a pris fin. Ouvrez-en un pour le gérer d’ici.",
   'copy_admin': 'Copier le lien d’administration',
   'forget': 'Oublier',
 }

@@ -14,9 +14,12 @@
 //      on their own session and with no edit token.
 //   6. A poll whose admin link this device holds is listed under "Kept on this
 //      device" with no session, and Forget drops it.
-//   7. Opened without the link in a browser that holds it while another session
-//      hosts (another device opened the same link), the page says so and
-//      "Manage it here" takes it back with the stored token.
+//   7. Opened without the link in a browser that holds it while none of its
+//      sessions manages the poll (its session ended), the page says so and
+//      "Manage it here" claims it again with the stored token.
+//   8. A signed-in account owns the poll (platform 0358): the admin link still
+//      gives this session the host view, as a manager (get_poll's
+//      viewer_manager_id), and ownership does not move.
 //
 //   node e2e/adminlink.e2e.mjs
 
@@ -42,7 +45,7 @@ const json = (route, status, body) => route.fulfill({ status, contentType: 'appl
 
 /** The backend, at the network boundary. `adminLinks` decides whether the
  *  server has claim_poll yet. Anonymous sign-in answers with a session. */
-async function stubBackend(page, { adminLinks, holder = { current: poll() }, claims = [], responses = [] }) {
+async function stubBackend(page, { adminLinks, holder = { current: poll() }, claims = [], responses = [], ownedByAccount = false }) {
   await page.route('**/rest/v1/**', (route) => json(route, 200, []))
   await page.route('**/functions/v1/**', (route) => json(route, 200, { ok: true }))
   await page.route('**/auth/v1/**', (route) => json(route, 401, { message: 'no session' }))
@@ -61,7 +64,11 @@ async function stubBackend(page, { adminLinks, holder = { current: poll() }, cla
     const args = JSON.parse(route.request().postData() ?? '{}')
     claims.push(args)
     const ok = args.p_admin_token === TOKEN && args.p_poll_id === holder.current.id
-    if (ok) holder.current = { ...holder.current, host_user_id: ANON_ID }
+    // 0358: a guest-owned poll moves to the caller; an account-owned one stays
+    // put and the caller manages it alongside its owner.
+    if (ok) holder.current = ownedByAccount
+      ? { ...holder.current, viewer_manager_id: ANON_ID }
+      : { ...holder.current, host_user_id: ANON_ID }
     return json(route, 200, ok)
   })
 }
@@ -214,15 +221,46 @@ try {
       if (!localStorage.getItem('unipoll-admin-links')) localStorage.setItem('unipoll-admin-links', JSON.stringify({ adm1234567: t }))
     }, TOKEN)
     await page.goto(`${base}/p/adm1234567`, { waitUntil: 'networkidle' })
-    await page.getByText('being managed from somewhere else').waitFor({ timeout: 8000 }).catch(() => {})
+    await page.getByText("isn't managing the poll just now").waitFor({ timeout: 8000 }).catch(() => {})
     const before = await text(page)
-    check('opened without the link, the page says another session manages it', before.includes('being managed from somewhere else'), before.slice(0, 600))
+    check('opened without the link, the page says this browser is not managing it', before.includes("isn't managing the poll just now"), before.slice(0, 600))
     check('and claims nothing by itself', claims.length === 0, JSON.stringify(claims))
     await page.getByRole('button', { name: 'Manage it here' }).click()
     await page.getByText('Your private admin link').waitFor({ timeout: 8000 }).catch(() => {})
     check('Manage it here claims with the stored token', claims.length === 1 && claims[0].p_admin_token === TOKEN, JSON.stringify(claims))
     const after = await text(page)
-    check('and the host view appears', after.includes('Your private admin link') && !after.includes('being managed from somewhere else'), after.slice(0, 600))
+    check('and the host view appears', after.includes('Your private admin link') && !after.includes("isn't managing the poll just now"), after.slice(0, 600))
+    await page.close()
+  }
+
+  // 8. A signed-in account owns the poll: the link still manages it, as a co-manager
+  {
+    const page = await browser.newPage()
+    const claims = []
+    const holder = { current: poll({ host_user_id: 'signed-in-account' }) }
+    const responses = [
+      { id: 'r1', poll_id: 'adm1234567', name: 'Sam', availability: { 'slot-a': 'yes' }, created_at: '2026-06-02T09:00:00Z', claimed: true },
+    ]
+    const confirms = []
+    await stubBackend(page, { adminLinks: true, holder, claims, responses, ownedByAccount: true })
+    await page.route('**/rest/v1/polls*', (route) => {
+      if (route.request().method() !== 'PATCH') return route.fallback()
+      confirms.push({ body: JSON.parse(route.request().postData() ?? '{}'), auth: route.request().headers().authorization ?? '' })
+      return route.fulfill({ status: 204, body: '' })
+    })
+    await page.goto(`${base}/p/adm1234567#admin=${TOKEN}`, { waitUntil: 'networkidle' })
+    await page.getByText('Your private admin link').waitFor({ timeout: 8000 }).catch(() => {})
+    const body = await text(page)
+    check('the link still claims an account-owned poll', claims.length === 1 && claims[0].p_admin_token === TOKEN, JSON.stringify(claims))
+    check('the host view appears for the link holder', body.includes('Your private admin link'), body.slice(0, 600))
+    check('without the old dead-end message', !body.includes("didn't work") && !body.includes('signed-in account'), body.slice(0, 600))
+    check('and the account still owns it', holder.current.host_user_id === 'signed-in-account')
+    await page.getByRole('button', { name: /Confirm this time/ }).first().click()
+    await page.waitForTimeout(800)
+    const c = confirms[0]
+    let sub = null
+    try { sub = JSON.parse(Buffer.from((c?.auth ?? '').replace(/^Bearer /, '').split('.')[1], 'base64url').toString()).sub } catch { /* not a JWT */ }
+    check('the link holder confirms a time on its own session', !!c && c.body.final_slot_id === 'slot-a' && sub === ANON_ID, JSON.stringify(confirms))
     await page.close()
   }
 } finally {

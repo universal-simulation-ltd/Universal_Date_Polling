@@ -87,6 +87,11 @@ export interface Poll {
    *  before anyone has answered. Optional because rows read before 0173
    *  don't carry it. See `lib/editing.ts` for when it counts as abandoned. */
   editing_since?: string | null
+  /** Since platform 0358: the caller's uid when THIS session manages the poll
+   *  through its private admin link without owning it (a signed-in account
+   *  owns it, or another device took it over), else null. Asked on this app's
+   *  own client, so it names that client's session. Absent before 0358. */
+  viewer_manager_id?: string | null
   created_at: string
   expires_at: string | null
 }
@@ -130,4 +135,7 @@ export interface NewPoll {
  *  host's "3 replies so far" has to be a number computed server-side. */
 export interface MyPoll extends Omit<Poll, 'host_email'> {
   response_count: number
+  /** Since platform 0358: listed because the caller manages it through its
+   *  private admin link, while someone else owns it. Absent before 0358. */
+  managed_by_link?: boolean
 }

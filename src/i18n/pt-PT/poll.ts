@@ -54,9 +54,9 @@ const poll: Draft['poll'] = {
   'manage_done': 'Já pode gerir esta sondagem a partir deste navegador.',
   'manage_failed': 'Essa ligação expirou ou já foi usada. Peça uma nova aqui em baixo.',
   'admin_failed_email': 'Indicou o seu e-mail ao criar a sondagem? Peça uma ligação aqui em baixo.',
-  'on_device_elsewhere': "Este navegador tem a ligação de administração privada desta sondagem, mas neste momento ela é gerida noutro lado, normalmente noutro dispositivo que abriu a mesma ligação.",
+  'on_device_elsewhere': "Este navegador tem a ligação de administração privada desta sondagem, mas neste momento não a gere, normalmente porque a sessão daqui terminou.",
   'on_device_manage_here': "Gerir aqui",
-  'on_device_failed': "A ligação de administração deste navegador não conseguiu recuperar a sondagem. Talvez agora seja gerida a partir de uma conta com sessão iniciada.",
+  'on_device_failed': "A ligação de administração deste navegador não funcionou para esta sondagem. Recarregue a página para tentar de novo ou abra a própria ligação de administração.",
   'signed_in_as': 'Sessão iniciada como {email} — {signout}',
   'sign_out': 'Terminar sessão',
 

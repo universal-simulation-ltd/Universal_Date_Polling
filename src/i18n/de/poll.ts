@@ -54,9 +54,9 @@ const poll: Draft['poll'] = {
   'manage_done': 'Du kannst diese Umfrage jetzt in diesem Browser verwalten.',
   'manage_failed': 'Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere unten einen neuen an.',
   'admin_failed_email': 'Hast du beim Erstellen der Umfrage deine E-Mail-Adresse angegeben? Fordere unten einen Link an.',
-  'on_device_elsewhere': "Dieser Browser hat den privaten Verwaltungslink dieser Umfrage, aber sie wird gerade woanders verwaltet – meist auf einem anderen Gerät, das denselben Link geöffnet hat.",
+  'on_device_elsewhere': "Dieser Browser hat den privaten Verwaltungslink dieser Umfrage, verwaltet sie aber gerade nicht – meist, weil die Sitzung hier beendet wurde.",
   'on_device_manage_here': "Hier verwalten",
-  'on_device_failed': "Mit dem Verwaltungslink dieses Browsers ließ sich die Umfrage nicht zurückholen. Sie wird jetzt vielleicht über ein angemeldetes Konto verwaltet.",
+  'on_device_failed': "Der Verwaltungslink dieses Browsers hat bei dieser Umfrage nicht funktioniert. Lade die Seite neu, um es noch einmal zu versuchen, oder öffne den Verwaltungslink selbst.",
   'signed_in_as': 'Angemeldet als {email} – {signout}',
   'sign_out': 'Abmelden',
 

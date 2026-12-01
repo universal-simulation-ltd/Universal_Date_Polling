@@ -54,9 +54,9 @@ const poll: Draft['poll'] = {
   'manage_done': 'Bu anketi artık bu tarayıcıdan yönetebilirsiniz.',
   'manage_failed': 'Bu bağlantının süresi dolmuş ya da zaten kullanılmış. Aşağıdan yenisini isteyin.',
   'admin_failed_email': 'Anketi oluştururken e-postanızı verdiniz mi? Aşağıdan bir bağlantı isteyin.',
-  'on_device_elsewhere': "Bu tarayıcıda bu anketin özel yönetici bağlantısı var, ancak anket şu anda başka bir yerden yönetiliyor; genellikle aynı bağlantıyı açan başka bir cihazdan.",
+  'on_device_elsewhere': "Bu tarayıcıda bu anketin özel yönetici bağlantısı var, ancak şu anda anketi yönetmiyor; genellikle buradaki oturum sona erdiği için.",
   'on_device_manage_here': "Burada yönet",
-  'on_device_failed': "Bu tarayıcının yönetici bağlantısı anketi geri alamadı. Anket artık oturum açılmış bir hesaptan yönetiliyor olabilir.",
+  'on_device_failed': "Bu tarayıcının yönetici bağlantısı bu ankette çalışmadı. Yeniden denemek için sayfayı yenileyin ya da yönetici bağlantısının kendisini açın.",
   'signed_in_as': '{email} olarak oturum açıldı — {signout}',
   'sign_out': 'Çıkış yap',
 

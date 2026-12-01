@@ -39,7 +39,7 @@ const mypolls: Draft['mypolls'] = {
   'undo': 'Deshacer',
 
   'on_device_title': 'Guardadas en este dispositivo',
-  'on_device_note': "Este navegador guarda su enlace de administración privado, pero ahora mismo se gestionan desde otro sitio: otro dispositivo que abrió el enlace o una sesión de aquí que terminó. Abre una para gestionarla desde aquí.",
+  'on_device_note': "Este navegador guarda su enlace de administración privado, pero ahora mismo no las gestiona, normalmente porque su sesión aquí terminó. Abre una para gestionarla desde aquí.",
   'copy_admin': 'Copiar enlace de administración',
   'forget': 'Olvidar',
 }

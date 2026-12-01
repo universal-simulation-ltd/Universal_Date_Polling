@@ -176,22 +176,42 @@ Three things are worth knowing about it:
   (`unipoll-admin-links`, never sent anywhere). "Your polls" lists the guest session's
   polls from the server; any poll whose admin link is held here but that the session
   no longer lists appears under **Kept on this device**, opening via its admin link
-  (which re-claims it), with Copy admin link and Forget. Two causes: this browser's
-  guest session ended (signing out of the suite clears it too), or another device
-  opened the same admin link, which moved the poll to that device's session. Two
-  guest devices can pass a poll back and forth this way indefinitely (checked live
-  2026-12-01); neither loses the ability to manage it, only one hosts at a time. A
-  poll that no longer exists is forgotten. Those rows have no tick box or Delete: the
-  host session is needed for that, and it returns on opening. The poll page, opened
-  WITHOUT the link in a browser that holds it, says the poll is managed elsewhere and
-  offers **Manage it here** (the same claim, with the stored token).
+  (which re-claims it), with Copy admin link and Forget. Since platform 0358 that
+  almost only means this browser's guest session ended (signing out of the suite
+  clears it too): opening the link anywhere else no longer takes the poll away from
+  here (see *Owner and managers* below). A poll that no longer exists is forgotten.
+  Those rows have no tick box or Delete: a managing session is needed for that, and it
+  returns on opening. The poll page, opened WITHOUT the link in a browser that holds
+  it while none of its sessions manages the poll, says so and offers **Manage it
+  here** (the same claim, with the stored token).
+- **Owner and managers (platform 0358, 2026-12-01): a poll's private admin link keeps
+  working even after a signed-in account claims the poll.** `polls.host_user_id`
+  is the one owner; `poll_managers` holds every other session that has proved the
+  admin token. `claim_poll`:
+  - owner is nobody or a guest → the caller becomes the owner, and the guest it moves
+    from becomes a manager (so the device that made the poll keeps managing it, even
+    when a signed-in account is what claimed it);
+  - owner is a real account → ownership never moves; the caller becomes a manager.
+    The poll stays in the owner's "Your polls", and the link holder cannot take it.
+
+  A manager can do everything the owner can on the poll page and in "Your polls"
+  (`list_my_polls` lists managed polls too, with `managed_by_link: true`): confirm a
+  time, remove answers, read respondent addresses, email respondents, cancel a
+  booking, delete the poll. A direct client update can never change `host_user_id`,
+  and a manager can't change `org_id`, `admin_token_hash` or `host_email` (trigger
+  `polls_protect_owner`). The app knows it manages from `get_poll`'s
+  `viewer_manager_id` (asked on this app's client; `hostClientFor` in `PollPage.tsx`
+  matches it against that client's uid). The owner's own calendar connection is
+  still the one a 1:1 booking writes to; a manager's "Add to my calendar" goes into
+  the manager's own connected calendar.
 - **Email:** the backend has no sender for the admin link itself (the server only
   holds its hash). `poll-manage-link` emails a one-time *manage* link to a
   confirmed-email host; that is the only email path, and nothing new was built.
 - **Existing signed-in hosts:** a Universal ID host still sees their polls (the suite
-  client in "Your polls"). `claim_poll` never moves a poll off a real account, so an
-  admin link cannot be minted for an account-owned poll; they reach it by signing in
-  (navbar / Tune this app) or the emailed manage link.
+  client in "Your polls"). `claim_poll` never moves a poll off a real account, and no
+  admin link is minted for a poll created while signed in; they reach it by signing
+  in (navbar / Tune this app) or the emailed manage link. A guest poll a signed-in
+  account later claimed keeps its admin link working for everyone who holds it.
 
 ## The host's own calendar (Phase 3)
 

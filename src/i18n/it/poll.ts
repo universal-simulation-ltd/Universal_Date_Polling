@@ -54,9 +54,9 @@ const poll: Draft['poll'] = {
   'manage_done': 'Ora puoi gestire questo sondaggio da questo browser.',
   'manage_failed': 'Questo link è scaduto o è già stato usato. Chiedine uno nuovo qui sotto.',
   'admin_failed_email': 'Hai dato la tua email quando hai creato il sondaggio? Chiedi un link qui sotto.',
-  'on_device_elsewhere': "Questo browser ha il link di amministrazione privato di questo sondaggio, ma al momento è gestito altrove, di solito da un altro dispositivo che ha aperto lo stesso link.",
+  'on_device_elsewhere': "Questo browser ha il link di amministrazione privato di questo sondaggio, ma al momento non lo gestisce, di solito perché la sessione qui è terminata.",
   'on_device_manage_here': "Gestiscilo qui",
-  'on_device_failed': "Il link di amministrazione di questo browser non è riuscito a riprendere il sondaggio. Forse ora è gestito da un account con accesso effettuato.",
+  'on_device_failed': "Il link di amministrazione di questo browser non ha funzionato per questo sondaggio. Ricarica la pagina per riprovare, oppure apri direttamente il link di amministrazione.",
   'signed_in_as': 'Accesso effettuato come {email} — {signout}',
   'sign_out': 'Esci',
 

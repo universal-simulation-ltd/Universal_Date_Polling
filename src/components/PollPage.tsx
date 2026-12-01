@@ -187,13 +187,15 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
     setAdminClaim('claiming')
     try {
       // The claim makes THIS app's session the host — an anonymous one if
-      // there is no session here yet. No email, no account.
+      // there is no session here yet. No email, no account. When a signed-in
+      // account owns the poll it stays theirs, and this session manages it
+      // alongside them (platform 0358).
       if (!(await currentUser())) await startGuestSession()
       const ok = await claimPoll(supabase, pollId, token)
       if (!ok) { setAdminClaim(from === 'device' ? 'device_failed' : 'failed'); return }
       rememberAdminToken(pollId, token)
-      // host_user_id has changed, so read the poll again; the session hook
-      // has picked up a new anonymous session by now.
+      // host_user_id (or viewer_manager_id) has changed, so read the poll
+      // again; the session hook has picked up a new anonymous session by now.
       const fresh = await getPollResilient(pollId)
       if (fresh) setPoll(fresh)
       setAdminClaim('done')
@@ -462,6 +464,10 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   function hostClientFor(p: Poll) {
     if (suiteUser?.id === p.host_user_id) return suiteClient
     if (otpUser && otpUser.id === p.host_user_id) return supabase
+    // Not the owner, but managing it through its private admin link (platform
+    // 0358): get_poll, asked on this app's client, names that session. Matched
+    // on the id so a stale answer can never outlive the session it was for.
+    if (otpUser && p.viewer_manager_id && otpUser.id === p.viewer_manager_id) return supabase
     return null
   }
 
@@ -688,13 +694,14 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   const editing = !isHost && hostIsEditing(poll)
   // Only the guest-OTP host gets a "signed in" indicator here — a suite user's
   // identity is already visible via the shared navbar's profile/avatar.
-  const isOtpHost = !!otpUser && otpUser.id === poll.host_user_id
+  const isOtpHost = !!otpUser && (otpUser.id === poll.host_user_id || otpUser.id === poll.viewer_manager_id)
   // The admin link of a poll created (or claimed) on this device, so the host
   // can copy it again. Read from this device only; never from the server.
   const myAdminToken = isHost ? storedAdminToken(poll.id) : null
-  // This browser holds the admin link but another session hosts the poll: most
-  // often another device opened the same link, which moved the poll there
-  // (claim_poll). Opened without the link, say so and offer to take it back
+  // This browser holds the admin link but none of its sessions manages the
+  // poll: the session that did has ended (cleared data, signed out), or
+  // another device took the poll before platform 0358 kept the old one on as
+  // a manager. Opened without the link, say so and offer to manage it here
   // rather than silently showing the guest view.
   const deviceToken = !isHost && !adminToken ? storedAdminToken(poll.id) : null
   const finalSlot = poll.final_slot_id ? slots.find((s) => s.id === poll.final_slot_id) ?? null : null

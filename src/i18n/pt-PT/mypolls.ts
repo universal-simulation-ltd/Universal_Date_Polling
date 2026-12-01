@@ -39,7 +39,7 @@ const mypolls: Draft['mypolls'] = {
   'undo': 'Anular',
 
   'on_device_title': 'Guardadas neste dispositivo',
-  'on_device_note': "Este navegador guarda a ligação de administração privada delas, mas neste momento são geridas noutro lado: noutro dispositivo que abriu a ligação ou numa sessão daqui que terminou. Abra uma para a gerir a partir daqui.",
+  'on_device_note': "Este navegador guarda a ligação de administração privada delas, mas neste momento não as gere, normalmente porque a sessão daqui terminou. Abra uma para a gerir a partir daqui.",
   'copy_admin': 'Copiar ligação de administração',
   'forget': 'Esquecer',
 }

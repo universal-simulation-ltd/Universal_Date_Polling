@@ -54,9 +54,9 @@ const poll: Draft['poll'] = {
   'manage_done': 'Ya puedes gestionar esta encuesta desde este navegador.',
   'manage_failed': 'Ese enlace ha caducado o ya se ha usado. Pide uno nuevo aquí abajo.',
   'admin_failed_email': '¿Diste tu correo al crear la encuesta? Pide un enlace aquí abajo.',
-  'on_device_elsewhere': "Este navegador tiene el enlace de administración privado de esta encuesta, pero ahora mismo se gestiona desde otro sitio, normalmente otro dispositivo que abrió el mismo enlace.",
+  'on_device_elsewhere': "Este navegador tiene el enlace de administración privado de esta encuesta, pero ahora mismo no la gestiona, normalmente porque su sesión aquí terminó.",
   'on_device_manage_here': "Gestionarla aquí",
-  'on_device_failed': "El enlace de administración de este navegador no pudo recuperar la encuesta. Puede que ahora se gestione desde una cuenta con sesión iniciada.",
+  'on_device_failed': "El enlace de administración de este navegador no funcionó con esta encuesta. Recarga la página para volver a intentarlo o abre el propio enlace de administración.",
   'signed_in_as': 'Has iniciado sesión como {email} · {signout}',
   'sign_out': 'Cerrar sesión',
 
