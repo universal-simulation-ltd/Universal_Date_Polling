@@ -39,7 +39,7 @@ const mypolls: Draft['mypolls'] = {
   'undo': 'Annulla',
 
   'on_device_title': 'Salvati su questo dispositivo',
-  'on_device_note': 'La tua sessione è terminata, quindi questi si aprono con il loro link di amministrazione privato. Aprine uno per gestirlo di nuovo.',
+  'on_device_note': "Questo browser conserva il loro link di amministrazione privato, ma al momento sono gestiti altrove: su un altro dispositivo che ha aperto il link o in una sessione qui terminata. Aprine uno per gestirlo da qui.",
   'copy_admin': 'Copia link di amministrazione',
   'forget': 'Dimentica',
 }

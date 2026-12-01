@@ -12,6 +12,11 @@
 //   4. A token that doesn't match leaves the visitor a guest and says so.
 //   5. The host can remove anybody's answer (platform 0284's delete_response),
 //      on their own session and with no edit token.
+//   6. A poll whose admin link this device holds is listed under "Kept on this
+//      device" with no session, and Forget drops it.
+//   7. Opened without the link in a browser that holds it while another session
+//      hosts (another device opened the same link), the page says so and
+//      "Manage it here" takes it back with the stored token.
 //
 //   node e2e/adminlink.e2e.mjs
 
@@ -196,6 +201,28 @@ try {
     await page.waitForTimeout(300)
     check('Forget takes it off the list and the device', !(await text(page)).includes('Kept on this device')
       && !(await page.evaluate(() => localStorage.getItem('unipoll-admin-links') ?? '').then((v) => v.includes('adm1234567'))))
+    await page.close()
+  }
+
+  // 7. Holding the link while another device hosts: the page says so, and takes it back
+  {
+    const page = await browser.newPage()
+    const claims = []
+    const holder = { current: poll() }
+    await stubBackend(page, { adminLinks: true, holder, claims })
+    await page.addInitScript((t) => {
+      if (!localStorage.getItem('unipoll-admin-links')) localStorage.setItem('unipoll-admin-links', JSON.stringify({ adm1234567: t }))
+    }, TOKEN)
+    await page.goto(`${base}/p/adm1234567`, { waitUntil: 'networkidle' })
+    await page.getByText('being managed from somewhere else').waitFor({ timeout: 8000 }).catch(() => {})
+    const before = await text(page)
+    check('opened without the link, the page says another session manages it', before.includes('being managed from somewhere else'), before.slice(0, 600))
+    check('and claims nothing by itself', claims.length === 0, JSON.stringify(claims))
+    await page.getByRole('button', { name: 'Manage it here' }).click()
+    await page.getByText('Your private admin link').waitFor({ timeout: 8000 }).catch(() => {})
+    check('Manage it here claims with the stored token', claims.length === 1 && claims[0].p_admin_token === TOKEN, JSON.stringify(claims))
+    const after = await text(page)
+    check('and the host view appears', after.includes('Your private admin link') && !after.includes('being managed from somewhere else'), after.slice(0, 600))
     await page.close()
   }
 } finally {

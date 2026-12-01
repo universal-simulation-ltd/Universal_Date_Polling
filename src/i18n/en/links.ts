@@ -7,7 +7,7 @@ export default {
   // The host's private admin link
   'admin_title': 'Your private admin link',
   'admin_body_email': "Keep this one to yourself. It opens the poll's admin page on any device where you've confirmed the same email address, so you can confirm a time, change the poll or delete it there.",
-  'admin_body_no_email': "Keep this one to yourself — anyone who has it can manage the poll: confirm a time, change it or delete it. Save it somewhere safe: it's the only way to manage the poll from another device, or here if this browser's data is cleared. If you lose it, nobody can change the poll.",
+  'admin_body_no_email': "Keep this one to yourself — anyone who has it can manage the poll: confirm a time, change it or delete it. Save it somewhere safe: it's the only way to manage the poll from another device, or here if this browser's data is cleared. If you lose it, nobody can change the poll. Only one device manages the poll at a time: opening the link on another device moves it there, and opening it here again brings it back.",
   'admin_field': 'Private admin link', // screen-reader label of the link field
   'share': 'Share', // the Share button beside Copy
 

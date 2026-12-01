@@ -5,7 +5,7 @@ import type { Draft } from '../en/index.ts'
 const links: Draft['links'] = {
   'admin_title': 'Votre lien d’administration privé',
   'admin_body_email': 'Gardez-le pour vous. Il ouvre la page d’administration du sondage sur tout appareil où vous avez confirmé la même adresse e-mail : vous pouvez y confirmer un horaire, modifier le sondage ou le supprimer.',
-  'admin_body_no_email': 'Gardez-le pour vous : toute personne qui l’a peut gérer le sondage, c’est-à-dire confirmer un horaire, le modifier ou le supprimer. Conservez-le en lieu sûr : c’est le seul moyen de gérer le sondage depuis un autre appareil, ou ici si les données de ce navigateur sont effacées. Si vous le perdez, plus personne ne pourra modifier le sondage.',
+  'admin_body_no_email': "Gardez-le pour vous : toute personne qui l’a peut gérer le sondage, c’est-à-dire confirmer un horaire, le modifier ou le supprimer. Conservez-le en lieu sûr : c’est le seul moyen de gérer le sondage depuis un autre appareil, ou ici si les données de ce navigateur sont effacées. Si vous le perdez, plus personne ne pourra modifier le sondage. Un seul appareil gère le sondage à la fois : ouvrir le lien sur un autre appareil l’y transfère, et l’ouvrir de nouveau ici le ramène.",
   'admin_field': 'Lien d’administration privé',
   'share': 'Partager',
   'edit_title': 'Votre lien de modification',

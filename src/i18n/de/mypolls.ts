@@ -39,7 +39,7 @@ const mypolls: Draft['mypolls'] = {
   'undo': 'Rückgängig',
 
   'on_device_title': 'Auf diesem Gerät gespeichert',
-  'on_device_note': 'Deine Sitzung ist beendet, daher öffnen sich diese mit ihrem privaten Verwaltungslink. Öffne eine, um sie wieder zu verwalten.',
+  'on_device_note': "Dieser Browser hat ihren privaten Verwaltungslink, aber sie werden gerade woanders verwaltet – auf einem anderen Gerät, das den Link geöffnet hat, oder in einer beendeten Sitzung hier. Öffne eine, um sie von hier aus zu verwalten.",
   'copy_admin': 'Verwaltungslink kopieren',
   'forget': 'Vergessen',
 }

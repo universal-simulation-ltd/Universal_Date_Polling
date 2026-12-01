@@ -39,7 +39,7 @@ const mypolls: Draft['mypolls'] = {
   'undo': 'Geri al',
 
   'on_device_title': 'Bu cihazda saklananlar',
-  'on_device_note': 'Oturumunuz sona erdi; bu yüzden bunlar özel yönetici bağlantılarıyla açılır. Yeniden yönetmek için birini açın.',
+  'on_device_note': "Bu tarayıcıda özel yönetici bağlantıları var, ancak şu anda başka bir yerden yönetiliyorlar: bağlantıyı açan başka bir cihazdan veya burada sona eren bir oturumdan. Buradan yönetmek için birini açın.",
   'copy_admin': 'Yönetici bağlantısını kopyala',
   'forget': 'Unut',
 }

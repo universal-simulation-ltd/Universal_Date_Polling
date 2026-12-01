@@ -175,10 +175,16 @@ Three things are worth knowing about it:
 - **On this device:** `rememberAdminToken` keeps poll id + token in localStorage
   (`unipoll-admin-links`, never sent anywhere). "Your polls" lists the guest session's
   polls from the server; any poll whose admin link is held here but that the session
-  no longer lists (signed out of the suite clears the guest session too) appears under
-  **Kept on this device**, opening via its admin link (which re-claims it), with Copy
-  admin link and Forget. A poll that no longer exists is forgotten. Those rows have no
-  tick box or Delete: the host session is needed for that, and it returns on opening.
+  no longer lists appears under **Kept on this device**, opening via its admin link
+  (which re-claims it), with Copy admin link and Forget. Two causes: this browser's
+  guest session ended (signing out of the suite clears it too), or another device
+  opened the same admin link, which moved the poll to that device's session. Two
+  guest devices can pass a poll back and forth this way indefinitely (checked live
+  2026-12-01); neither loses the ability to manage it, only one hosts at a time. A
+  poll that no longer exists is forgotten. Those rows have no tick box or Delete: the
+  host session is needed for that, and it returns on opening. The poll page, opened
+  WITHOUT the link in a browser that holds it, says the poll is managed elsewhere and
+  offers **Manage it here** (the same claim, with the stored token).
 - **Email:** the backend has no sender for the admin link itself (the server only
   holds its hash). `poll-manage-link` emails a one-time *manage* link to a
   confirmed-email host; that is the only email path, and nothing new was built.

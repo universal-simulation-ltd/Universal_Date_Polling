@@ -159,7 +159,7 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   // of the address bar (so it is not left on screen, in a screenshot or in a
   // link copied from there), then swap it for host rights with claim_poll.
   const [adminToken] = useState(() => adminTokenFromHash(window.location.hash))
-  const [adminClaim, setAdminClaim] = useState<'idle' | 'claiming' | 'done' | 'failed' | 'unsupported'>('idle')
+  const [adminClaim, setAdminClaim] = useState<'idle' | 'claiming' | 'done' | 'failed' | 'device_failed' | 'unsupported'>('idle')
   const claimStarted = useRef(false)
   useEffect(() => {
     if (!adminToken) return
@@ -176,30 +176,32 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
       setAdminClaim('done')
       return
     }
-    // Not cancelled by a re-render: signing in anonymously changes `otpUser`
-    // mid-claim, and the claim must still finish. `claimStarted` stops a second.
-    setAdminClaim('claiming')
-    void (async () => {
-      try {
-        // The claim makes THIS app's session the host — an anonymous one if
-        // there is no session here yet. No email, no account.
-        if (!(await currentUser())) await startGuestSession()
-        const ok = await claimPoll(supabase, poll.id, adminToken)
-        if (!ok) { setAdminClaim('failed'); return }
-        rememberAdminToken(poll.id, adminToken)
-        // host_user_id has changed, so read the poll again; the session hook
-        // has picked up a new anonymous session by now.
-        const fresh = await getPollResilient(poll.id)
-        if (fresh) setPoll(fresh)
-        setAdminClaim('done')
-      } catch (e) {
-        const code = (e as { code?: string } | null)?.code
-        setAdminClaim(code === 'PGRST202' || code === '42883' ? 'unsupported' : 'failed')
-      }
-    })()
+    void claimWith(poll.id, adminToken)
     // hostClientFor reads suiteUser/otpUser; claimStarted guards re-entry.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [adminToken, poll?.id, otpUser, suiteUser?.id])
+
+  // Swap an admin token for host rights. Not cancelled by a re-render: signing
+  // in anonymously changes `otpUser` mid-claim, and the claim must still finish.
+  async function claimWith(pollId: string, token: string, from: 'link' | 'device' = 'link') {
+    setAdminClaim('claiming')
+    try {
+      // The claim makes THIS app's session the host — an anonymous one if
+      // there is no session here yet. No email, no account.
+      if (!(await currentUser())) await startGuestSession()
+      const ok = await claimPoll(supabase, pollId, token)
+      if (!ok) { setAdminClaim(from === 'device' ? 'device_failed' : 'failed'); return }
+      rememberAdminToken(pollId, token)
+      // host_user_id has changed, so read the poll again; the session hook
+      // has picked up a new anonymous session by now.
+      const fresh = await getPollResilient(pollId)
+      if (fresh) setPoll(fresh)
+      setAdminClaim('done')
+    } catch (e) {
+      const code = (e as { code?: string } | null)?.code
+      setAdminClaim(code === 'PGRST202' || code === '42883' ? 'unsupported' : from === 'device' ? 'device_failed' : 'failed')
+    }
+  }
 
   // ---- An emailed manage link (lib/manageLink.ts) ---------------------------
   // Opened as /p/<id>#manage=<token>: out of the address bar at once, then
@@ -690,6 +692,11 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   // The admin link of a poll created (or claimed) on this device, so the host
   // can copy it again. Read from this device only; never from the server.
   const myAdminToken = isHost ? storedAdminToken(poll.id) : null
+  // This browser holds the admin link but another session hosts the poll: most
+  // often another device opened the same link, which moved the poll there
+  // (claim_poll). Opened without the link, say so and offer to take it back
+  // rather than silently showing the guest view.
+  const deviceToken = !isHost && !adminToken ? storedAdminToken(poll.id) : null
   const finalSlot = poll.final_slot_id ? slots.find((s) => s.id === poll.final_slot_id) ?? null : null
   // Everyone free at the confirmed time (calendar guests), and everyone who left
   // an address at all ("Copy email" — the same people "Email respondents"
@@ -786,6 +793,16 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
 
       {adminClaim === 'claiming' && (
         <p role="status" className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">{t('poll.admin_checking')}</p>
+      )}
+      {deviceToken && (adminClaim === 'idle' || adminClaim === 'device_failed') && (
+        <div role="status" className="mt-4 rounded-lg bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-800 px-4 py-3 text-sm">
+          {adminClaim === 'device_failed' ? t('poll.on_device_failed') : t('poll.on_device_elsewhere')}
+          {adminClaim === 'idle' && (
+            <button type="button" onClick={() => void claimWith(poll.id, deviceToken, 'device')} className="u-btn u-btn--sm mt-2 block">
+              {t('poll.on_device_manage_here')}
+            </button>
+          )}
+        </div>
       )}
       {(adminClaim === 'failed' || adminClaim === 'unsupported') && (
         <div role="status" className="mt-4 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 ring-1 ring-amber-200 dark:ring-amber-900 px-4 py-3 text-sm">

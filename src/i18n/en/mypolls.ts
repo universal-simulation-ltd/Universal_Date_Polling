@@ -41,9 +41,10 @@ export default {
   'deleted': 'Deleted “{title}”.', // the Undo toast after a swipe deletes a poll
   'undo': 'Undo', // the toast's button
 
-  // Polls kept on this device (their private admin link is stored here) that this session no longer hosts
+  // Polls whose private admin link this browser holds but which another session hosts: another device opened the
+  // same link (it moves the poll there), or this browser's own guest session ended
   'on_device_title': 'Kept on this device',
-  'on_device_note': 'Your session ended, so these open with their private admin link. Open one to manage it again.',
+  'on_device_note': "This browser holds their private admin link, but they're managed somewhere else just now — on another device that opened the link, or in a session here that has ended. Open one to manage it from here.",
   'copy_admin': 'Copy admin link',
   'forget': 'Forget',
 }

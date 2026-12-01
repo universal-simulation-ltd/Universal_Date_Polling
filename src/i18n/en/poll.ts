@@ -56,6 +56,10 @@ export default {
   'manage_done': 'You can manage this poll from this browser now.',
   'manage_failed': 'That link has expired or has already been used. Ask for a new one below.',
   'admin_failed_email': 'Gave your email when you made the poll? Ask for a link to it below.', // under admin_failed; "below" is the manage_summary fold-out
+  // The poll page, opened without the admin link in a browser that holds it while another session hosts the poll
+  'on_device_elsewhere': "This browser has this poll's private admin link, but the poll is being managed from somewhere else just now — usually another device that opened the same link.",
+  'on_device_manage_here': "Manage it here", // the button under on_device_elsewhere
+  'on_device_failed': "This browser's admin link couldn't take the poll back. It may now be managed from a signed-in account.",
   'signed_in_as': 'Signed in as {email} — {signout}', // {signout} is the "Sign out" button
   'sign_out': 'Sign out',
 
