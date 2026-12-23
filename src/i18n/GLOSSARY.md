@@ -93,8 +93,10 @@ Spanish, **tu** in Italian, **du** (lower case) in German, **você** (usually
 implied) in pt-BR, the infinitive/impersonal in pt-PT (avoid *tu* and *você*),
 and Turkish neutral polite (*-in/-ın* imperatives; buttons the bare verb stem).
 
-The knowledge base was written formally in German (*Sie*) and Spanish
-(*usted*). Keep each knowledge-base file in its own register; the UI labels it
+The knowledge base uses the same register as the app in German (*du*) and
+Spanish (*tú*): it was formal until 2026-12-23, and
+`src/i18n/informalAddress.test.ts` now fails on *Sie* or *usted*. In the other
+languages, keep each knowledge-base file in its own register. The UI labels it
 quotes in bold match the app's labels word for word.
 
 ## Style

@@ -4,7 +4,7 @@ const articles: Article[] = [
   {
     id: 'how-date-polls-work',
     title: 'Cómo funciona una encuesta de fechas',
-    summary: 'Proponga algunas opciones, comparta un solo enlace y deje que la mejor salga a la luz.',
+    summary: 'Propón algunas opciones, comparte un solo enlace y deja que la mejor salga a la luz.',
     group: 'Lo básico',
     body: `Encontrar por correo una fecha que le venga bien a un grupo suele acabar en una larga cadena de «El martes puedo, pero no por la mañana». Una encuesta de fechas sustituye esa cadena por una sola página que todos pueden rellenar.
 
@@ -25,11 +25,11 @@ Nadie necesita una cuenta para responder. El organizador tampoco: sin iniciar se
 
 ## Consejos para una buena encuesta
 
-- Ofrezca suficientes opciones para que haya una elección real, pero no tantas que responder se haga pesado. Entre cuatro y ocho suele funcionar bien.
-- Use «si es necesario» con sinceridad. Le indica al organizador que una hora es posible pero no ideal, lo que le ayuda a desempatar.
-- Ponga a la encuesta un título claro. Es lo primero que se ve al abrir el enlace.
-- Si pregunta a personas de distintos países, revise la zona horaria antes de compartir (consulte «Las zonas horarias, explicadas»).
-- Cuando confirme una hora, el formulario de respuesta se pliega, para que nadie se quede dudando de si seguir votando.`,
+- Ofrece suficientes opciones para que haya una elección real, pero no tantas que responder se haga pesado. Entre cuatro y ocho suele funcionar bien.
+- Usa «si es necesario» con sinceridad. Le indica al organizador que una hora es posible pero no ideal, lo que le ayuda a desempatar.
+- Pon a la encuesta un título claro. Es lo primero que se ve al abrir el enlace.
+- Si preguntas a personas de distintos países, revisa la zona horaria antes de compartir (consulta «Las zonas horarias, explicadas»).
+- Cuando confirmes una hora, el formulario de respuesta se pliega, para que nadie se quede dudando de si seguir votando.`,
   },
   {
     id: 'time-zones-explained',
@@ -48,68 +48,68 @@ El desfase por sí solo no basta, porque muchos lugares cambian la hora en veran
 
 - Cada encuesta tiene una sola zona horaria. Empieza siendo la del organizador, que puede cambiarla por cualquier otra.
 - Las opciones se escriben en la hora local de esa zona. «10:00 del 3 de marzo, Europe/Madrid» siempre es el mismo momento, aunque entre medias empiece el horario de verano.
-- La página de la encuesta indica en qué zona está. Si su dispositivo está en otra zona, un botón le permite ver todas las horas en la suya, y también puede elegir cualquier otra zona o volver a la de la encuesta.
-- Cambiar la zona en la que ve las horas solo cambia cómo se muestran. Los momentos en sí no se mueven, así que todos responden sobre los mismos instantes.
+- La página de la encuesta indica en qué zona está. Si tu dispositivo está en otra zona, un botón te permite ver todas las horas en la tuya, y también puedes elegir cualquier otra zona o volver a la de la encuesta.
+- Cambiar la zona en la que ves las horas solo cambia cómo se muestran. Los momentos en sí no se mueven, así que todos responden sobre los mismos instantes.
 - Las opciones de día completo son solo fechas, así que no se convierten.
-- Cuando añade una hora a su calendario, el evento queda en el momento exacto acordado, de modo que su calendario lo muestra en su hora local.
+- Cuando añades una hora a tu calendario, el evento queda en el momento exacto acordado, de modo que tu calendario lo muestra en tu hora local.
 
 ## Una trampa habitual
 
-Si crea una encuesta mientras viaja, su dispositivo puede estar en la zona del lugar que visita. Revise la zona de la encuesta antes de compartirla, para que «las 9:00» sean las 9:00 donde de verdad se celebra la reunión.`,
+Si creas una encuesta mientras viajas, tu dispositivo puede estar en la zona del lugar que visitas. Revisa la zona de la encuesta antes de compartirla, para que «las 9:00» sean las 9:00 donde de verdad se celebra la reunión.`,
   },
   {
     id: 'hosting-a-poll',
     title: 'Organizar una encuesta, del borrador a la hora confirmada',
-    summary: 'Crear, modificar, confirmar y volver a encontrar sus encuestas.',
+    summary: 'Crear, modificar, confirmar y volver a encontrar tus encuestas.',
     group: 'Cómo funciona',
     body: `## Crear una encuesta
 
-1. Ponga un título a la encuesta y elija entre horas o días completos.
-2. Añada sus opciones. Si ha conectado un calendario, las horas en las que ya está ocupado aparecen sombreadas, y **Sugerir horas** puede rellenar la encuesta con cuatro opciones de su tiempo libre: solo días laborables, entre las 10:00 y las 16:00 en la zona horaria de la encuesta, y como mucho una por la mañana y otra por la tarde en un mismo día.
-3. Inicie sesión con su Universal ID, o continúe sin él. Sin él, recibe un enlace de administración privado para gestionar la encuesta (vea más abajo), y su correo electrónico es opcional: añádalo y confírmelo con un código de un solo uso si quiere avisos de respuestas, una página de reserva o encontrar sus encuestas desde otro dispositivo.
-4. Comparta el enlace.
+1. Pon un título a la encuesta y elige entre horas o días completos.
+2. Añade tus opciones. Si has conectado un calendario, las horas en las que ya estás ocupado aparecen sombreadas, y **Sugerir horas** puede rellenar la encuesta con cuatro opciones de tu tiempo libre: solo días laborables, entre las 10:00 y las 16:00 en la zona horaria de la encuesta, y como mucho una por la mañana y otra por la tarde en un mismo día.
+3. Inicia sesión con tu Universal ID, o continúa sin él. Sin él, recibes un enlace de administración privado para gestionar la encuesta (mira más abajo), y tu correo electrónico es opcional: añádelo y confírmalo con un código de un solo uso si quieres avisos de respuestas, una página de reserva o encontrar tus encuestas desde otro dispositivo.
+4. Comparte el enlace.
 
 ## Cambiar de opinión
 
-Justo después de crear una encuesta puede volver a cambiar las horas, siempre que nadie haya respondido todavía. Mientras edita, a quien abra el enlace se le pide que vuelva en un momento, y no se aceptan respuestas hasta que guarde. Si deja una edición abierta diez minutos sin guardar, caduca por sí sola y la encuesta se vuelve a abrir.
+Justo después de crear una encuesta puedes volver a cambiar las horas, siempre que nadie haya respondido todavía. Mientras editas, a quien abra el enlace se le pide que vuelva en un momento, y no se aceptan respuestas hasta que guardes. Si dejas una edición abierta diez minutos sin guardar, caduca por sí sola y la encuesta se vuelve a abrir.
 
 ## Confirmar una hora
 
-Cuando tenga las respuestas, elija la opción ganadora con **Confirmar esta hora**. Solo el organizador puede hacerlo. Todo el que abra el enlace verá entonces un aviso «Hora confirmada» con la hora elegida. Puede cambiar o deshacer la elección más adelante.
+Cuando tengas las respuestas, elige la opción ganadora con **Confirmar esta hora**. Solo el organizador puede hacerlo. Todo el que abra el enlace verá entonces un aviso «Hora confirmada» con la hora elegida. Puedes cambiar o deshacer la elección más adelante.
 
-Desde ese aviso puede:
+Desde ese aviso puedes:
 
-- Enviar por correo la hora confirmada, con una invitación de calendario adjunta, a todos los que dejaron una dirección. Solo ocurre cuando usted hace clic, nunca de forma automática.
-- Usar **Copiar correo** para enviar el mensaje desde su propio correo, con los destinatarios, el asunto y el texto listos para copiar.
-- Añadir la hora a su propio calendario.
+- Enviar por correo la hora confirmada, con una invitación de calendario adjunta, a todos los que dejaron una dirección. Solo ocurre cuando tú haces clic, nunca de forma automática.
+- Usar **Copiar correo** para enviar el mensaje desde tu propio correo, con los destinatarios, el asunto y el texto listos para copiar.
+- Añadir la hora a tu propio calendario.
 
 ## Añadir a un calendario
 
-Cada resultado, y también el aviso de confirmación, tiene un botón **Añadir al calendario** con Google Calendar, Outlook o un archivo de calendario para aplicaciones como Calendario de Apple. El evento se prepara en su dispositivo.
+Cada resultado, y también el aviso de confirmación, tiene un botón **Añadir al calendario** con Google Calendar, Outlook o un archivo de calendario para aplicaciones como Calendario de Apple. El evento se prepara en tu dispositivo.
 
-## Su enlace de administración privado
+## Tu enlace de administración privado
 
-Si crea una encuesta sin iniciar sesión con su Universal ID, también recibe un enlace de administración privado. No lo comparta y guárdelo en un lugar seguro.
+Si creas una encuesta sin iniciar sesión con tu Universal ID, también recibes un enlace de administración privado. No lo compartas y guárdalo en un lugar seguro.
 
-- **Si no indicó un correo electrónico**, cualquiera que abra el enlace puede gestionar la encuesta: confirmar una hora, cambiarla o eliminarla. Es la única forma de gestionar la encuesta desde otro dispositivo. Abrirlo en otro dispositivo traslada allí la encuesta, así que el dispositivo que usaba antes deja de mostrarla hasta que vuelva a abrir el enlace en él.
-- **Si confirmó un correo electrónico**, la encuesta pertenece a esa dirección, no al enlace. El enlace solo funciona en un dispositivo donde haya confirmado la misma dirección.
+- **Si no indicaste un correo electrónico**, cualquiera que abra el enlace puede gestionar la encuesta: confirmar una hora, cambiarla o eliminarla. Es la única forma de gestionar la encuesta desde otro dispositivo. Abrirlo en otro dispositivo traslada allí la encuesta, así que el dispositivo que usabas antes deja de mostrarla hasta que vuelvas a abrir el enlace en él.
+- **Si confirmaste un correo electrónico**, la encuesta pertenece a esa dirección, no al enlace. El enlace solo funciona en un dispositivo donde hayas confirmado la misma dirección.
 
-Este dispositivo recuerda el enlace y, mientras gestione la encuesta, la página de la encuesta le permite volver a copiarlo. Nuestros servidores solo guardan una huella de un solo sentido (un hash), nunca el enlace en sí.
+Este dispositivo recuerda el enlace y, mientras gestione la encuesta, la página de la encuesta te permite volver a copiarlo. Nuestros servidores solo guardan una huella de un solo sentido (un hash), nunca el enlace en sí.
 
-## Volver a encontrar sus encuestas
+## Volver a encontrar tus encuestas
 
-En el dispositivo donde las creó, en un dispositivo donde abrió el enlace de administración de una encuesta, o siempre que haya iniciado sesión como organizador, la página de creación muestra sus encuestas activas, con cuántas personas han respondido, la hora confirmada si la hay y cuándo caduca cada enlace. Puede copiar un enlace, eliminar una encuesta o eliminar de una vez todas sus encuestas caducadas.`,
+En el dispositivo donde las creaste, en un dispositivo donde abriste el enlace de administración de una encuesta, o siempre que hayas iniciado sesión como organizador, la página de creación muestra tus encuestas activas, con cuántas personas han respondido, la hora confirmada si la hay y cuándo caduca cada enlace. Puedes copiar un enlace, eliminar una encuesta o eliminar de una vez todas tus encuestas caducadas.`,
   },
   {
     id: 'poll-options',
     title: 'Páginas de reserva, caducidad, avisos y calendarios',
     summary: 'Para qué sirve cada una de las opciones de «Opciones de esta encuesta».',
     group: 'Cómo funciona',
-    body: `Las opciones de la encuesta que está creando están en su menú de perfil, en **Ajustar esta app** → **Opciones de esta encuesta**. Solo se aplican a esa encuesta.
+    body: `Las opciones de la encuesta que estás creando están en tu menú de perfil, en **Ajustar esta app** → **Opciones de esta encuesta**. Solo se aplican a esa encuesta.
 
 ## Página de reserva («Solo nosotros dos»)
 
-Para una reunión a solas con una persona. En lugar de recoger la disponibilidad de todos, la persona a quien envía el enlace elige una de sus horas, introduce su nombre y su correo, y la cita queda reservada al momento. Usted no tiene que confirmar nada, y ambos reciben una invitación de calendario por correo. Si ha conectado un calendario que lo permita, la invitación puede salir de su propio calendario. Puede cancelar una reserva más tarde, y se avisa a la otra persona. Una página de reserva necesita su correo electrónico, porque es adonde se envían sus reservas.
+Para una reunión a solas con una persona. En lugar de recoger la disponibilidad de todos, la persona a quien envías el enlace elige una de tus horas, introduce su nombre y su correo, y la cita queda reservada al momento. Tú no tienes que confirmar nada, y cada uno recibe una invitación de calendario por correo. Si has conectado un calendario que lo permita, la invitación puede salir de tu propio calendario. Puedes cancelar una reserva más tarde, y se avisa a la otra persona. Una página de reserva necesita tu correo electrónico, porque es adonde se envían tus reservas.
 
 ## Validez del enlace
 
@@ -117,23 +117,23 @@ El enlace de una encuesta funciona durante 7, 30, 90 o 180 días. No existe a pr
 
 ## Avisos de respuesta
 
-Marque esta opción para recibir un correo cada vez que responda una persona nueva. Quien cambie una respuesta que ya había dado no genera otro correo. Los avisos no se ofrecen en una página de reserva, porque una reserva siempre le envía un correo de todos modos. Los avisos necesitan su correo electrónico.
+Marca esta opción para recibir un correo cada vez que responda una persona nueva. Quien cambie una respuesta que ya había dado no genera otro correo. Los avisos no se ofrecen en una página de reserva, porque una reserva siempre te envía un correo de todos modos. Los avisos necesitan tu correo electrónico.
 
-## Su calendario
+## Tu calendario
 
-Puede conectar un calendario de Google o de Microsoft. La aplicación lo usa entonces para sombrear las horas en las que ya está ocupado mientras prepara una encuesta, y para sugerir horas libres. Según el proveedor y el permiso que haya concedido, también puede mostrar los títulos de los eventos y añadir una hora confirmada a su calendario. Puede desconectarlo en cualquier momento, y al hacerlo se elimina la conexión guardada.
+Puedes conectar un calendario de Google o de Microsoft. La aplicación lo usa entonces para sombrear las horas en las que ya estás ocupado mientras preparas una encuesta, y para sugerir horas libres. Según el proveedor y el permiso que hayas concedido, también puede mostrar los títulos de los eventos y añadir una hora confirmada a tu calendario. Puedes desconectarlo en cualquier momento, y al hacerlo se elimina la conexión guardada.
 
 ## Zona horaria
 
-Cada encuesta tiene una sola zona horaria. Empieza siendo la suya y puede elegir cualquier otra. Consulte «Las zonas horarias, explicadas».
+Cada encuesta tiene una sola zona horaria. Empieza siendo la tuya y puedes elegir cualquier otra. Consulta «Las zonas horarias, explicadas».
 
 ## Además
 
-Puede añadir un lugar, como un enlace de videollamada o una sala, y elegir un color para la página de la encuesta. Si ha iniciado sesión con una organización, su logotipo puede aparecer en la página, o puede añadir el suyo.`,
+Puedes añadir un lugar, como un enlace de videollamada o una sala, y elegir un color para la página de la encuesta. Si has iniciado sesión con una organización, su logotipo puede aparecer en la página, o puedes añadir el tuyo.`,
   },
   {
     id: 'who-can-see-what',
-    title: 'Quién puede ver su encuesta y sus respuestas',
+    title: 'Quién puede ver tu encuesta y tus respuestas',
     summary: 'Qué ve cualquiera con el enlace, qué solo ve el organizador y qué queda en privado.',
     group: 'Privacidad y seguridad',
     body: `Una encuesta de fechas está pensada para compartirse por enlace, así que conviene saber exactamente qué muestra ese enlace.
@@ -144,7 +144,7 @@ Puede añadir un lugar, como un enlace de videollamada o una sala, y elegir un c
 - El nombre de cada participante y si marcó disponible, si es necesario o no disponible en cada opción.
 - La hora confirmada, cuando el organizador la haya elegido.
 
-Los enlaces de las encuestas tienen diez caracteres aleatorios, lo que los hace muy difíciles de adivinar. Pero cualquiera a quien reenvíe el enlace puede ver todo lo anterior, así que piense a quién se lo envía.
+Los enlaces de las encuestas tienen diez caracteres aleatorios, lo que los hace muy difíciles de adivinar. Pero cualquiera a quien reenvíes el enlace puede ver todo lo anterior, así que piensa a quién se lo envías.
 
 ## Solo el organizador puede ver
 
@@ -155,17 +155,17 @@ Los enlaces de las encuestas tienen diez caracteres aleatorios, lo que los hace 
 
 - La dirección de correo del organizador, si la indicó. Se guarda para enviarle sus avisos y los correos de reserva, y no aparece en la página de la encuesta.
 
-## Solo usted puede cambiar su respuesta
+## Solo tú puedes cambiar tu respuesta
 
-La primera vez que guarda una respuesta, la encuesta entrega a este dispositivo una clave privada para ella. Solo un dispositivo que tenga esa clave puede cambiar o eliminar sus respuestas, así que otra persona que escriba el mismo nombre no puede sobrescribirlas. Bajo su respuesta guardada, **Tu enlace de edición** lleva esa clave: ábralo en otro dispositivo para cambiar allí sus respuestas, y no lo comparta, porque cualquiera que lo tenga puede cambiarlas o eliminarlas. **Quitar mis respuestas** quita sus respuestas de la encuesta. Si pierde el enlace, hable con el organizador: puede eliminar su respuesta para que pueda responder de nuevo.
+La primera vez que guardas una respuesta, la encuesta entrega a este dispositivo una clave privada para ella. Solo un dispositivo que tenga esa clave puede cambiar o eliminar tus respuestas, así que otra persona que escriba el mismo nombre no puede sobrescribirlas. Bajo tu respuesta guardada, **Tu enlace de edición** lleva esa clave: ábrelo en otro dispositivo para cambiar allí tus respuestas, y no lo compartas, porque cualquiera que lo tenga puede cambiarlas o eliminarlas. **Quitar mis respuestas** quita tus respuestas de la encuesta. Si pierdes el enlace, habla con el organizador: puede eliminar tu respuesta para que puedas responder de nuevo.
 
-Cada nombre solo puede usarse una vez por encuesta, así que si alguien ya respondió con el suyo, añada una inicial o su apellido. Las respuestas guardadas antes de que existieran los enlaces de edición aún pueden actualizarse escribiendo exactamente el mismo nombre, hasta que el siguiente guardado las vincule a ese dispositivo.
+Cada nombre solo puede usarse una vez por encuesta, así que si alguien ya respondió con el tuyo, añade una inicial o tu apellido. Las respuestas guardadas antes de que existieran los enlaces de edición aún pueden actualizarse escribiendo exactamente el mismo nombre, hasta que el siguiente guardado las vincule a ese dispositivo.
 
-Para ahorrarle escribir, este dispositivo recuerda el nombre y el correo que usó la última vez que respondió, y las claves de las respuestas que dio aquí. Esos datos se quedan en este dispositivo.
+Para ahorrarte escribir, este dispositivo recuerda el nombre y el correo que usaste la última vez que respondiste, y las claves de las respuestas que diste aquí. Esos datos se quedan en este dispositivo.
 
 ## Dejar un correo es opcional
 
-Puede responder sin dar ninguna dirección de correo. Si deja una, el organizador podrá enviarle la hora confirmada. Deje el campo en blanco si no quiere; volver a responder con el campo en blanco elimina la dirección que dio antes.`,
+Puedes responder sin dar ninguna dirección de correo. Si dejas una, el organizador podrá enviarte la hora confirmada. Deja el campo en blanco si no quieres; volver a responder con el campo en blanco elimina la dirección que diste antes.`,
   },
   {
     id: 'what-is-stored',
@@ -203,17 +203,17 @@ La aplicación solo envía correos en estos casos:
 
 Cada correo se escribe en el idioma de su destinatario: el que usaba al dejar su dirección, o aquel en el que el organizador creó la encuesta. Los correos se envían a través de un servicio de envío de correo en nuestro nombre.
 
-## En su dispositivo
+## En tu dispositivo
 
-Este dispositivo recuerda el nombre y el correo de su última respuesta, los enlaces de edición de las respuestas que dio aquí, sus ajustes de visualización y, si organiza encuestas, su sesión y los enlaces de administración privados de las encuestas que creó o abrió aquí. Los eventos que añade con **Añadir al calendario** se preparan en su dispositivo. Elegir Google u Outlook abre ese servicio con los datos del evento ya rellenados.
+Este dispositivo recuerda el nombre y el correo de tu última respuesta, los enlaces de edición de las respuestas que diste aquí, tus ajustes de visualización y, si organizas encuestas, tu sesión y los enlaces de administración privados de las encuestas que creaste o abriste aquí. Los eventos que añades con **Añadir al calendario** se preparan en tu dispositivo. Elegir Google u Outlook abre ese servicio con los datos del evento ya rellenados.
 
-## Su Universal ID
+## Tu Universal ID
 
 Los organizadores pueden iniciar sesión con un Universal ID, la cuenta única que comparten las aplicaciones de UNI·SIM, confirmar un correo con un código de un solo uso o simplemente guardar el enlace de administración privado de la encuesta. Responder a una encuesta nunca requiere una cuenta.
 
 ## Contar aperturas
 
-En el sitio web, la primera vez que abre la aplicación cada día, suma uno al recuento anónimo de aperturas del día, que se envía tras su primer clic o pulsación de tecla. Ese recuento solo contiene el nombre de la aplicación y el tipo de plataforma («web» en el sitio): ningún identificador, ninguna cuenta y nada sobre lo que hace. Una marca de «ya contado hoy» se queda en su dispositivo y nunca se envía. Las aplicaciones para iPhone, Android y escritorio no lo envían. En todas las versiones, si ha iniciado sesión con un Universal ID vinculado a una empresa, la aplicación registra una vez por visita que se abrió, nunca lo que hizo en ella.`,
+En el sitio web, la primera vez que abres la aplicación cada día, suma uno al recuento anónimo de aperturas del día, que se envía tras tu primer clic o pulsación de tecla. Ese recuento solo contiene el nombre de la aplicación y el tipo de plataforma («web» en el sitio): ningún identificador, ninguna cuenta y nada sobre lo que haces. Una marca de «ya contado hoy» se queda en tu dispositivo y nunca se envía. Las aplicaciones para iPhone, Android y escritorio no lo envían. En todas las versiones, si has iniciado sesión con un Universal ID vinculado a una empresa, la aplicación registra una vez por visita que se abrió, nunca lo que hiciste en ella.`,
   },
 ]
 
