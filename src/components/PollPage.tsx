@@ -4,7 +4,7 @@ import { phoneApp } from '../native/shell'
 import { openConsentWindow } from '../native/calendarReturn'
 import { Chip, useRevealOnOpen, useTwoStepDue, useUser, useUniversal, ValueChip } from '@unisim/sdk'
 import type { Availability, Poll, PollBranding, PollResponse, Slot } from '../lib/types'
-import { bookSlot, BookingError, cancelBooking, claimPoll, currentUser, deleteResponse, getPollResilient, getRespondentEmails, getResponses, notifyPollHost, notifyRespondents, redeemManageLink, requestManageLink, responseNameForToken, saveResponseEmail, setFinalSlot, signOut, startGuestSession, submitResponse } from '../lib/api'
+import { bookSlot, BookingError, cancelBooking, claimPoll, currentUser, deleteResponse, getPoll, getPollResilient, getRespondentEmails, getResponses, notifyPollHost, notifyRespondents, redeemManageLink, requestManageLink, responseNameForToken, saveResponseEmail, setFinalSlot, signOut, startGuestSession, submitResponse } from '../lib/api'
 import { editTokenFromHash, forgetResponseToken, hashWithoutEditToken, nameStatus, rememberResponseToken, responseTokens } from '../lib/responseToken'
 import { adminTokenFromHash, hashWithoutAdminToken, rememberAdminToken, storedAdminToken } from '../lib/adminLink'
 import { hashWithoutManageToken, looksLikeEmail, manageTokenFromHash } from '../lib/manageLink'
@@ -23,6 +23,7 @@ import {
 } from '../lib/hostCalendar'
 import { guestEmailsForSlot, uniqueEmails, type RespondentContact } from '../lib/confirmedEmail'
 import { hostIsEditing } from '../lib/editing'
+import { refreshDelay } from '../lib/liveRefresh'
 import { PURGE_GRACE_DAYS } from '../lib/myPolls'
 import { errorMessage } from '../lib/errors'
 import AddToCalendar from './AddToCalendar'
@@ -97,6 +98,10 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   const [email, setEmail] = useState(() => localStorage.getItem(EMAIL_KEY) ?? '')
   const [notifyState, setNotifyState] = useState<NotifyState>({ status: 'idle' })
   const [mine, setMine] = useState<Record<string, Availability | undefined>>({})
+  // Choices made since the last save, and which saved answer is in the form
+  // (see the pre-fill effect).
+  const dirtyRef = useRef(false)
+  const prefilledRef = useRef('')
   const [saving, setSaving] = useState(false)
   const [savedAt, setSavedAt] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -306,22 +311,75 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [poll?.id, suiteUser?.id, otpUser?.id, suiteTwoStep])
 
-  // While the host is changing the times, check back quietly every 15 seconds,
-  // so the page opens by itself once they save — no "Loading poll…" flash, and
-  // no need for the respondent to know to refresh.
+  // Results that update by themselves: re-read the poll and its answers quietly
+  // (no "Loading poll…" flash) while the page is on screen, and at once when it
+  // comes back to the front. Also how the page opens by itself after the host
+  // has changed the times. Never over something this page is in the middle of:
+  // an answer that arrives after a save, confirm or booking has started is out
+  // of date and is dropped.
   const hostEditingNow = !!poll && hostIsEditing(poll)
+  const working = saving || confirming || removing || booking.status === 'booking'
+  const workingRef = useRef(working)
+  workingRef.current = working
+  const workRef = useRef(0)
+  useEffect(() => { workRef.current += 1 }, [working])
+  const over = !!poll?.expires_at && new Date(poll.expires_at).getTime() < Date.now()
+  const refreshing = state === 'ready' && !over
   useEffect(() => {
-    if (!hostEditingNow) return
-    const timer = setInterval(async () => {
+    if (!refreshing) return
+    let live = true
+    let inFlight = false
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let lastActive = Date.now()
+    const stamp = () => { lastActive = Date.now() }
+    const again = () => {
+      clearTimeout(timer)
+      if (live && !document.hidden) {
+        timer = setTimeout(tick, refreshDelay({ editing: hostEditingNow, idleMs: Date.now() - lastActive }))
+      }
+    }
+    async function tick() {
+      if (inFlight || document.hidden) return
+      if (workingRef.current) { again(); return }
+      inFlight = true
+      const work = workRef.current
       try {
-        const p = await getPollResilient(id)
-        if (!p) return
-        setPoll(p)
-        setResponses(await getResponses(id))
-      } catch { /* try again on the next tick */ }
-    }, 15_000)
-    return () => clearInterval(timer)
-  }, [hostEditingNow, id])
+        const [p, r] = await Promise.all([getPoll(id), getResponses(id)])
+        if (!live || !p || workingRef.current || workRef.current !== work) return
+        setPoll((was) => (JSON.stringify(was) === JSON.stringify(p) ? was : p))
+        setResponses((was) => {
+          if (JSON.stringify(was) === JSON.stringify(r)) return was
+          stamp()
+          return r
+        })
+        // Confirmed while this person is part-way through answering: leave the
+        // form open rather than folding it away under them.
+        if (p.final_slot_id && dirtyRef.current) setShowRespond(true)
+      } catch { /* offline, or a hiccup: the next one will do */ } finally {
+        inFlight = false
+        again()
+      }
+    }
+    const onVisible = () => {
+      if (document.hidden) { clearTimeout(timer); return }
+      stamp()
+      void tick()
+    }
+    const onOnline = () => void tick()
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('online', onOnline)
+    window.addEventListener('pointerdown', stamp)
+    window.addEventListener('keydown', stamp)
+    again()
+    return () => {
+      live = false
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('online', onOnline)
+      window.removeEventListener('pointerdown', stamp)
+      window.removeEventListener('keydown', stamp)
+    }
+  }, [refreshing, hostEditingNow, id])
 
   // The host's respondent addresses, for a confirmed ordinary poll. Not on a
   // booking page: its one guest was invited when they booked.
@@ -346,7 +404,15 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
     // Not somebody else's claimed answer (0284): it can't be changed from here,
     // so loading it into the form would only look as if it could.
     const existing = responses.find((r) => r.name === name.trim())
-    if (existing && !(existing.claimed && !tokens[existing.name])) setMine(existing.availability)
+    if (!existing || (existing.claimed && !tokens[existing.name])) return
+    // The answers refresh by themselves, so this runs again and again: load a
+    // given answer once, and never over choices that haven't been saved yet.
+    const loaded = `${existing.name}\n${existing.updated_at ?? ''}`
+    if (loaded === prefilledRef.current) return
+    if (dirtyRef.current && prefilledRef.current.startsWith(`${existing.name}\n`)) return
+    prefilledRef.current = loaded
+    dirtyRef.current = false
+    setMine(existing.availability)
   }, [poll, responses, name, tokens])
 
   const expired = !!poll?.expires_at && new Date(poll.expires_at).getTime() < Date.now()
@@ -365,6 +431,7 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   const myRow = responses.find((r) => r.name === name.trim()) ?? null
 
   function cycle(slotId: string, value: Availability) {
+    dirtyRef.current = true
     setMine((m) => ({ ...m, [slotId]: m[slotId] === value ? undefined : value }))
   }
 
@@ -413,6 +480,7 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
         const why = errorMessage(e, '')
         setError(why ? t('poll.err_email_store_why', { why }) : t('poll.err_email_store'))
       }
+      dirtyRef.current = false
       setResponses(await getResponses(poll.id))
       setSavedAt(Date.now())
     } catch (e) {
@@ -444,6 +512,8 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
       forgetResponseToken(poll.id, who)
       setTokens(responseTokens(poll.id))
       if (who === name.trim()) {
+        dirtyRef.current = false
+        prefilledRef.current = ''
         setMine({})
         setSavedAt(null)
         if (answeredAs === who) {

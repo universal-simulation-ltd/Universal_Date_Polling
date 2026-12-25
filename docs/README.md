@@ -76,8 +76,19 @@ minutes while the host edits.
 
 While the stamp is fresh, respondents see "The host is just changing the times,
 please check back shortly" in place of the form. The page re-reads the poll
-every 15 seconds, so it opens by itself after the save. Cancel restores the form
+every 15 seconds, so it opens by itself after the save (see the next section). Cancel restores the form
 as it was and clears the stamp. Covered by `npm run test:editing`.
+
+## The poll page updates by itself
+
+While it is on screen, `PollPage` re-reads the poll and its answers every 20
+seconds (15 while the host is changing the times, 2 minutes once nobody has
+touched the page for 10; `src/lib/liveRefresh.ts`), at once when the tab comes
+back to the front, and never while it is hidden or after the poll has expired.
+A read that comes back after a save, confirm or booking has started is dropped.
+Because `responses` now changes on its own, the pre-fill effect loads a given
+answer once and never over unsaved choices (`dirtyRef`, `prefilledRef`): keep
+that if you touch it. Covered by `npm run test:live`.
 
 ⚠️ **Errors: show `errorMessage(e, fallback)` (`src/lib/errors.ts`), never
 `e instanceof Error ? e.message : fallback`.** With the installed supabase-js, an
