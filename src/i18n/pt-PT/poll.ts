@@ -209,6 +209,7 @@ const poll: Draft['poll'] = {
   'hide': 'Ocultar ▴',
 
   'brand_alt': 'Marca',
+  'run_again': 'Repetir',
 }
 
 export default poll

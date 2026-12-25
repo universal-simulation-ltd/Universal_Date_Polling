@@ -47,4 +47,5 @@ export default {
   'on_device_note': "This browser holds their private admin link but isn't managing them just now — usually because its session here ended. Open one to manage it from here.",
   'copy_admin': 'Copy admin link',
   'forget': 'Forget',
+  'run_again': 'Run again', // button on a settled or expired poll: make a new poll like this one; keep short
 }

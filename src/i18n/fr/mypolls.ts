@@ -35,6 +35,7 @@ const mypolls: Draft['mypolls'] = {
   'on_device_note': "Ce navigateur conserve leur lien d’administration privé, mais ne les gère pas pour l’instant, en général parce que sa session ici a pris fin. Ouvrez-en un pour le gérer d’ici.",
   'copy_admin': 'Copier le lien d’administration',
   'forget': 'Oublier',
+  'run_again': 'Relancer',
 }
 
 export default mypolls

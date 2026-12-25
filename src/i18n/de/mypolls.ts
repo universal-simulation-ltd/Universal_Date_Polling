@@ -42,6 +42,7 @@ const mypolls: Draft['mypolls'] = {
   'on_device_note': "Dieser Browser hat ihren privaten Verwaltungslink, verwaltet sie aber gerade nicht – meist, weil die Sitzung hier beendet wurde. Öffne eine, um sie von hier aus zu verwalten.",
   'copy_admin': 'Verwaltungslink kopieren',
   'forget': 'Vergessen',
+  'run_again': 'Wiederholen',
 }
 
 export default mypolls

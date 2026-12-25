@@ -134,6 +134,8 @@ const create: Draft['create'] = {
   'open_poll': 'Ouvrir votre sondage →',
   'change_times': '← Modifier les horaires',
   'change_times_hint': 'Vous pouvez revenir les modifier tant que personne n’a répondu.',
+  'again_note': 'Copié depuis « {title} », avec les dates décalées de semaines entières. Aucune réponse n’est reprise.',
+  'again_failed': 'Impossible de copier ce sondage. Réessayez.',
 }
 
 export default create

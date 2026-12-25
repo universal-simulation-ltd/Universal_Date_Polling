@@ -24,6 +24,7 @@ import {
 import { guestEmailsForSlot, uniqueEmails, type RespondentContact } from '../lib/confirmedEmail'
 import { hostIsEditing } from '../lib/editing'
 import { refreshDelay } from '../lib/liveRefresh'
+import { AGAIN_PARAM } from '../lib/runAgain'
 import { PURGE_GRACE_DAYS } from '../lib/myPolls'
 import { errorMessage } from '../lib/errors'
 import AddToCalendar from './AddToCalendar'
@@ -1129,6 +1130,16 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
         foldable={!!finalSlot} open={showResults} onOpenChange={setShowResults}
         onRemove={isHost ? (who) => removeAnswer(who, true) : undefined} removing={removing}
       />
+      )}
+
+      {/* The same poll with new dates. Once this one is settled or has closed:
+          before that, a second copy is only confusing. */}
+      {isHost && (finalSlot || expired) && (
+        <div className="mt-8 text-center">
+          <a href={`${pollBase}?${AGAIN_PARAM}=${encodeURIComponent(poll.id)}`} className="u-btn">
+            {t('poll.run_again')}
+          </a>
+        </div>
       )}
     </div>
   )

@@ -212,4 +212,5 @@ export default {
   'hide': 'Hide ▴', // folds it again; short
 
   'brand_alt': 'Brand', // alt text of a poll's logo when the brand has no name
+  'run_again': 'Run again', // button for the host, under a settled or expired poll: make a new poll like this one
 }

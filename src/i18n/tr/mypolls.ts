@@ -42,6 +42,7 @@ const mypolls: Draft['mypolls'] = {
   'on_device_note': "Bu tarayıcıda özel yönetici bağlantıları var, ancak şu anda onları yönetmiyor; genellikle buradaki oturum sona erdiği için. Buradan yönetmek için birini açın.",
   'copy_admin': 'Yönetici bağlantısını kopyala',
   'forget': 'Unut',
+  'run_again': 'Yeniden yap',
 }
 
 export default mypolls

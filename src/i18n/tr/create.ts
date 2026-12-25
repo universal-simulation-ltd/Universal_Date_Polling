@@ -163,6 +163,8 @@ const create: Draft['create'] = {
   'open_poll': 'Anketinizi açın →',
   'change_times': '← Zamanları değiştir',
   'change_times_hint': 'Biri yanıt verene kadar geri dönüp zamanları değiştirebilirsiniz.',
+  'again_note': '“{title}” anketinden kopyalandı; tarihler tam haftalar halinde ileri alındı. Hiçbir yanıt kopyalanmaz.',
+  'again_failed': 'Bu anket kopyalanamadı. Tekrar deneyin.',
 }
 
 export default create

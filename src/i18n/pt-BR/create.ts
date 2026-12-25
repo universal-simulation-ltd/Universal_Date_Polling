@@ -163,6 +163,8 @@ const create: Draft['create'] = {
   'open_poll': 'Abrir sua enquete →',
   'change_times': '← Mudar os horários',
   'change_times_hint': 'Você pode voltar e mudá-los até alguém responder.',
+  'again_note': 'Copiada de “{title}”, com as datas adiantadas em semanas inteiras. Nenhuma resposta é copiada.',
+  'again_failed': 'Não foi possível copiar essa enquete. Tente de novo.',
 }
 
 export default create

@@ -175,6 +175,7 @@ const poll: Draft['poll'] = {
   'show': 'Afficher ▾',
   'hide': 'Masquer ▴',
   'brand_alt': 'Marque',
+  'run_again': 'Relancer',
 }
 
 export default poll

@@ -209,6 +209,7 @@ const poll: Draft['poll'] = {
   'hide': 'Nascondi ▴',
 
   'brand_alt': 'Brand',
+  'run_again': 'Ripeti',
 }
 
 export default poll

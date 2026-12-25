@@ -3,10 +3,10 @@ import { phoneApp } from '../native/shell'
 import { openConsentWindow, type ConsentWindow } from '../native/calendarReturn'
 import { useT, getT } from '../i18n'
 import { Chip, SignInDialog, useFileDrop, useRevealOnOpen, useOrg, useOrgBranding, useSubscription, useTwoStepDue, useUniversal, useUser } from '@unisim/sdk'
-import type { NewPoll, PollBranding, PollMode, Slot, Theme } from '../lib/types'
+import type { NewPoll, Poll, PollBranding, PollMode, Slot, Theme } from '../lib/types'
 import { isHexTheme, THEMES } from '../lib/types'
 import { hexOfTheme, themeAttr, themeVars } from '../lib/theme'
-import { adminLinksSupported, createPoll, createPollGated, currentUser, sendHostCode, startGuestSession, setBookingMode as apiSetBookingMode, setNotifyOnResponse as apiSetNotify, setPollEditing, setPollLocation as apiSetLocation, setPollLanguage, shortId, signOut, updatePollDraft, uploadPollLogo, verifyHostCode } from '../lib/api'
+import { adminLinksSupported, createPoll, createPollGated, currentUser, getPollResilient, sendHostCode, startGuestSession, setBookingMode as apiSetBookingMode, setNotifyOnResponse as apiSetNotify, setPollEditing, setPollLocation as apiSetLocation, setPollLanguage, shortId, signOut, updatePollDraft, uploadPollLogo, verifyHostCode } from '../lib/api'
 import { EDIT_HEARTBEAT_MS } from '../lib/editing'
 import { useOtpUser } from '../lib/otpSession'
 import { NEED_MORE_URL, atLimitCopy, isAtLimit, isNearLimit, nearLimitCopy } from '../lib/freeAllowance'
@@ -30,6 +30,7 @@ import { useThemeStore } from '../stores/themeStore'
 import { adminLink, pollLink } from '../lib/appUrl'
 import { hashAdminToken, newAdminToken, rememberAdminToken } from '../lib/adminLink'
 import { PURGE_GRACE_DAYS } from '../lib/myPolls'
+import { AGAIN_PARAM, againSlots, againValidity } from '../lib/runAgain'
 import {
   calendarPromptHidden, onAppPreferencesReset, onOpenAppSettings, setCalendarPromptHidden, type SettingsSection,
 } from '../lib/appSettings'
@@ -806,6 +807,53 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
     }
   }
 
+  // "Run again": fill the form from an earlier poll. From "Your polls" above
+  // the form, or from the poll's own page (?again=<id>).
+  const [againFrom, setAgainFrom] = useState<string | null>(null)
+  const formRef = useRef<HTMLDivElement>(null)
+  function runAgain(poll: Poll) {
+    const next = againSlots(poll, () => shortId(6))
+    setTitle(poll.title)
+    setLocation(poll.location ?? '')
+    setTimezone(poll.timezone)
+    setView(poll.mode === 'days' ? 'days' : slotViewDefault === 'calendar' ? 'calendar' : 'form')
+    setSlots(next)
+    if (next.length) setCalFocus({ day: [...next].sort((a, b) => a.start.localeCompare(b.start))[0].start.slice(0, 10) })
+    setTheme(poll.theme)
+    setBookingMode(!!poll.booking_mode)
+    setNotifyOnResponse(!!poll.notify_on_response)
+    const days = againValidity(poll, VALIDITY.map((v) => v.days))
+    if (days) setValidityDays(days)
+    if (poll.branding?.source === 'guest' && poll.branding.name) setBrandName(poll.branding.name)
+    setError(null)
+    setAgainFrom(poll.title)
+    requestAnimationFrame(() => {
+      const el = formRef.current
+      if (!el) return
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      window.scrollTo({
+        top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - stickyBarHeight() - 12),
+        behavior: reduced ? 'auto' : 'smooth',
+      })
+    })
+  }
+  const againStarted = useRef(false)
+  useEffect(() => {
+    if (againStarted.current) return
+    againStarted.current = true
+    const params = new URLSearchParams(window.location.search)
+    const from = params.get(AGAIN_PARAM)
+    if (!from) return
+    params.delete(AGAIN_PARAM)
+    const rest = params.toString()
+    window.history.replaceState(window.history.state, '', window.location.pathname + (rest ? `?${rest}` : '') + window.location.hash)
+    getPollResilient(from)
+      .then((poll) => { if (poll) runAgain(poll); else setError(getT()('create.again_failed')) })
+      .catch(() => setError(getT()('create.again_failed')))
+    // Read once, when the page opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   // `client` must be signed in as `hostUserId` (suite client for any Universal
   // ID user, app OTP client for guests) — RLS gates the insert and logo upload.
   async function doCreate(client: typeof suiteClient, hostUserId: string, hostEmail: string) {
@@ -978,7 +1026,24 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
         // Deleting a poll frees its place in the allowance straight away, so
         // the count and the "used all" banner below are re-read.
         onDeleted={refreshAllowance}
+        onRunAgain={editingId ? undefined : runAgain}
       />
+
+      <div ref={formRef}>
+        {againFrom !== null && !editingId && (
+          <div role="status" className="mb-4 flex items-start gap-3 rounded-2xl bg-white dark:bg-slate-900 px-5 py-4 text-sm text-slate-700 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-800">
+            <p className="min-w-0 flex-1 break-words">{t('create.again_note', { title: againFrom })}</p>
+            <button
+              type="button"
+              onClick={() => setAgainFrom(null)}
+              aria-label={t('common.close')}
+              className="-my-1 -mr-2 grid h-7 w-7 shrink-0 place-items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+            >
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+        )}
+      </div>
 
       {editingId && (
         <div role="status" className="mb-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 px-5 py-4 text-sm text-amber-900 dark:text-amber-200 ring-1 ring-amber-200 dark:ring-amber-900">

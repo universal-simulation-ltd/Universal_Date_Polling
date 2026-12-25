@@ -42,6 +42,7 @@ const mypolls: Draft['mypolls'] = {
   'on_device_note': "Este navegador guarda a ligação de administração privada delas, mas neste momento não as gere, normalmente porque a sessão daqui terminou. Abra uma para a gerir a partir daqui.",
   'copy_admin': 'Copiar ligação de administração',
   'forget': 'Esquecer',
+  'run_again': 'Repetir',
 }
 
 export default mypolls

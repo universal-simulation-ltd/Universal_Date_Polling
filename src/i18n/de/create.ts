@@ -163,6 +163,8 @@ const create: Draft['create'] = {
   'open_poll': 'Deine Umfrage öffnen →',
   'change_times': '← Zeiten ändern',
   'change_times_hint': 'Du kannst zurückgehen und sie ändern, bis jemand antwortet.',
+  'again_note': 'Übernommen aus „{title}“, die Termine sind um ganze Wochen verschoben. Antworten werden nicht übernommen.',
+  'again_failed': 'Diese Umfrage konnte nicht kopiert werden. Versuche es noch einmal.',
 }
 
 export default create

@@ -49,7 +49,7 @@ interface Loaded {
  * polls) — an empty "you have no polls" card on the create page would be a
  * permanent fixture for the many hosts who make exactly one poll and share it.
  */
-export default function MyPolls({ pollBase, suiteClient, otpClient, onDeleted }: {
+export default function MyPolls({ pollBase, suiteClient, otpClient, onDeleted, onRunAgain }: {
   pollBase: string
   suiteClient: SupabaseClient | null
   otpClient: SupabaseClient | null
@@ -58,6 +58,9 @@ export default function MyPolls({ pollBase, suiteClient, otpClient, onDeleted }:
    *  and the "used all of your free active polls" banner above the Create
    *  button would otherwise still be showing. */
   onDeleted?: () => void
+  /** "Run again" on a poll that has been settled or has expired: fill the form
+   *  below from it. Absent while the form is editing a live poll. */
+  onRunAgain?: (poll: Poll) => void
 }) {
   const t = useT()
   const [data, setData] = useState<Loaded | null>(null)
@@ -262,6 +265,7 @@ export default function MyPolls({ pollBase, suiteClient, otpClient, onDeleted }:
     onAskDelete: () => { setDeleteError(null); setConfirmBatch(null); setConfirmId(p.id) },
     onCancelDelete: () => setConfirmId(null),
     onDelete: () => remove([p.id]),
+    onRunAgain: onRunAgain && (p.final_slot_id || isExpired(p)) ? () => onRunAgain(p) : undefined,
   })
 
   const row = (p: MyPoll) => (phone
@@ -457,7 +461,7 @@ function Heading({ title, count, collapsible, open, onToggle, panelId }: {
   )
 }
 
-function PollRow({ as: Tag = 'li', poll, pollBase, selected, onToggleSelect, copied, confirming, busy, onCopy, onAskDelete, onCancelDelete, onDelete }: {
+function PollRow({ as: Tag = 'li', poll, pollBase, selected, onToggleSelect, copied, confirming, busy, onCopy, onAskDelete, onCancelDelete, onDelete, onRunAgain }: {
   /** `div` inside the phone app's swipe row, which is the list item there. */
   as?: 'li' | 'div'
   poll: MyPoll
@@ -471,6 +475,8 @@ function PollRow({ as: Tag = 'li', poll, pollBase, selected, onToggleSelect, cop
   onAskDelete: () => void
   onCancelDelete: () => void
   onDelete: () => void
+  /** Absent on a poll still collecting answers. */
+  onRunAgain?: () => void
 }) {
   const t = useT()
   // The same absolute link the created-poll panel shows, for the same reason:
@@ -521,7 +527,12 @@ function PollRow({ as: Tag = 'li', poll, pollBase, selected, onToggleSelect, cop
             {expiry && <> · {expiry}</>}
           </p>
           {!confirming && (
-            <div className="flex items-center gap-3 text-xs">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
+              {onRunAgain && (
+                <button type="button" onClick={onRunAgain} className="u-btn u-btn--sm">
+                  {t('mypolls.run_again')}
+                </button>
+              )}
               {!dead && (
                 <button
                   type="button"

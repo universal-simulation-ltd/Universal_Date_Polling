@@ -209,6 +209,7 @@ const poll: Draft['poll'] = {
   'hide': 'Gizle ▴',
 
   'brand_alt': 'Marka',
+  'run_again': 'Yeniden yap',
 }
 
 export default poll

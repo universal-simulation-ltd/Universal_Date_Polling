@@ -163,6 +163,8 @@ const create: Draft['create'] = {
   'open_poll': 'Abrir tu encuesta →',
   'change_times': '← Cambiar las horas',
   'change_times_hint': 'Puedes volver y cambiarlas hasta que alguien responda.',
+  'again_note': 'Copiada de «{title}», con las fechas adelantadas semanas completas. No se copia ninguna respuesta.',
+  'again_failed': 'No se ha podido copiar esa encuesta. Inténtalo de nuevo.',
 }
 
 export default create

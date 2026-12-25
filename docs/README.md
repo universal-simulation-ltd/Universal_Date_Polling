@@ -176,6 +176,16 @@ Three things are worth knowing about it:
   for last week's poll should find it saying "Expired"), and they lose their
   Copy link, since nobody can answer them.
 
+## Run again
+
+A settled or expired poll offers **Run again**, in "Your polls" and at the foot
+of its own page (host only, `?again=<id>` on the create page). It fills the
+create form from the old poll with the dates moved on by whole weeks to the first
+week where all of them are ahead (`src/lib/runAgain.ts`). Nobody's answers, name
+or email come with it, and an uploaded logo has to be picked again. Not offered
+while the form is editing a live poll: the save would go to that poll. Covered
+by `npm run test:runagain`.
+
 ## Hosting without an account
 
 - **Create:** no email means `startGuestSession()` (anonymous sign-in) + a random

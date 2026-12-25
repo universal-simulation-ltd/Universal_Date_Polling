@@ -168,4 +168,6 @@ export default {
   'open_poll': 'Open your poll →', // link
   'change_times': '← Change the times', // link back to the form
   'change_times_hint': 'You can go back and change them until someone answers.',
+  'again_note': 'Copied from “{title}”, with the dates moved on by whole weeks. Nobody’s answers come with it.', // above the form after Run again
+  'again_failed': 'That poll could not be copied. Try again.',
 }
