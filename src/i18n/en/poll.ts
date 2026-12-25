@@ -213,4 +213,9 @@ export default {
 
   'brand_alt': 'Brand', // alt text of a poll's logo when the brand has no name
   'run_again': 'Run again', // button for the host, under a settled or expired poll: make a new poll like this one
+  'reply_by_label': 'Reply by', // label of a date field for the host: the last day people can answer
+  'reply_by_clear': 'No date', // button: remove that date; short
+  'reply_by_please': 'Please reply by {date}.', // under the title, to guests; {date} like "Fri 10 Jul 2026"
+  'reply_by_closed': 'Answers closed after {date}.', // the same place, once that day is over
+  'reply_by_failed': 'That date could not be saved. Try again.', // under the date field
 }

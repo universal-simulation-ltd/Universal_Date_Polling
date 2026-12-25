@@ -24,12 +24,14 @@ import {
 import { guestEmailsForSlot, uniqueEmails, type RespondentContact } from '../lib/confirmedEmail'
 import { hostIsEditing } from '../lib/editing'
 import { refreshDelay } from '../lib/liveRefresh'
+import { replyByPassed, replyBySupported } from '../lib/replyBy'
 import { AGAIN_PARAM } from '../lib/runAgain'
 import { PURGE_GRACE_DAYS } from '../lib/myPolls'
 import { errorMessage } from '../lib/errors'
 import AddToCalendar from './AddToCalendar'
 import AdminLinkBox from './AdminLinkBox'
 import EditLinkBox from './EditLinkBox'
+import ReplyBy from './ReplyBy'
 import CopyAsText from './CopyAsText'
 import CopyEmail from './CopyEmail'
 import TimezonePicker from './TimezonePicker'
@@ -758,7 +760,11 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   // is `capacitor://localhost/` — which is neither shareable nor this poll.
   const pollUrl = pollLink(pollBase, id)
 
-  const isHost = !!hostClientFor(poll)
+  const hostClient = hostClientFor(poll)
+  const isHost = !!hostClient
+  // Past the reply-by day nobody can answer; the host can still confirm a time
+  // or move the day.
+  const repliesClosed = !isBooking && replyByPassed(poll)
   // The host has gone back to change the times. They see their own page as
   // normal; everyone else is asked to check back rather than answer times that
   // are about to change (the server refuses those answers too — 0173).
@@ -794,12 +800,17 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
                 : isHost
                   ? t('poll.header_waiting')
                   : t('poll.header_pick'))
-            : responses.length === 0 ? t('poll.header_first') : t.plural('poll.header_responded', responses.length)}
+            : responses.length === 0 ? t(repliesClosed || expired ? 'poll.results_nobody' : 'poll.header_first') : t.plural('poll.header_responded', responses.length)}
           {!dayMode && (
             <>{' · '}{t.rich('poll.times_in', { tz: <span className="font-medium">{tzAbbrev(activeTz, anchor)}</span> })}</>
           )}
         </p>
         {poll.location && <PollLocation location={poll.location} className="mt-3 justify-center" />}
+        {poll.reply_by && !isBooking && !expired && !finalSlot && (
+          <p className="mt-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
+            {t(repliesClosed ? 'poll.reply_by_closed' : 'poll.reply_by_please', { date: formatCalendarDay(poll.reply_by) })}
+          </p>
+        )}
       </header>
 
       {!dayMode && (
@@ -866,6 +877,15 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
       {isHost && !expired && !finalSlot && (
         <section className="mt-5 rounded-2xl bg-white dark:bg-slate-900 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 p-4 sm:p-5">
           <CopyAsText poll={poll} url={pollUrl} displayTz={activeTz} />
+        </section>
+      )}
+
+      {hostClient && !expired && !finalSlot && !isBooking && replyBySupported(poll) && (
+        <section className="mt-3 rounded-2xl bg-white dark:bg-slate-900 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 p-4 sm:p-5">
+          <ReplyBy
+            client={hostClient} pollId={poll.id} timezone={poll.timezone} value={poll.reply_by ?? null}
+            onChange={(day) => setPoll((was) => (was ? { ...was, reply_by: day } : was))}
+          />
         </section>
       )}
 
@@ -958,14 +978,14 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
       {/* Respond. Folded once a time is confirmed — the question has been
           answered — but still reachable, since someone may need to say they
           can no longer make it. */}
-      {!expired && !isBooking && !editing && finalSlot && !showRespond && (
+      {!expired && !repliesClosed && !isBooking && !editing && finalSlot && !showRespond && (
         <FoldedSection
           title={dayMode ? t('poll.respond_title_days') : t('poll.respond_title_times')}
           summary={t('poll.respond_folded')}
           onOpen={() => setShowRespond(true)}
         />
       )}
-      {!expired && !isBooking && !editing && (!finalSlot || showRespond) && (
+      {!expired && !repliesClosed && !isBooking && !editing && (!finalSlot || showRespond) && (
         <section ref={respondRevealRef} className="mt-7 rounded-2xl bg-white dark:bg-slate-900 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 p-5 sm:p-6 pop-in">
           <div className="flex items-start justify-between gap-3">
             <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
@@ -1125,7 +1145,7 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
       {!isBooking && (
       <Results
         poll={poll} slots={slots} responses={responses} viewerTz={viewerTz} activeTz={activeTz} pollUrl={pollUrl}
-        isHost={isHost} confirming={confirming} finalSlotId={poll.final_slot_id}
+        isHost={isHost} closed={expired || repliesClosed} confirming={confirming} finalSlotId={poll.final_slot_id}
         onConfirm={confirmSlot}
         foldable={!!finalSlot} open={showResults} onOpenChange={setShowResults}
         onRemove={isHost ? (who) => removeAnswer(who, true) : undefined} removing={removing}
@@ -1371,8 +1391,10 @@ function BookingNotifyBanner({ which, guest }: { which: 'host' | 'invitee' | 'bo
   )
 }
 
-function Results({ poll, slots, responses, viewerTz, activeTz, pollUrl, isHost, confirming, finalSlotId, onConfirm, foldable, open, onOpenChange, onRemove, removing }: {
+function Results({ poll, slots, responses, viewerTz, activeTz, pollUrl, isHost, closed, confirming, finalSlotId, onConfirm, foldable, open, onOpenChange, onRemove, removing }: {
   poll: Poll; slots: Slot[]; responses: PollResponse[]; viewerTz: string; activeTz: string; pollUrl: string
+  /** Nobody can answer any more: past its reply-by day, or expired. */
+  closed: boolean
   isHost: boolean; confirming: boolean; finalSlotId: string | null
   onConfirm: (slotId: string | null) => void
   /** A time is confirmed, so the results fold down to one line unless `open`. */
@@ -1418,7 +1440,7 @@ function Results({ poll, slots, responses, viewerTz, activeTz, pollUrl, isHost, 
         // Nobody has answered yet: an empty state, so the suite's Viewfinder
         // box with nothing in frame (BRANDING.md → Boxes, D), corners muted.
         <p className="u-box u-box--frame u-box--empty mt-3 text-sm text-slate-500 dark:text-slate-400">
-          {isHost ? t('poll.no_responses_host') : t('poll.no_responses_guest')}
+          {t(closed ? 'poll.results_nobody' : isHost ? 'poll.no_responses_host' : 'poll.no_responses_guest')}
         </p>
       ) : (
         <div className="mt-6 space-y-7">

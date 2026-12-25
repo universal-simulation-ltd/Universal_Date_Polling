@@ -293,6 +293,12 @@ export async function setPollLocation(
   if (error) throw error
 }
 
+/** Host-only: set (or clear, with `null`) the last day people can answer. */
+export async function setReplyBy(client: SupabaseClient, pollId: string, day: string | null): Promise<void> {
+  const { error } = await client.from('polls').update({ reply_by: day }).eq('id', pollId)
+  if (error) throw error
+}
+
 /** Host-only: turn a poll into (or back out of) a 1:1 booking page. `client`
  *  must be signed in as the host — RLS (`polls_owner_update`) gates it. Used as
  *  a follow-up write for the gated create path, whose RPC predates the column. */

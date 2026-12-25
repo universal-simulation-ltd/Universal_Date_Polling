@@ -186,6 +186,17 @@ or email come with it, and an uploaded logo has to be picked again. Not offered
 while the form is editing a live poll: the save would go to that poll. Covered
 by `npm run test:runagain`.
 
+## Reply-by day
+
+A host can set the last day people may answer, on "Your poll is live" and on the
+poll's own page. It is `polls.reply_by`, a date in the poll's timezone, and it
+saves as soon as it is picked. Guests see "Please reply by …"; after that day the
+answer form goes, and the host can still confirm a time or move the day. Not on
+booking pages, where the first pick settles it. A server without the column
+returns rows without the key, and then nothing here is shown
+(`src/lib/replyBy.ts`). The server is what refuses a late answer; the page only
+says so. Covered by `npm run test:replyby`.
+
 ## Hosting without an account
 
 - **Create:** no email means `startGuestSession()` (anonymous sign-in) + a random

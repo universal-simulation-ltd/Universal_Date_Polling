@@ -210,6 +210,11 @@ const poll: Draft['poll'] = {
 
   'brand_alt': 'Marka',
   'run_again': 'Yeniden yap',
+  'reply_by_label': 'Son yanıt günü',
+  'reply_by_clear': 'Tarih yok',
+  'reply_by_please': 'Son yanıt günü: {date}.',
+  'reply_by_closed': 'Yanıtlar kapandı. Son gün: {date}.',
+  'reply_by_failed': 'Bu tarih kaydedilemedi. Tekrar deneyin.',
 }
 
 export default poll

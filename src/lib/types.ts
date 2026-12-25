@@ -92,6 +92,10 @@ export interface Poll {
    *  owns it, or another device took it over), else null. Asked on this app's
    *  own client, so it names that client's session. Absent before 0358. */
   viewer_manager_id?: string | null
+  /** The last day ('YYYY-MM-DD', in the poll's timezone) people can answer, or
+   *  null for no limit. Absent from a server without the column: see
+   *  `lib/replyBy.ts`. */
+  reply_by?: string | null
   created_at: string
   expires_at: string | null
 }

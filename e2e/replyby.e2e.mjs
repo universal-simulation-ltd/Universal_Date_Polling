@@ -56,6 +56,7 @@ try {
 
   t = await open(browser, { row: poll({ reply_by: day(-3) }), width: 375 })
   check('after it, answers are closed', (await t.body()).includes('Answers closed after') && (await t.page.getByRole('button', { name: 'Save my availability' }).count()) === 0)
+  check('and nobody is invited to be the first', !/first/i.test(await t.body()))
   if (SHOTS) await t.page.screenshot({ path: `${SHOTS}/reply-closed-375.png` })
   await t.page.close()
 
@@ -74,6 +75,7 @@ try {
   if (SHOTS) await t.page.screenshot({ path: `${SHOTS}/reply-host-375.png` })
   await t.page.getByRole('button', { name: 'No date' }).click()
   await t.page.waitForTimeout(300)
+  check('the field empties too', (await t.page.getByLabel('Reply by').inputValue()) === '')
   check('and clears it', t.saves.length === 2 && t.saves[1].reply_by === null, JSON.stringify(t.saves))
   check('no sideways scroll', await t.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await t.page.close()

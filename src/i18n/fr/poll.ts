@@ -176,6 +176,11 @@ const poll: Draft['poll'] = {
   'hide': 'Masquer ▴',
   'brand_alt': 'Marque',
   'run_again': 'Relancer',
+  'reply_by_label': 'Date limite de réponse',
+  'reply_by_clear': 'Sans date',
+  'reply_by_please': 'Date limite de réponse : {date}.',
+  'reply_by_closed': 'Les réponses sont closes. Date limite : {date}.',
+  'reply_by_failed': 'Cette date n’a pas pu être enregistrée. Réessayez.',
 }
 
 export default poll

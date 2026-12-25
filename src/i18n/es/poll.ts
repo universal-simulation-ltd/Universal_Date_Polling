@@ -210,6 +210,11 @@ const poll: Draft['poll'] = {
 
   'brand_alt': 'Marca',
   'run_again': 'Repetir',
+  'reply_by_label': 'Fecha límite para responder',
+  'reply_by_clear': 'Sin fecha',
+  'reply_by_please': 'Fecha límite para responder: {date}.',
+  'reply_by_closed': 'Ya no se admiten respuestas. Fecha límite: {date}.',
+  'reply_by_failed': 'No se ha podido guardar esa fecha. Inténtalo de nuevo.',
 }
 
 export default poll

@@ -210,6 +210,11 @@ const poll: Draft['poll'] = {
 
   'brand_alt': 'Brand',
   'run_again': 'Ripeti',
+  'reply_by_label': 'Rispondere entro',
+  'reply_by_clear': 'Nessuna data',
+  'reply_by_please': 'Rispondi entro: {date}.',
+  'reply_by_closed': 'Le risposte sono chiuse. Ultimo giorno: {date}.',
+  'reply_by_failed': 'Impossibile salvare la data. Riprova.',
 }
 
 export default poll

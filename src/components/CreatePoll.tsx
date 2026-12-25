@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { phoneApp } from '../native/shell'
 import { openConsentWindow, type ConsentWindow } from '../native/calendarReturn'
 import { useT, getT } from '../i18n'
@@ -22,6 +22,7 @@ import type { TextListPoll } from '../lib/textExport'
 import AdminLinkBox from './AdminLinkBox'
 import CopyAsText from './CopyAsText'
 import MyPolls from './MyPolls'
+import ReplyBy from './ReplyBy'
 import SlotPicker, { useSlotViewDefault, type SlotView } from './SlotPicker'
 import ProductLogo from './ProductLogo'
 import SettingsDialog from './SettingsDialog'
@@ -30,6 +31,7 @@ import { useThemeStore } from '../stores/themeStore'
 import { adminLink, pollLink } from '../lib/appUrl'
 import { hashAdminToken, newAdminToken, rememberAdminToken } from '../lib/adminLink'
 import { PURGE_GRACE_DAYS } from '../lib/myPolls'
+import { replyBySupported } from '../lib/replyBy'
 import { AGAIN_PARAM, againSlots, againValidity } from '../lib/runAgain'
 import {
   calendarPromptHidden, onAppPreferencesReset, onOpenAppSettings, setCalendarPromptHidden, type SettingsSection,
@@ -121,6 +123,8 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
   const [code, setCode] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [createdId, setCreatedId] = useState<string | null>(null)
+  // Its reply-by day, or undefined where the server has no such thing yet.
+  const [createdReplyBy, setCreatedReplyBy] = useState<string | null | undefined>(undefined)
   // The private admin link's token for the poll just created (guest hosts
   // only), shown once on the "live" panel.
   const [createdAdminToken, setCreatedAdminToken] = useState<string | null>(null)
@@ -899,6 +903,7 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
       }
       createdClientRef.current = client
       setCreatedId(poll.id)
+      setCreatedReplyBy(replyBySupported(poll) ? poll.reply_by ?? null : undefined)
       setPhase('done')
     } catch (e) {
       setError(messageOf(e))
@@ -984,6 +989,12 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
         editError={editError}
         adminUrl={createdAdminToken ? adminLink(pollBase, createdId, createdAdminToken) : null}
         hasEmail={verified || !!email.trim()}
+        replyBy={createdReplyBy !== undefined && !bookingMode && createdClientRef.current ? (
+          <ReplyBy
+            client={createdClientRef.current} pollId={createdId} timezone={timezone}
+            value={createdReplyBy} onChange={setCreatedReplyBy}
+          />
+        ) : null}
       />
     )
   }
@@ -1908,7 +1919,7 @@ function CalendarProviderRow({
   )
 }
 
-function CreatedPanel({ pollBase, id, theme, poll, onEditTimes, editError, adminUrl, hasEmail }: {
+function CreatedPanel({ pollBase, id, theme, poll, onEditTimes, editError, adminUrl, hasEmail, replyBy }: {
   pollBase: string; id: string; theme: Theme
   /** The host's private admin link, or null when the poll has none (a
    *  Universal ID host, or a server without admin links yet). */
@@ -1916,6 +1927,8 @@ function CreatedPanel({ pollBase, id, theme, poll, onEditTimes, editError, admin
   /** Whether the host also confirmed an email address — changes what losing
    *  the admin link would mean. */
   hasEmail: boolean
+  /** The reply-by day, where the server has one. */
+  replyBy: ReactNode
   /** "← Change the times" — back to the form, for as long as nobody has
    *  answered. Absent when this screen has no host session to edit with. */
   onEditTimes?: () => void
@@ -1999,6 +2012,8 @@ function CreatedPanel({ pollBase, id, theme, poll, onEditTimes, editError, admin
             </p>
           </div>
         )}
+
+        {replyBy && <div className="mt-5 border-t border-slate-200 dark:border-slate-700 pt-5">{replyBy}</div>}
 
         {adminUrl && <AdminLinkBox url={adminUrl} hasEmail={hasEmail} />}
 
