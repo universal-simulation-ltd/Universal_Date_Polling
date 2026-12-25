@@ -27,7 +27,7 @@ export default {
   // Add to calendar (AddToCalendar) — the menu / bottom sheet on a slot
   'calendar_button': 'Add to calendar', // small button on each result slot; also the sheet's title
   // A note above the choices on a confirmed poll: the people free at that time are pre-filled as guests.
-  'calendar_guests_one': "Invites the person free then — they're in the guests box, and nothing is sent until you save.",
-  'calendar_guests_other': "Invites the {count} people free then — they're in the guests box, and nothing is sent until you save.",
+  'calendar_guests_one': "Invites the person free then: they're in the guests box, and nothing is sent until you save.",
+  'calendar_guests_other': "Invites the {count} people free then: they're in the guests box, and nothing is sent until you save.",
   'calendar_ics': 'Apple / other (.ics)', // the .ics download choice; keep ".ics"
 }

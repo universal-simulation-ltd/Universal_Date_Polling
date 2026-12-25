@@ -17,7 +17,7 @@ const slots: Draft['slots'] = {
   // Whole days (a month calendar)
   'previous_month': 'Mês anterior',
   'next_month': 'Mês seguinte',
-  'no_days_yet': 'Ainda sem dias — clique nos dias que quer propor.',
+  'no_days_yet': 'Ainda sem dias. Clique nos dias que quer propor.',
   'days_selected_one': '{count} dia selecionado',
   'days_selected_other': '{count} dias selecionados',
   'remove_day': 'Remover {day}',
@@ -27,10 +27,10 @@ const slots: Draft['slots'] = {
   'time': 'Hora',
   'length': 'Duração',
   'add_time': 'Adicionar horário',
-  'no_times_yet': 'Ainda sem horários — escolha uma data e uma hora acima e prima {button}.',
+  'no_times_yet': 'Ainda sem horários. Escolha uma data e uma hora acima e prima {button}.',
   'remove_time': 'Remover {day} {time}',
-  'past_moved': 'Não é possível escolher uma hora no passado — foi adiada para {day}, {time}.',
-  'dst_gap': 'Atenção — {time} não existe em {day} no fuso {zone}: os relógios adiantam nessa noite, por isso este horário fica às {lands}.',
+  'past_moved': 'Não é possível escolher uma hora no passado. Foi adiada para {day}, {time}.',
+  'dst_gap': 'Atenção: {time} não existe em {day} no fuso {zone}: os relógios adiantam nessa noite, por isso este horário fica às {lands}.',
 
   // Calendar (a week grid you drag on)
   'previous_week': 'Semana anterior',
@@ -40,7 +40,7 @@ const slots: Draft['slots'] = {
   'busy_legend': 'Riscado = ocupado no seu calendário ligado.',
   'syncing': 'A sincronizar o seu calendário…',
   'syncing_sr': 'A sincronizar o seu calendário.',
-  'time_passed': 'Essa hora já passou — escolha um horário futuro.',
+  'time_passed': 'Essa hora já passou. Escolha um horário futuro.',
   'already_proposed': 'Já propôs esse horário.',
   'slot_title': 'Arraste para mover · clique para remover {time} · {length}',
 

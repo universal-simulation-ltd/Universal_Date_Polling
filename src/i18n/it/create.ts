@@ -91,8 +91,8 @@ const create: Draft['create'] = {
   'link_valid_while': 'Link valido per un po’',
   'alerts_on': 'avvisi di risposta attivi',
   'alerts_off': 'nessun avviso di risposta',
-  'change_these_web': '— modificale nel menu del profilo (in alto a destra) → Regola questa app → Opzioni di questo sondaggio.',
-  'change_these_phone': '— modificale in Regola (in alto a destra) → Opzioni di questo sondaggio.',
+  'change_these_web': 'Modificale nel menu del profilo (in alto a destra) → Regola questa app → Opzioni di questo sondaggio.',
+  'change_these_phone': 'Modificale in Regola (in alto a destra) → Opzioni di questo sondaggio.',
 
   // Changing the times on a live poll
   'editing_title': 'Stai modificando gli orari del tuo sondaggio attivo.',

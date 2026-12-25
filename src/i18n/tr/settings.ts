@@ -9,9 +9,9 @@ const settings: Draft['settings'] = {
 
   // Booking page
   'booking_lead': 'Yalnızca ikimiz',
-  'booking_label': '{lead} — bunu anında randevu sayfası yap',
-  'booking_on': 'Bağlantıyı gönderdiğiniz kişi bir zaman seçer ve randevu anında alınır — oylama yok, sizin onaylamanız gereken bir şey yok. İkiniz de e-postayla bir takvim daveti alırsınız.',
-  'booking_off': 'Bire bir görüşmeler için. Karşı taraf bir zaman seçer, randevu kendiliğinden alınır ve ikiniz de bir takvim daveti alırsınız — uygunlukları toplayıp zamanı kendiniz onaylamanız gerekmez.',
+  'booking_label': '{lead}: bunu anında randevu sayfası yap',
+  'booking_on': 'Bağlantıyı gönderdiğiniz kişi bir zaman seçer ve randevu anında alınır: oylama yok, sizin onaylamanız gereken bir şey yok. İkiniz de e-postayla bir takvim daveti alırsınız.',
+  'booking_off': 'Bire bir görüşmeler için. Karşı taraf bir zaman seçer, randevu kendiliğinden alınır ve ikiniz de bir takvim daveti alırsınız, uygunlukları toplayıp zamanı kendiniz onaylamanız gerekmez.',
 
   // Link expiry
   'validity_label': 'Bağlantının geçerlilik süresi',
@@ -23,11 +23,11 @@ const settings: Draft['settings'] = {
   'alerts_signed_in': 'Yeni biri her yanıt verdiğinde {email} adresine e-posta göndereceğiz.',
   'alerts_verified': 'Yeni biri her yanıt verdiğinde {email} (doğrulandı) adresine e-posta göndereceğiz.',
   'alerts_optional': 'E-postanızı aşağıya ekleyin (doğrulamak için bir kod göndereceğiz); biri her yanıt verdiğinde size oradan haber verelim.',
-  'alerts_confirm': 'Anketinizi oluşturmak için e-postanızı aşağıda doğrulayacaksınız — bunu işaretlerseniz biri her yanıt verdiğinde size oradan da haber veririz.',
+  'alerts_confirm': 'Anketinizi oluşturmak için e-postanızı aşağıda doğrulayacaksınız. Bunu işaretlerseniz biri her yanıt verdiğinde size oradan da haber veririz.',
 
   // Your calendar
   'calendar_label': 'Takviminiz',
-  'calendar_body': 'Bir takvim bağlayın; {calendar} görünümü zaten dolu olduğunuz saatleri gölgelesin. Gölgelendirmeyi yalnızca siz görürsünüz — anketi gönderdiğiniz kişilere hiçbir şey gösterilmez. {outlook} her bloğu etkinliğin adıyla da etiketler; {google} yalnızca dolu saatleri gölgeler ve oradaki etkinlik adlarınızı, davetlilerinizi, konumlarınızı veya açıklamalarınızı asla okumayız.',
+  'calendar_body': 'Bir takvim bağlayın; {calendar} görünümü zaten dolu olduğunuz saatleri gölgelesin. Gölgelendirmeyi yalnızca siz görürsünüz. Anketi gönderdiğiniz kişilere hiçbir şey gösterilmez. {outlook} her bloğu etkinliğin adıyla da etiketler; {google} yalnızca dolu saatleri gölgeler ve oradaki etkinlik adlarınızı, davetlilerinizi, konumlarınızı veya açıklamalarınızı asla okumayız.',
   'calendar_view': 'Takvim',
   'add_another': 'Bir tane daha ekleyin:',
   'nothing_connected': 'Henüz bağlı bir şey yok.',
@@ -36,7 +36,7 @@ const settings: Draft['settings'] = {
   'connected': 'bağlandı',
   'connected_as': '{email} olarak bağlandı',
   'disconnect': 'Bağlantıyı kes',
-  'titles_offer': 'Yalnızca dolu saatler — bu bağlantı etkinlik adlarından önce kuruldu.',
+  'titles_offer': 'Yalnızca dolu saatler: bu bağlantı etkinlik adlarından önce kuruldu.',
   'reconnect_titles': 'Göstermek için yeniden bağlanın',
 
   // Timezone

@@ -19,7 +19,7 @@ export default {
   // Whole days (a month calendar)
   'previous_month': 'Previous month', // screen-reader label of the ‹ button
   'next_month': 'Next month', // screen-reader label of the › button
-  'no_days_yet': 'No days yet — click the days you want to propose.',
+  'no_days_yet': 'No days yet. Click the days you want to propose.',
   'days_selected_one': '{count} day selected',
   'days_selected_other': '{count} days selected',
   'remove_day': 'Remove {day}', // screen-reader label of the × on a date chip; {day} = "Mon 2 Jun 2026"
@@ -29,10 +29,10 @@ export default {
   'time': 'Time', // field label
   'length': 'Length', // field label: how long the meeting lasts
   'add_time': 'Add time', // button
-  'no_times_yet': 'No times yet — pick a date and time above and press {button}.', // {button} = the "Add time" button's name, in bold
+  'no_times_yet': 'No times yet. Pick a date and time above and press {button}.', // {button} = the "Add time" button's name, in bold
   'remove_time': 'Remove {day} {time}', // screen-reader label of the × on a time chip
-  'past_moved': "You can't pick a time in the past — moved it forward to {day}, {time}.",
-  'dst_gap': "Heads up — {time} doesn't exist on {day} in {zone}: the clocks skip forward that night, so this slot lands at {lands}.", // {zone} = a short zone name like "BST"; {lands} = the time it really becomes
+  'past_moved': "You can't pick a time in the past. Moved it forward to {day}, {time}.",
+  'dst_gap': "Heads up: {time} doesn't exist on {day} in {zone}: the clocks skip forward that night, so this slot lands at {lands}.", // {zone} = a short zone name like "BST"; {lands} = the time it really becomes
 
   // Calendar (a week grid you drag on)
   'previous_week': 'Previous week', // screen-reader label of the ‹ button
@@ -42,7 +42,7 @@ export default {
   'busy_legend': 'Striped = busy in your connected calendar.', // after a small striped swatch
   'syncing': 'Syncing your calendar…', // shown while busy times load
   'syncing_sr': 'Syncing your calendar.', // the same, read out to screen readers
-  'time_passed': 'That time has already passed — pick a future slot.',
+  'time_passed': 'That time has already passed. Pick a future slot.',
   'already_proposed': 'You already proposed that time.',
   'slot_title': 'Drag to move · click to remove {time} · {length}', // hover text on a slot block
 

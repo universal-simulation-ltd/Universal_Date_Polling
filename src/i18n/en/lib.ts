@@ -11,8 +11,8 @@ export default {
   // (lib/textExport.ts, the "Copy as text" button). Plain text: no markup.
   'list_ask_times': 'Which of these times work for you?', // the line above the numbered list, timed poll
   'list_ask_days': 'Which of these days work for you?', // the same, whole-day poll
-  'list_book_time': "Pick whichever time suits you — it's booked as soon as you choose.", // booking page, timed
-  'list_book_day': "Pick whichever day suits you — it's booked as soon as you choose.", // booking page, whole days
+  'list_book_time': "Pick whichever time suits you: it's booked as soon as you choose.", // booking page, timed
+  'list_book_day': "Pick whichever day suits you: it's booked as soon as you choose.", // booking page, whole days
   'list_all_times': 'All times {tz}.', // follows the sentence above, after a space: "All times BST."
   'list_line_timed': '{date} at {time}', // one numbered line: "Wed, 10 Jun 2026 at 10:00–11:00"
   'list_link_poll': 'Feel free to email back, or to leave your preferences here:', // above the poll's link
@@ -57,7 +57,7 @@ export default {
   'expired_deleted_in_other': 'Expired · deleted in {count} days',
 
   // What Delete asks first ("Your polls")
-  'delete_booking_booked': 'Delete this booking page? The booking is NOT cancelled — the invite stays in both calendars.',
+  'delete_booking_booked': 'Delete this booking page? The booking is NOT cancelled: the invite stays in both calendars.',
   'delete_booking': 'Delete this booking page?',
   'delete_poll': 'Delete this poll?',
   'delete_poll_responses_one': 'Delete this poll and its {count} response?',
@@ -69,7 +69,7 @@ export default {
   'delete_selected': "Delete these {polls} polls for everyone? Their links stop working immediately and this can't be undone.",
   'delete_selected_responses_one': "Delete these {polls} polls and their {count} response for everyone? Their links stop working immediately and this can't be undone.",
   'delete_selected_responses_other': "Delete these {polls} polls and their {count} responses for everyone? Their links stop working immediately and this can't be undone.",
-  'delete_active_booked': 'A booking already taken is NOT cancelled — that invite stays in both calendars.', // added after the question above
+  'delete_active_booked': 'A booking already taken is NOT cancelled: that invite stays in both calendars.', // added after the question above
 
   // The free allowance banner on the create screen (lib/freeAllowance.ts);
   // {count} is the company's limit of free active polls
@@ -80,17 +80,17 @@ export default {
   'at_limit_unknown': "You've used your free active polls. Delete a poll or wait for one to finish to make room.", // the limit was not given
 
   // Error messages (lib/api.ts, lib/hostCalendar.ts)
-  'err_verify': 'Verification failed — please try again.', // the email code did not sign the host in
-  'err_session': 'Could not start a session — please try again.',
+  'err_verify': 'Verification failed. Please try again.', // the email code did not sign the host in
+  'err_session': 'Could not start a session. Please try again.',
   'err_logo_type': 'Logo must be a PNG, JPG or WebP image.',
-  'err_logo_large': 'That image is too large to upload — try a smaller one.',
-  'err_send_emails_retry': 'Could not send the emails — please try again.',
+  'err_logo_large': 'That image is too large to upload. Try a smaller one.',
+  'err_send_emails_retry': 'Could not send the emails. Please try again.',
   'err_send_emails': 'Could not send the emails.',
-  'err_book_retry': 'Could not book that time — please try again.',
+  'err_book_retry': 'Could not book that time. Please try again.',
   'err_book': 'Could not book that time.',
-  'err_cancel_booking_retry': 'Could not cancel that booking — please try again.',
+  'err_cancel_booking_retry': 'Could not cancel that booking. Please try again.',
   'err_cancel_booking': 'Could not cancel that booking.',
-  'err_calendar_retry': 'Calendar request failed — please try again.',
+  'err_calendar_retry': 'Calendar request failed. Please try again.',
   'err_calendar': 'Calendar request failed.',
   'err_busy_load': 'Could not load your calendar availability.',
   'err_calendar_add': "Couldn't add this to your calendar.",

@@ -6,13 +6,13 @@ const create: Draft['create'] = {
   // Masthead
   'headline_line1': 'Bir zaman bulun,',
   'headline_line2': 'herkese uysun',
-  'intro': 'Birkaç zaman önerin, bağlantıyı paylaşın; herkes katılabileceklerini işaretlesin. Hesap gerekmez — ne size ne de onlara.',
+  'intro': 'Birkaç zaman önerin, bağlantıyı paylaşın; herkes katılabileceklerini işaretlesin. Hesap gerekmez, ne size ne de onlara.',
   'logo_alt': '{name} logosu',
   'logo_alt_yours': 'Logonuz',
 
   // Title and location
   'title_label': 'Anket başlığı',
-  'title_placeholder': 'ör. Ekip buluşması — 9 Haziran haftası',
+  'title_placeholder': 'ör. Ekip buluşması, 9 Haziran haftası',
   'location_label': 'Konum veya toplantı bağlantısı',
   'optional': '(isteğe bağlı)',
   'location_placeholder': 'ör. 5 numaralı toplantı odası ya da bir Teams / Zoom / Meet bağlantısı',
@@ -21,30 +21,30 @@ const create: Draft['create'] = {
   // Times to offer
   'times_heading': 'Önerilecek zamanlar',
   'times_hint_none': 'Nasıl eklemek istersiniz? Elle yazın, bir takvimde sürükleyin ya da tam günler önerin.',
-  'times_hint_days': 'Katılımcılar uygun oldukları tam günleri işaretler — geziler ve birkaç günlük planlar için ideal.',
+  'times_hint_days': 'Katılımcılar uygun oldukları tam günleri işaretler: geziler ve birkaç günlük planlar için ideal.',
   'tz_line': 'Saat {time}. Saat diliminiz: {zone}.',
   'tz_change': 'Saat dilimini değiştirin',
 
   // Suggest times
   'suggest_question': 'Ne önereceğinizden emin değil misiniz?',
-  'suggest_intro_one': 'Boş olduğunuz {count} zaman seçeceğiz — hafta içi, {from}–{to} {zone}, günde en fazla bir sabah ve bir öğleden sonra.',
-  'suggest_intro_other': 'Boş olduğunuz {count} zaman seçeceğiz — hafta içi, {from}–{to} {zone}, günde en fazla bir sabah ve bir öğleden sonra.',
+  'suggest_intro_one': 'Boş olduğunuz {count} zaman seçeceğiz: hafta içi, {from}–{to} {zone}, günde en fazla bir sabah ve bir öğleden sonra.',
+  'suggest_intro_other': 'Boş olduğunuz {count} zaman seçeceğiz: hafta içi, {from}–{to} {zone}, günde en fazla bir sabah ve bir öğleden sonra.',
   'suggest_button_one': '{count} zaman öner',
   'suggest_button_other': '{count} zaman öner',
   'suggest_finding': 'Boş zaman aranıyor…',
   'suggest_finding_sr': 'Takviminizde boş zaman aranıyor.',
-  'suggest_none_one': 'Önümüzdeki {count} gün içinde hafta içi {from} ile {to} arasında boş zaman yok — zamanları elle ekleyin ya da biraz yer açıp tekrar deneyin.',
-  'suggest_none_other': 'Önümüzdeki {count} gün içinde hafta içi {from} ile {to} arasında boş zaman yok — zamanları elle ekleyin ya da biraz yer açıp tekrar deneyin.',
-  'suggest_some': '{total} zamandan {found} tanesi eklendi — bulunan boş zamanın tamamı buydu. Birini taşımak için sürükleyin, kaldırmak için tıklayın.',
+  'suggest_none_one': 'Önümüzdeki {count} gün içinde hafta içi {from} ile {to} arasında boş zaman yok. Zamanları elle ekleyin ya da biraz yer açıp tekrar deneyin.',
+  'suggest_none_other': 'Önümüzdeki {count} gün içinde hafta içi {from} ile {to} arasında boş zaman yok. Zamanları elle ekleyin ya da biraz yer açıp tekrar deneyin.',
+  'suggest_some': '{total} zamandan {found} tanesi eklendi. Bulunan boş zamanın tamamı buydu. Birini taşımak için sürükleyin, kaldırmak için tıklayın.',
   'suggest_added_one': 'Boş zamanınızdan {count} zaman eklendi. Birini taşımak için sürükleyin, kaldırmak için tıklayın.',
   'suggest_added_other': 'Boş zamanınızdan {count} zaman eklendi. Birini taşımak için sürükleyin, kaldırmak için tıklayın.',
 
   // Connect-a-calendar prompt beside the calendar view
   'cal_busy_lead': 'Ne zaman dolu olduğunuzu görün',
-  'cal_prompt_connect': '{lead} — bir takvim bağlayın, dolu saatleriniz tabloyu gölgelesin. Bunları yalnızca siz görürsünüz.',
+  'cal_prompt_connect': '{lead}: bir takvim bağlayın, dolu saatleriniz tabloyu gölgelesin. Bunları yalnızca siz görürsünüz.',
   'cal_other_lead': 'Başka bir takviminiz de mi var?',
   'cal_prompt_other': '{lead} Diğer takviminizi de bağlayın; o da tabloyu gölgelesin.',
-  'cal_prompt_guest': '{lead} — e-postanızı doğrulayın (anketinizi kaydeden adresle aynı), ardından takviminizi bağlayın. Gölgelendirmeyi yalnızca siz görürsünüz.',
+  'cal_prompt_guest': '{lead}: e-postanızı doğrulayın (anketinizi kaydeden adresle aynı), ardından takviminizi bağlayın. Gölgelendirmeyi yalnızca siz görürsünüz.',
   'connect_google': "Google Calendar'ı bağla",
   'connect_outlook': "Outlook'u bağla",
   'dont_show_again': 'Bir daha gösterme',
@@ -60,14 +60,14 @@ const create: Draft['create'] = {
   // Calendar errors
   'err_email_first': 'Önce geçerli bir e-posta adresi girin.',
   'err_code': 'E-postanızdaki kodu girin.',
-  'cal_read_failed_google': 'Google takviminiz okunamadı — bağlantı çalışıyor, ancak uygunluk sorgusu başarısız oldu. Biraz sonra tekrar deneyin ya da bağlantıyı kesip yeniden bağlayın.',
-  'cal_read_failed_outlook': 'Outlook takviminiz okunamadı — bağlantı çalışıyor, ancak uygunluk sorgusu başarısız oldu. Biraz sonra tekrar deneyin ya da bağlantıyı kesip yeniden bağlayın.',
-  'cal_read_failed_both': 'Google ve Outlook takviminiz okunamadı — bağlantı çalışıyor, ancak uygunluk sorgusu başarısız oldu. Biraz sonra tekrar deneyin ya da bağlantıyı kesip yeniden bağlayın.',
-  'cal_expired': 'Bir takvim bağlantısının süresi doldu — lütfen yeniden bağlayın.',
-  'cal_expired_suggest': 'Bir takvim bağlantısının süresi doldu — lütfen yeniden bağlayın, ardından zaman önerin.',
-  'cal_read_failed_suggest': 'Takviminiz şu anda okunamadı, bu yüzden hiçbir şey önerilmedi — biraz sonra tekrar deneyin.',
+  'cal_read_failed_google': 'Google takviminiz okunamadı: bağlantı çalışıyor, ancak uygunluk sorgusu başarısız oldu. Biraz sonra tekrar deneyin ya da bağlantıyı kesip yeniden bağlayın.',
+  'cal_read_failed_outlook': 'Outlook takviminiz okunamadı: bağlantı çalışıyor, ancak uygunluk sorgusu başarısız oldu. Biraz sonra tekrar deneyin ya da bağlantıyı kesip yeniden bağlayın.',
+  'cal_read_failed_both': 'Google ve Outlook takviminiz okunamadı: bağlantı çalışıyor, ancak uygunluk sorgusu başarısız oldu. Biraz sonra tekrar deneyin ya da bağlantıyı kesip yeniden bağlayın.',
+  'cal_expired': 'Bir takvim bağlantısının süresi doldu. Lütfen yeniden bağlayın.',
+  'cal_expired_suggest': 'Bir takvim bağlantısının süresi doldu. Lütfen yeniden bağlayın, ardından zaman önerin.',
+  'cal_read_failed_suggest': 'Takviminiz şu anda okunamadı, bu yüzden hiçbir şey önerilmedi. Biraz sonra tekrar deneyin.',
   'cal_cancelled': 'Takvim bağlantısı iptal edildi veya başarısız oldu.',
-  'popup_blocked': 'Tarayıcınız açılır pencereyi engelledi — bu site için açılır pencerelere izin verip tekrar deneyin.',
+  'popup_blocked': 'Tarayıcınız açılır pencereyi engelledi. Bu site için açılır pencerelere izin verip tekrar deneyin.',
 
   // Logo errors
   'logo_type': 'Logo PNG, JPG veya WebP biçiminde bir görsel olmalıdır.',
@@ -91,13 +91,13 @@ const create: Draft['create'] = {
   'link_valid_while': 'Bağlantı bir süre geçerli',
   'alerts_on': 'yanıt bildirimleri açık',
   'alerts_off': 'yanıt bildirimi yok',
-  'change_these_web': '— bunları profil menünüzden (sağ üst) → Bu uygulamayı ayarla → Bu anketin seçenekleri bölümünden değiştirin.',
-  'change_these_phone': '— bunları Ayarla (sağ üst) → Bu anketin seçenekleri bölümünden değiştirin.',
+  'change_these_web': 'Bunları profil menünüzden (sağ üst) → Bu uygulamayı ayarla → Bu anketin seçenekleri bölümünden değiştirin.',
+  'change_these_phone': 'Bunları Ayarla (sağ üst) → Bu anketin seçenekleri bölümünden değiştirin.',
 
   // Changing the times on a live poll
   'editing_title': 'Yayındaki anketinizin zamanlarını değiştiriyorsunuz.',
   'editing_body': 'Siz kaydedene kadar bağlantıyı açan herkese zamanları değiştirdiğiniz ve biraz sonra tekrar bakmaları söylenir. Henüz kimse yanıt vermedi, yani hiçbir şey kaybolmaz. Markanız olduğu gibi kalır.',
-  'editing_cancel': 'İptal — olduğu gibi kalsın',
+  'editing_cancel': 'İptal, olduğu gibi kalsın',
 
   // Free allowance
   'need_more': 'Daha fazlası mı lazım? Bize yazın',
@@ -105,17 +105,17 @@ const create: Draft['create'] = {
   'purchased_tokens_other': '{count} satın alınmış jeton',
 
   // Who is creating
-  'creating_as': '{name} olarak oluşturuluyor — e-posta doğrulaması gerekmez.',
-  'creating_as_org': '{name}{email} olarak oluşturuluyor — e-posta doğrulaması gerekmez.',
+  'creating_as': '{name} olarak oluşturuluyor. E-posta doğrulaması gerekmez.',
+  'creating_as_org': '{name}{email} olarak oluşturuluyor. E-posta doğrulaması gerekmez.',
   'signed_in_as': '{email} olarak oturum açıldı (doğrulandı).',
   'not_you': 'Siz değil misiniz? Çıkış yapın',
   'your_email': 'E-postanız',
   'email_hint_booking': 'Randevu sayfası için gerekli: her randevuyu bu adrese e-postayla göndeririz. Siz olduğunuzu doğrulamak için kısa bir kod göndereceğiz.',
   'email_hint_alerts': 'Yanıt bildirimlerinizi göndereceğimiz adres. Siz olduğunuzu doğrulamak için kısa bir kod göndereceğiz.',
-  'email_hint_optional': 'Yalnızca yanıt bildirimleri istiyorsanız ya da anketlerinizi başka bir cihazdan bulmak istiyorsanız — doğrulamak için kısa bir kod göndereceğiz. Boş bırakırsanız anketi yönetmek için özel bir yönetici bağlantısı alırsınız.',
-  'email_note_alerts': 'Siz olduğunuzu doğrulamak için kısa bir kod göndereceğiz — bu anketi daha sonra bu şekilde yöneteceksiniz ve yanıt bildirimlerinizi de bu adrese göndereceğiz.',
-  'email_note_web': 'Siz olduğunuzu doğrulamak için kısa bir kod göndereceğiz — bu anketi daha sonra bu şekilde yöneteceksiniz. Bir davetli her yanıt verdiğinde e-posta ister misiniz? Bunu profil menünüzden (sağ üst) → Bu uygulamayı ayarla → Bu anketin seçenekleri bölümünden açın.',
-  'email_note_phone': 'Siz olduğunuzu doğrulamak için kısa bir kod göndereceğiz — bu anketi daha sonra bu şekilde yöneteceksiniz. Bir davetli her yanıt verdiğinde e-posta ister misiniz? Bunu Ayarla (sağ üst) → Bu anketin seçenekleri bölümünden açın.',
+  'email_hint_optional': 'Yalnızca yanıt bildirimleri istiyorsanız ya da anketlerinizi başka bir cihazdan bulmak istiyorsanız. Doğrulamak için kısa bir kod göndereceğiz. Boş bırakırsanız anketi yönetmek için özel bir yönetici bağlantısı alırsınız.',
+  'email_note_alerts': 'Siz olduğunuzu doğrulamak için kısa bir kod göndereceğiz. Bu anketi daha sonra bu şekilde yöneteceksiniz ve yanıt bildirimlerinizi de bu adrese göndereceğiz.',
+  'email_note_web': 'Siz olduğunuzu doğrulamak için kısa bir kod göndereceğiz. Bu anketi daha sonra bu şekilde yöneteceksiniz. Bir davetli her yanıt verdiğinde e-posta ister misiniz? Bunu profil menünüzden (sağ üst) → Bu uygulamayı ayarla → Bu anketin seçenekleri bölümünden açın.',
+  'email_note_phone': 'Siz olduğunuzu doğrulamak için kısa bir kod göndereceğiz. Bu anketi daha sonra bu şekilde yöneteceksiniz. Bir davetli her yanıt verdiğinde e-posta ister misiniz? Bunu Ayarla (sağ üst) → Bu anketin seçenekleri bölümünden açın.',
   'code_label': '{email} adresine gönderdiğimiz 6 haneli kodu girin',
   'code_note_alerts': 'Doğrulamak anketinizi oluşturur ve bu adrese yanıt bildirimlerini açar.',
   'code_note': 'Doğrulamak anketinizi oluşturur ve onu daha sonra bu adresle yönetmenizi sağlar.',
@@ -131,7 +131,7 @@ const create: Draft['create'] = {
 
   // Branding card
   'branding': 'Marka',
-  'branding_imported': 'Hesabınızdan alındı — isterseniz bu anket için değiştirin.',
+  'branding_imported': 'Hesabınızdan alındı. İsterseniz bu anket için değiştirin.',
   'branding_guest': 'Anketin oluşturma ve paylaşma sayfalarına renginizi ve logonuzu ekleyin.',
   'sign_in_branding': 'Markanızı almak için giriş yapın →',
   'account_logo': 'Hesap logosu',

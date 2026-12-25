@@ -57,7 +57,7 @@ const poll: Draft['poll'] = {
   'on_device_elsewhere': "Questo browser ha il link di amministrazione privato di questo sondaggio, ma al momento non lo gestisce, di solito perché la sessione qui è terminata.",
   'on_device_manage_here': "Gestiscilo qui",
   'on_device_failed': "Il link di amministrazione di questo browser non ha funzionato per questo sondaggio. Ricarica la pagina per riprovare, oppure apri direttamente il link di amministrazione.",
-  'signed_in_as': 'Accesso effettuato come {email} — {signout}',
+  'signed_in_as': 'Accesso effettuato come {email} · {signout}',
   'sign_out': 'Esci',
 
   // An expired poll

@@ -20,8 +20,8 @@ const share: Draft['share'] = {
   'email_copy': 'Copier',
   'email_copy_message': 'Copier le message',
   'calendar_button': 'Ajouter à l’agenda',
-  'calendar_guests_one': 'Invite la personne disponible à ce moment-là — elle figure dans le champ des invités, et rien n’est envoyé tant que vous n’enregistrez pas.',
-  'calendar_guests_other': 'Invite les {count} personnes disponibles à ce moment-là — elles figurent dans le champ des invités, et rien n’est envoyé tant que vous n’enregistrez pas.',
+  'calendar_guests_one': 'Invite la personne disponible à ce moment-là : elle figure dans le champ des invités, et rien n’est envoyé tant que vous n’enregistrez pas.',
+  'calendar_guests_other': 'Invite les {count} personnes disponibles à ce moment-là : elles figurent dans le champ des invités, et rien n’est envoyé tant que vous n’enregistrez pas.',
   'calendar_ics': 'Apple / autre (.ics)',
 }
 

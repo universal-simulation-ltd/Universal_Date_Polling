@@ -143,7 +143,7 @@ try {
     await page.waitForFunction(() => /check back shortly/.test(document.body.innerText), null, { timeout: 5000 }).catch(() => {})
     const body = await text(page)
     check('a refused answer shows the server’s reason', body.includes('The host is just changing the times, please check back shortly'), body.slice(0, 900))
-    check('and does not claim it was saved', !body.includes('Saved — thanks!'))
+    check('and does not claim it was saved', !body.includes('Saved, thanks!'))
     const sent = submits[0]?.p_availability ?? {}
     check('only current times were sent', Object.keys(sent).every((k) => k === 'slot-a' || k === 'slot-b'), JSON.stringify(sent))
     await page.close()
@@ -217,7 +217,7 @@ try {
     await goBack.click()
     await page.getByText("You're changing the times on your live poll.").waitFor({ timeout: 5000 })
     await page.getByLabel('Poll title').fill('Changed my mind')
-    await page.getByRole('button', { name: 'Cancel — keep it as it was' }).click()
+    await page.getByRole('button', { name: 'Cancel, keep it as it was' }).click()
     await page.getByText('Your poll is live').waitFor({ timeout: 5000 })
     const last = editingCalls[editingCalls.length - 1]
     check('Cancel tells the server the edit is over', last?.p_on === false, JSON.stringify(editingCalls))

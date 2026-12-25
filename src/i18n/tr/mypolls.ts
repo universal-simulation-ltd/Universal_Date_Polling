@@ -6,12 +6,12 @@ const mypolls: Draft['mypolls'] = {
   // Heading
   'title_active': 'Etkin anketleriniz',
   'title': 'Anketleriniz',
-  'nothing_active_one_poll': 'Şu anda etkin anket yok — anketinizin süresi doldu.',
-  'nothing_active_polls': 'Şu anda etkin anket yok — anketlerinizin süresi doldu.',
+  'nothing_active_one_poll': 'Şu anda etkin anket yok: anketinizin süresi doldu.',
+  'nothing_active_polls': 'Şu anda etkin anket yok: anketlerinizin süresi doldu.',
 
   // Loading
   'load_failed': 'Anketleriniz yüklenemedi. {retry}',
-  'some_missing': 'Anketlerinizden bazıları bu listede eksik olabilir — {retry}.',
+  'some_missing': 'Anketlerinizden bazıları bu listede eksik olabilir: {retry}.',
   'some_missing_retry': 'tekrar deneyin',
 
   // A poll row
@@ -31,8 +31,8 @@ const mypolls: Draft['mypolls'] = {
   'hide_expired_other': 'Süresi dolan {count} anketi gizle',
   'deleting': 'Siliniyor…',
   'select_poll': 'Seç: {title}',
-  'delete_failed_one': 'Bu anket silinemedi — lütfen tekrar deneyin.',
-  'delete_failed_some': '{total} anketten {failed} tanesi silinemedi — lütfen tekrar deneyin.',
+  'delete_failed_one': 'Bu anket silinemedi. Lütfen tekrar deneyin.',
+  'delete_failed_some': '{total} anketten {failed} tanesi silinemedi. Lütfen tekrar deneyin.',
   'select': 'Seç',
   'delete_poll': 'Sil: {title}',
   'deleted': '“{title}” silindi.',

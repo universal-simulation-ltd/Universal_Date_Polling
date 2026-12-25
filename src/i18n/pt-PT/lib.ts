@@ -6,8 +6,8 @@ const lib: Draft['lib'] = {
   // The poll's dates as a plain-text list a host pastes into an email
   'list_ask_times': 'Quais destes horários lhe dão jeito?',
   'list_ask_days': 'Quais destes dias lhe dão jeito?',
-  'list_book_time': 'Escolha o horário que lhe convier — fica marcado assim que o escolher.',
-  'list_book_day': 'Escolha o dia que lhe convier — fica marcado assim que o escolher.',
+  'list_book_time': 'Escolha o horário que lhe convier: fica marcado assim que o escolher.',
+  'list_book_day': 'Escolha o dia que lhe convier: fica marcado assim que o escolher.',
   'list_all_times': 'Todas as horas em {tz}.',
   'list_line_timed': '{date} às {time}',
   'list_link_poll': 'Pode responder por e-mail, ou deixar as suas preferências aqui:',
@@ -50,7 +50,7 @@ const lib: Draft['lib'] = {
   'expired_deleted_in_other': 'Expirada · apagada dentro de {count} dias',
 
   // What Delete asks first ("Your polls")
-  'delete_booking_booked': 'Eliminar esta página de marcação? A marcação NÃO é cancelada — o convite mantém-se nos dois calendários.',
+  'delete_booking_booked': 'Eliminar esta página de marcação? A marcação NÃO é cancelada: o convite mantém-se nos dois calendários.',
   'delete_booking': 'Eliminar esta página de marcação?',
   'delete_poll': 'Eliminar esta sondagem?',
   'delete_poll_responses_one': 'Eliminar esta sondagem e a sua {count} resposta?',
@@ -61,7 +61,7 @@ const lib: Draft['lib'] = {
   'delete_selected': 'Eliminar estas {polls} sondagens para todos? As ligações deixam de funcionar de imediato e não é possível anular.',
   'delete_selected_responses_one': 'Eliminar estas {polls} sondagens e a sua {count} resposta para todos? As ligações deixam de funcionar de imediato e não é possível anular.',
   'delete_selected_responses_other': 'Eliminar estas {polls} sondagens e as suas {count} respostas para todos? As ligações deixam de funcionar de imediato e não é possível anular.',
-  'delete_active_booked': 'Uma marcação já feita NÃO é cancelada — esse convite mantém-se nos dois calendários.',
+  'delete_active_booked': 'Uma marcação já feita NÃO é cancelada: esse convite mantém-se nos dois calendários.',
 
   // The free allowance banner on the create screen
   'near_limit_one': 'Já usou {used} da sua {count} sondagem ativa gratuita.',
@@ -71,17 +71,17 @@ const lib: Draft['lib'] = {
   'at_limit_unknown': 'Já usou as suas sondagens ativas gratuitas. Elimine uma sondagem ou espere que uma termine para libertar espaço.',
 
   // Error messages
-  'err_verify': 'A verificação falhou — tente novamente.',
-  'err_session': 'Não foi possível iniciar uma sessão — tente novamente.',
+  'err_verify': 'A verificação falhou. Tente novamente.',
+  'err_session': 'Não foi possível iniciar uma sessão. Tente novamente.',
   'err_logo_type': 'O logótipo tem de ser uma imagem PNG, JPG ou WebP.',
-  'err_logo_large': 'Essa imagem é demasiado grande para carregar — experimente uma mais pequena.',
-  'err_send_emails_retry': 'Não foi possível enviar os e-mails — tente novamente.',
+  'err_logo_large': 'Essa imagem é demasiado grande para carregar. Experimente uma mais pequena.',
+  'err_send_emails_retry': 'Não foi possível enviar os e-mails. Tente novamente.',
   'err_send_emails': 'Não foi possível enviar os e-mails.',
-  'err_book_retry': 'Não foi possível marcar esse horário — tente novamente.',
+  'err_book_retry': 'Não foi possível marcar esse horário. Tente novamente.',
   'err_book': 'Não foi possível marcar esse horário.',
-  'err_cancel_booking_retry': 'Não foi possível cancelar essa marcação — tente novamente.',
+  'err_cancel_booking_retry': 'Não foi possível cancelar essa marcação. Tente novamente.',
   'err_cancel_booking': 'Não foi possível cancelar essa marcação.',
-  'err_calendar_retry': 'O pedido ao calendário falhou — tente novamente.',
+  'err_calendar_retry': 'O pedido ao calendário falhou. Tente novamente.',
   'err_calendar': 'O pedido ao calendário falhou.',
   'err_busy_load': 'Não foi possível carregar a disponibilidade do seu calendário.',
   'err_calendar_add': 'Não foi possível adicionar isto ao seu calendário.',

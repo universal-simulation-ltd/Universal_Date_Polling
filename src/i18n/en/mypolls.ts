@@ -8,12 +8,12 @@ export default {
   // Heading
   'title_active': 'Your active polls',
   'title': 'Your polls', // when every poll has expired
-  'nothing_active_one_poll': 'Nothing active right now — your poll has expired.',
-  'nothing_active_polls': 'Nothing active right now — your polls have expired.',
+  'nothing_active_one_poll': 'Nothing active right now: your poll has expired.',
+  'nothing_active_polls': 'Nothing active right now: your polls have expired.',
 
   // Loading
   'load_failed': "Couldn't load your polls. {retry}", // {retry} = a "Try again" button
-  'some_missing': 'Some of your polls may be missing from this list — {retry}.', // {retry} = a button, the next key
+  'some_missing': 'Some of your polls may be missing from this list: {retry}.', // {retry} = a button, the next key
   'some_missing_retry': 'try again', // lower case: it sits mid-sentence
 
   // A poll row
@@ -33,8 +33,8 @@ export default {
   'hide_expired_other': 'Hide {count} expired',
   'deleting': 'Deleting…',
   'select_poll': 'Select {title}', // a row's tick box (screen readers); {title} = the poll's title
-  'delete_failed_one': "That poll couldn't be deleted — please try again.",
-  'delete_failed_some': "{failed} of {total} polls couldn't be deleted — please try again.",
+  'delete_failed_one': "That poll couldn't be deleted. Please try again.",
+  'delete_failed_some': "{failed} of {total} polls couldn't be deleted. Please try again.",
   // The phone app's swipes and Undo
   'select': 'Select', // a row's swipe action: puts the poll in the selection
   'delete_poll': 'Delete {title}', // the swipe's Delete, for screen readers
@@ -44,7 +44,7 @@ export default {
   // Polls whose private admin link this browser holds but which none of its sessions manages: almost always because
   // the guest session here ended (a link holder otherwise keeps managing the poll on every device — platform 0358)
   'on_device_title': 'Kept on this device',
-  'on_device_note': "This browser holds their private admin link but isn't managing them just now — usually because its session here ended. Open one to manage it from here.",
+  'on_device_note': "This browser holds their private admin link but isn't managing them just now, usually because its session here ended. Open one to manage it from here.",
   'copy_admin': 'Copy admin link',
   'forget': 'Forget',
   'run_again': 'Run again', // button on a settled or expired poll: make a new poll like this one; keep short

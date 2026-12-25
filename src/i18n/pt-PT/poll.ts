@@ -15,7 +15,7 @@ const poll: Draft['poll'] = {
   // The line under the poll's title
   'header_booked': 'Este horário está marcado.',
   'header_waiting': 'À espera de que o seu convidado escolha um horário.',
-  'header_pick': 'Escolha o horário que lhe convém — fica marcado de imediato.',
+  'header_pick': 'Escolha o horário que lhe convém: fica marcado de imediato.',
   'header_first': 'Seja o primeiro a responder.',
   'header_responded_one': '{count} pessoa respondeu.',
   'header_responded_other': '{count} pessoas responderam.',
@@ -27,14 +27,14 @@ const poll: Draft['poll'] = {
 
   // The guest has just booked (booking page)
   'booked_title': 'Está marcado.',
-  'booked_via_calendar': 'Vai a caminho de {email} um convite de calendário — aceite-o e a reunião fica no seu calendário.',
-  'booked_emailed': 'Enviámos o convite para {email} — abra o anexo para o adicionar ao seu calendário.',
-  'booked_not_emailed': 'Não conseguimos enviar-lhe uma cópia por e-mail agora, por isso adicione-o ao seu calendário com o botão acima — o horário em si está marcado.',
+  'booked_via_calendar': 'Vai a caminho de {email} um convite de calendário. Aceite-o e a reunião fica no seu calendário.',
+  'booked_emailed': 'Enviámos o convite para {email}. Abra o anexo para o adicionar ao seu calendário.',
+  'booked_not_emailed': 'Não conseguimos enviar-lhe uma cópia por e-mail agora, por isso adicione-o ao seu calendário com o botão acima. O horário em si está marcado.',
 
   // Hints for the host
-  'host_hint': 'É o organizador — escolha abaixo o horário final com {button}, e todos os que tiverem a ligação vão vê-lo.',
+  'host_hint': 'É o organizador. Escolha abaixo o horário final com {button}, e todos os que tiverem a ligação vão vê-lo.',
   'host_hint_button': 'Confirmar este horário',
-  'host_booking_hint': 'Esta é uma página de marcação. Envie a ligação a uma pessoa — o horário que ela escolher fica marcado de imediato, e ambos recebem um convite de calendário.',
+  'host_booking_hint': 'Esta é uma página de marcação. Envie a ligação a uma pessoa. O horário que ela escolher fica marcado de imediato, e ambos recebem um convite de calendário.',
 
   // The private admin link
   'admin_checking': 'A verificar a sua ligação de administração…',
@@ -57,12 +57,12 @@ const poll: Draft['poll'] = {
   'on_device_elsewhere': "Este navegador tem a ligação de administração privada desta sondagem, mas neste momento não a gere, normalmente porque a sessão daqui terminou.",
   'on_device_manage_here': "Gerir aqui",
   'on_device_failed': "A ligação de administração deste navegador não funcionou para esta sondagem. Recarregue a página para tentar de novo ou abra a própria ligação de administração.",
-  'signed_in_as': 'Sessão iniciada como {email} — {signout}',
+  'signed_in_as': 'Sessão iniciada como {email} · {signout}',
   'sign_out': 'Terminar sessão',
 
   // An expired poll
-  'expired_one': 'A ligação desta sondagem expirou — agora é só de leitura, e será apagada {count} dia depois de ter expirado, com todas as respostas.',
-  'expired_other': 'A ligação desta sondagem expirou — agora é só de leitura, e será apagada {count} dias depois de ter expirado, com todas as respostas.',
+  'expired_one': 'A ligação desta sondagem expirou. Agora é só de leitura, e será apagada {count} dia depois de ter expirado, com todas as respostas.',
+  'expired_other': 'A ligação desta sondagem expirou. Agora é só de leitura, e será apagada {count} dias depois de ter expirado, com todas as respostas.',
 
   // Answering the poll
   'respond_title_days': 'Está disponível nestes dias?',
@@ -78,9 +78,9 @@ const poll: Draft['poll'] = {
   'edit_link_ok': 'A sua ligação de edição funcionou: estas são as suas respostas. Altere-as e guarde.',
   'edit_link_failed': 'Essa ligação de edição não corresponde a nenhuma resposta desta sondagem. Pode ter sido removida. Ainda pode responder abaixo.',
   'name_claimed': '«{name}» já respondeu a esta sondagem, e só essa pessoa pode alterar essas respostas. Se for o seu caso, abra a ligação de edição que recebeu, ou use o dispositivo em que respondeu. Se não, acrescente uma inicial ou o apelido.',
-  'name_unclaimed': '«{name}» já respondeu a esta sondagem. Guardar vai substituir essas respostas — não há problema se forem suas. Se não forem, acrescente uma inicial ou o apelido para não substituir as de outra pessoa.',
+  'name_unclaimed': '«{name}» já respondeu a esta sondagem. Guardar vai substituir essas respostas, não há problema se forem suas. Se não forem, acrescente uma inicial ou o apelido para não substituir as de outra pessoa.',
   'name_similar': 'Alguém já respondeu como «{name}». Acrescente uma inicial ou o apelido para que se possa distinguir.',
-  'email_note': 'Deixe o seu e-mail e receberá a data final (com um convite de calendário) quando o organizador a confirmar. Só o organizador o pode ver — nunca os outros participantes.',
+  'email_note': 'Deixe o seu e-mail e receberá a data final (com um convite de calendário) quando o organizador a confirmar. Só o organizador o pode ver, nunca os outros participantes.',
   'all_day': 'Todo o dia',
   'answer_yes': 'Sim 👍',
   'answer_maybe': 'Se for preciso',
@@ -88,24 +88,24 @@ const poll: Draft['poll'] = {
   'saving': 'A guardar…',
   'replace_answers': 'Substituir as respostas de {name}',
   'save_availability': 'Guardar a minha disponibilidade',
-  'saved': 'Guardado — obrigado!',
+  'saved': 'Guardado, obrigado!',
   'removing': 'A remover…',
   'remove_my_answers': 'Remover as minhas respostas',
-  'next_with_email': 'O organizador escolhe o horário final quando todos tiverem respondido — nessa altura enviamos-lho por e-mail, com um convite de calendário.',
+  'next_with_email': 'O organizador escolhe o horário final quando todos tiverem respondido. Nessa altura enviamos-lho por e-mail, com um convite de calendário.',
   'next_without_email': 'O organizador escolhe o horário final quando todos tiverem respondido. Abra esta ligação novamente para o ver, ou indique o seu e-mail acima e guarde de novo para o receber.',
 
   // Errors while answering
   'err_name': 'Indique o seu nome para que saibam quem é.',
-  'err_email': 'Esse e-mail não parece correto — corrija-o ou deixe-o em branco.',
-  'err_email_store_why': 'A sua disponibilidade foi guardada, mas não foi possível guardar o seu e-mail — {why}.',
-  'err_email_store': 'A sua disponibilidade foi guardada, mas não foi possível guardar o seu e-mail — tente guardar novamente.',
+  'err_email': 'Esse e-mail não parece correto: corrija-o ou deixe-o em branco.',
+  'err_email_store_why': 'A sua disponibilidade foi guardada, mas não foi possível guardar o seu e-mail: {why}.',
+  'err_email_store': 'A sua disponibilidade foi guardada, mas não foi possível guardar o seu e-mail. Tente guardar novamente.',
   'err_save': 'Não foi possível guardar a sua resposta.',
 
   // Removing answers
   'remove_confirm_host': 'Remover as respostas de {name} desta sondagem? Não é possível anular.',
   'remove_confirm_own': 'Remover as suas respostas desta sondagem? Não é possível anular.',
   'remove_confirm_button': 'Remover',
-  'err_remove_host': 'Não foi possível remover essa resposta — recarregue a página e tente novamente.',
+  'err_remove_host': 'Não foi possível remover essa resposta. Recarregue a página e tente novamente.',
   'err_remove_own': 'Só a pessoa que deu estas respostas as pode remover.',
   'err_remove': 'Não foi possível remover essas respostas.',
   'err_confirm': 'Não foi possível confirmar o horário.',
@@ -113,7 +113,7 @@ const poll: Draft['poll'] = {
   // A booking page: the guest picks one time
   'pick_day': 'Escolha um dia',
   'pick_time': 'Escolha um horário',
-  'booking_intro': 'O que escolher fica marcado de imediato — não há mais nada a enviar, e não precisa de conta.',
+  'booking_intro': 'O que escolher fica marcado de imediato: não há mais nada a enviar, e não precisa de conta.',
   'booking_email_note': 'O seu convite de calendário é enviado para aqui. Só é usado para esta marcação.',
   'booking': 'A marcar…',
   'book_day': 'Marcar este dia',
@@ -125,14 +125,14 @@ const poll: Draft['poll'] = {
   'err_book_name': 'Indique o seu nome para que saibam com quem se vão encontrar.',
   'err_book_email': 'Indique o endereço de e-mail para onde deve ir o seu convite.',
   'err_book': 'Não foi possível marcar esse horário.',
-  'cancel_not_notified': 'A marcação foi cancelada e a página está novamente aberta — mas não conseguimos enviar um e-mail ao seu convidado. Avise-o diretamente.',
+  'cancel_not_notified': 'A marcação foi cancelada e a página está novamente aberta, mas não conseguimos enviar um e-mail ao seu convidado. Avise-o diretamente.',
   'err_cancel': 'Não foi possível cancelar essa marcação.',
 
   // A booking was made but an email bounced (host only)
-  'notify_title': 'Este horário está marcado — mas um e-mail não chegou.',
+  'notify_title': 'Este horário está marcado, mas um e-mail não chegou.',
   'notify_your_guest': 'o seu convidado',
   'notify_both': 'Nem o organizador nem {who} receberam um e-mail sobre isto. O horário fica reservado de qualquer forma, por isso vale a pena contactar diretamente essa pessoa para o confirmar.',
-  'notify_invitee': 'Não conseguimos enviar um e-mail a {who}, por isso pode não saber que está confirmado. O horário está reservado — contactar diretamente essa pessoa é a solução segura.',
+  'notify_invitee': 'Não conseguimos enviar um e-mail a {who}, por isso pode não saber que está confirmado. O horário está reservado. Contactar diretamente essa pessoa é a solução segura.',
   'notify_host': '{who} recebeu o e-mail e tem os detalhes, mas a sua cópia foi devolvida. Verifique o endereço da sua conta, se estava à espera dela.',
 
   // Results
@@ -141,8 +141,8 @@ const poll: Draft['poll'] = {
   'results_nobody': 'Ninguém respondeu.',
   'results_responded_one': '{count} pessoa respondeu.',
   'results_responded_other': '{count} pessoas responderam.',
-  'no_responses_host': 'Ainda sem respostas — partilhe a ligação para começar.',
-  'no_responses_guest': 'Ainda sem respostas — a sua será a primeira.',
+  'no_responses_host': 'Ainda sem respostas. Partilhe a ligação para começar.',
+  'no_responses_guest': 'Ainda sem respostas. A sua será a primeira.',
   'confirmed_chip': '✓ Confirmado',
   'best_chip': 'Melhor',
   'tally_maybe_one': '{count} talvez',
@@ -187,10 +187,10 @@ const poll: Draft['poll'] = {
   'reconnect_to_add': 'Voltar a ligar {provider} para o adicionar',
   'added_to': 'Adicionado a {providers} ✓',
   'list_two': '{a} e {b}',
-  'cal_stale': 'O seu calendário foi ligado só para a disponibilidade — volte a ligá-lo uma vez para permitir adicionar eventos.',
+  'cal_stale': 'O seu calendário foi ligado só para a disponibilidade. Volte a ligá-lo uma vez para permitir adicionar eventos.',
   'cal_stale_hint': 'Ligado só para a disponibilidade. Voltar a ligar uma vez permite pôr este horário diretamente na sua agenda.',
-  'cal_add_hint': 'Põe este horário no seu próprio calendário. Pode clicar duas vezes sem problema — atualiza o mesmo evento.',
-  'cal_expired': 'A ligação do seu calendário expirou — volte a ligá-lo no ecrã de criação.',
+  'cal_add_hint': 'Põe este horário no seu próprio calendário. Pode clicar duas vezes sem problema: atualiza o mesmo evento.',
+  'cal_expired': 'A ligação do seu calendário expirou. Volte a ligá-lo no ecrã de criação.',
   'cal_add_failed': 'Não foi possível adicionar isto ao seu calendário.',
   'cal_popups': 'Permita pop-ups neste site para voltar a ligar o seu calendário.',
   'cal_claim_failed': 'Não foi possível concluir a ligação do seu calendário.',

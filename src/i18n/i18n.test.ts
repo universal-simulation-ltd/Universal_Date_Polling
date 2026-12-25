@@ -46,6 +46,13 @@ describe('i18n dictionaries', () => {
     for (const [key, value] of english) expect(value.trim(), key).not.toBe('')
   })
 
+  // The house style: a comma, a colon, brackets or a new sentence instead.
+  it('has no long dash in any language', () => {
+    const wrong = Object.entries({ en, ...TRANSLATIONS }).flatMap(([lang, dict]) =>
+      [...flat(dict)].filter(([, value]) => value.includes('\u2014')).map(([key]) => `${lang} ${key}`))
+    expect(wrong).toEqual([])
+  })
+
   for (const lang of SUITE) {
     describe(lang, () => {
       const dict = TRANSLATIONS[lang] ? flat(TRANSLATIONS[lang]) : new Map<string, string>()

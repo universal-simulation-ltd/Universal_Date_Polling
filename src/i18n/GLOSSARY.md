@@ -101,6 +101,8 @@ quotes in bold match the app's labels word for word.
 
 ## Style
 
+- No long dash (—) in any string: a comma, a colon, brackets or a new sentence
+  instead. `npm test` checks.
 - Sentence case for labels and headings (German nouns keep their capital).
 - Per-language punctuation: French « … » and a non-breaking space before
   : ; ? !, German „…“, Spanish/Italian/pt-PT «…», pt-BR and Turkish “…”.

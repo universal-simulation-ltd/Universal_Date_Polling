@@ -6,12 +6,12 @@ const mypolls: Draft['mypolls'] = {
   // Heading
   'title_active': 'As suas sondagens ativas',
   'title': 'As suas sondagens',
-  'nothing_active_one_poll': 'Nada ativo de momento — a sua sondagem expirou.',
-  'nothing_active_polls': 'Nada ativo de momento — as suas sondagens expiraram.',
+  'nothing_active_one_poll': 'Nada ativo de momento: a sua sondagem expirou.',
+  'nothing_active_polls': 'Nada ativo de momento: as suas sondagens expiraram.',
 
   // Loading
   'load_failed': 'Não foi possível carregar as suas sondagens. {retry}',
-  'some_missing': 'Podem faltar algumas das suas sondagens nesta lista — {retry}.',
+  'some_missing': 'Podem faltar algumas das suas sondagens nesta lista: {retry}.',
   'some_missing_retry': 'tentar novamente',
 
   // A poll row
@@ -31,8 +31,8 @@ const mypolls: Draft['mypolls'] = {
   'hide_expired_other': 'Ocultar {count} expiradas',
   'deleting': 'A eliminar…',
   'select_poll': 'Selecionar {title}',
-  'delete_failed_one': 'Não foi possível eliminar essa sondagem — tente novamente.',
-  'delete_failed_some': 'Não foi possível eliminar {failed} de {total} sondagens — tente novamente.',
+  'delete_failed_one': 'Não foi possível eliminar essa sondagem. Tente novamente.',
+  'delete_failed_some': 'Não foi possível eliminar {failed} de {total} sondagens. Tente novamente.',
   'select': 'Selecionar',
   'delete_poll': 'Eliminar {title}',
   'deleted': '“{title}” eliminada.',

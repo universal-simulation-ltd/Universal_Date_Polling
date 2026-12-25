@@ -21,6 +21,7 @@
     "test:adminlink": "node e2e/adminlink.e2e.mjs",
     "test:selection": "node e2e/selection.e2e.mjs",
     "test:live": "node e2e/live.e2e.mjs",
+    "test:replyby": "node e2e/replyby.e2e.mjs",
     "test:runagain": "node e2e/runagain.e2e.mjs",
     "test:swipe": "node e2e/swipe.e2e.mjs",
     "build:desktop": "tsc -b && vite build --mode desktop",

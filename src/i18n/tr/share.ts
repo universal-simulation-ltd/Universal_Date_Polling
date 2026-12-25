@@ -25,8 +25,8 @@ const share: Draft['share'] = {
 
   // Add to calendar (AddToCalendar)
   'calendar_button': 'Takvime ekle',
-  'calendar_guests_one': 'O saatte uygun olan kişiyi davet eder — davetliler kutusunda yer alır ve siz kaydedene kadar hiçbir şey gönderilmez.',
-  'calendar_guests_other': 'O saatte uygun olan {count} kişiyi davet eder — davetliler kutusunda yer alırlar ve siz kaydedene kadar hiçbir şey gönderilmez.',
+  'calendar_guests_one': 'O saatte uygun olan kişiyi davet eder: davetliler kutusunda yer alır ve siz kaydedene kadar hiçbir şey gönderilmez.',
+  'calendar_guests_other': 'O saatte uygun olan {count} kişiyi davet eder: davetliler kutusunda yer alırlar ve siz kaydedene kadar hiçbir şey gönderilmez.',
   'calendar_ics': 'Apple / diğer (.ics)',
 }
 

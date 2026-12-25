@@ -25,8 +25,8 @@ const share: Draft['share'] = {
 
   // Add to calendar (AddToCalendar)
   'calendar_button': 'Adicionar ao calendário',
-  'calendar_guests_one': 'Convida a pessoa disponível nesse horário — está na caixa de convidados, e nada é enviado até guardar.',
-  'calendar_guests_other': 'Convida as {count} pessoas disponíveis nesse horário — estão na caixa de convidados, e nada é enviado até guardar.',
+  'calendar_guests_one': 'Convida a pessoa disponível nesse horário: está na caixa de convidados, e nada é enviado até guardar.',
+  'calendar_guests_other': 'Convida as {count} pessoas disponíveis nesse horário: estão na caixa de convidados, e nada é enviado até guardar.',
   'calendar_ics': 'Apple / outro (.ics)',
 }
 

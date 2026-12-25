@@ -17,7 +17,7 @@ const slots: Draft['slots'] = {
   // Whole days (a month calendar)
   'previous_month': 'Önceki ay',
   'next_month': 'Sonraki ay',
-  'no_days_yet': 'Henüz gün yok — önermek istediğiniz günlere tıklayın.',
+  'no_days_yet': 'Henüz gün yok. Önermek istediğiniz günlere tıklayın.',
   'days_selected_one': '{count} gün seçildi',
   'days_selected_other': '{count} gün seçildi',
   'remove_day': '{day} tarihini kaldır',
@@ -27,10 +27,10 @@ const slots: Draft['slots'] = {
   'time': 'Saat',
   'length': 'Süre',
   'add_time': 'Saat ekle',
-  'no_times_yet': 'Henüz saat yok — yukarıdan bir tarih ve saat seçip {button} düğmesine basın.',
+  'no_times_yet': 'Henüz saat yok. Yukarıdan bir tarih ve saat seçip {button} düğmesine basın.',
   'remove_time': '{day} {time} saatini kaldır',
-  'past_moved': 'Geçmişte bir saat seçemezsiniz — {day}, {time} olarak ileri alındı.',
-  'dst_gap': 'Dikkat — {zone} diliminde {day} günü {time} diye bir saat yok: o gece saatler ileri alınıyor, bu yüzden bu zaman aralığı {lands} olur.',
+  'past_moved': 'Geçmişte bir saat seçemezsiniz. {day}, {time} olarak ileri alındı.',
+  'dst_gap': 'Dikkat: {zone} diliminde {day} günü {time} diye bir saat yok: o gece saatler ileri alınıyor, bu yüzden bu zaman aralığı {lands} olur.',
 
   // Calendar (a week grid you drag on)
   'previous_week': 'Önceki hafta',
@@ -40,7 +40,7 @@ const slots: Draft['slots'] = {
   'busy_legend': 'Çizgili = bağlı takviminizde dolu.',
   'syncing': 'Takviminiz eşitleniyor…',
   'syncing_sr': 'Takviminiz eşitleniyor.',
-  'time_passed': 'Bu saat geçti — ileri bir zaman aralığı seçin.',
+  'time_passed': 'Bu saat geçti. İleri bir zaman aralığı seçin.',
   'already_proposed': 'Bu saati zaten önerdiniz.',
   'slot_title': '{time} · {length} · taşımak için sürükleyin, kaldırmak için tıklayın',
 

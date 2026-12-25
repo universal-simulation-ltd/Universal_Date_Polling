@@ -15,7 +15,7 @@ const poll: Draft['poll'] = {
   // The line under the poll's title
   'header_booked': 'Bu zaman için randevu alındı.',
   'header_waiting': 'Davetlinizin bir zaman seçmesi bekleniyor.',
-  'header_pick': 'Size uyan zamanı seçin — randevu hemen alınır.',
+  'header_pick': 'Size uyan zamanı seçin: randevu hemen alınır.',
   'header_first': 'İlk yanıt veren siz olun.',
   'header_responded_one': '{count} kişi yanıt verdi.',
   'header_responded_other': '{count} kişi yanıt verdi.',
@@ -27,14 +27,14 @@ const poll: Draft['poll'] = {
 
   // The guest has just booked (booking page)
   'booked_title': 'Randevunuz alındı.',
-  'booked_via_calendar': '{email} adresine bir takvim daveti gönderiliyor — kabul ettiğinizde toplantı takviminize eklenir.',
-  'booked_emailed': 'Daveti {email} adresine e-postayla gönderdik — takviminize eklemek için eki açın.',
-  'booked_not_emailed': 'Şu anda size bir kopya e-postayla gönderemedik; yukarıdaki düğmeden takviminize ekleyin — randevunun kendisi alındı.',
+  'booked_via_calendar': '{email} adresine bir takvim daveti gönderiliyor. Kabul ettiğinizde toplantı takviminize eklenir.',
+  'booked_emailed': 'Daveti {email} adresine e-postayla gönderdik. Takviminize eklemek için eki açın.',
+  'booked_not_emailed': 'Şu anda size bir kopya e-postayla gönderemedik; yukarıdaki düğmeden takviminize ekleyin. Randevunun kendisi alındı.',
 
   // Hints for the host
-  'host_hint': 'Düzenleyen sizsiniz — son zamanı aşağıda {button} ile seçin; bağlantıya sahip herkes bunu görecek.',
+  'host_hint': 'Düzenleyen sizsiniz. Son zamanı aşağıda {button} ile seçin; bağlantıya sahip herkes bunu görecek.',
   'host_hint_button': 'Bu zamanı onayla',
-  'host_booking_hint': 'Bu bir randevu sayfası. Bağlantıyı tek bir kişiye gönderin — hangi zamanı seçerse randevu hemen alınır ve ikiniz de bir takvim daveti alırsınız.',
+  'host_booking_hint': 'Bu bir randevu sayfası. Bağlantıyı tek bir kişiye gönderin. Hangi zamanı seçerse randevu hemen alınır ve ikiniz de bir takvim daveti alırsınız.',
 
   // The private admin link
   'admin_checking': 'Yönetici bağlantınız kontrol ediliyor…',
@@ -57,12 +57,12 @@ const poll: Draft['poll'] = {
   'on_device_elsewhere': "Bu tarayıcıda bu anketin özel yönetici bağlantısı var, ancak şu anda anketi yönetmiyor; genellikle buradaki oturum sona erdiği için.",
   'on_device_manage_here': "Burada yönet",
   'on_device_failed': "Bu tarayıcının yönetici bağlantısı bu ankette çalışmadı. Yeniden denemek için sayfayı yenileyin ya da yönetici bağlantısının kendisini açın.",
-  'signed_in_as': '{email} olarak oturum açıldı — {signout}',
+  'signed_in_as': '{email} olarak oturum açıldı · {signout}',
   'sign_out': 'Çıkış yap',
 
   // An expired poll
-  'expired_one': 'Bu anketin bağlantısının süresi doldu — artık salt okunur ve sürenin dolmasından {count} gün sonra yanıtlarıyla birlikte silinecek.',
-  'expired_other': 'Bu anketin bağlantısının süresi doldu — artık salt okunur ve sürenin dolmasından {count} gün sonra yanıtlarıyla birlikte silinecek.',
+  'expired_one': 'Bu anketin bağlantısının süresi doldu. Artık salt okunur ve sürenin dolmasından {count} gün sonra yanıtlarıyla birlikte silinecek.',
+  'expired_other': 'Bu anketin bağlantısının süresi doldu. Artık salt okunur ve sürenin dolmasından {count} gün sonra yanıtlarıyla birlikte silinecek.',
 
   // Answering the poll
   'respond_title_days': 'Bu günlerde uygun musunuz?',
@@ -78,9 +78,9 @@ const poll: Draft['poll'] = {
   'edit_link_ok': 'Düzenleme bağlantınız çalıştı: bunlar sizin yanıtlarınız. Değiştirip kaydedin.',
   'edit_link_failed': 'Bu düzenleme bağlantısı bu anketteki bir yanıtla eşleşmiyor. Kaldırılmış olabilir. Yine de aşağıda yanıt verebilirsiniz.',
   'name_claimed': '“{name}” bu ankete zaten yanıt verdi ve bu yanıtları yalnızca o kişi değiştirebilir. Bu sizseniz size verilen düzenleme bağlantısını açın ya da yanıt verdiğiniz cihazı kullanın. Değilse adınıza bir baş harf veya soyadınızı ekleyin.',
-  'name_unclaimed': '“{name}” bu ankete zaten yanıt verdi. Kaydederseniz o yanıtların yerine geçer — sizinse sorun değil. Değilse başkasının yanıtlarının üzerine yazmamak için adınıza bir baş harf veya soyadınızı ekleyin.',
+  'name_unclaimed': '“{name}” bu ankete zaten yanıt verdi. Kaydederseniz o yanıtların yerine geçer, sizinse sorun değil. Değilse başkasının yanıtlarının üzerine yazmamak için adınıza bir baş harf veya soyadınızı ekleyin.',
   'name_similar': 'Biri zaten “{name}” adıyla yanıt verdi. Sizi ayırt edebilmeleri için adınıza bir baş harf veya soyadınızı ekleyin.',
-  'email_note': 'E-postanızı bırakırsanız düzenleyen kişi son tarihi onayladığında bunu (bir takvim davetiyle birlikte) alırsınız. Adresinizi yalnızca düzenleyen kişi görebilir — diğer katılımcılar asla göremez.',
+  'email_note': 'E-postanızı bırakırsanız düzenleyen kişi son tarihi onayladığında bunu (bir takvim davetiyle birlikte) alırsınız. Adresinizi yalnızca düzenleyen kişi görebilir, diğer katılımcılar asla göremez.',
   'all_day': 'Tüm gün',
   'answer_yes': 'Evet 👍',
   'answer_maybe': 'Gerekirse',
@@ -88,24 +88,24 @@ const poll: Draft['poll'] = {
   'saving': 'Kaydediliyor…',
   'replace_answers': 'Yanıtları değiştir: {name}',
   'save_availability': 'Uygunluğumu kaydet',
-  'saved': 'Kaydedildi — teşekkürler!',
+  'saved': 'Kaydedildi, teşekkürler!',
   'removing': 'Kaldırılıyor…',
   'remove_my_answers': 'Yanıtlarımı kaldır',
-  'next_with_email': 'Herkes yanıt verdikten sonra düzenleyen kişi son zamanı seçer — o zaman bunu size bir takvim davetiyle birlikte e-postayla göndereceğiz.',
+  'next_with_email': 'Herkes yanıt verdikten sonra düzenleyen kişi son zamanı seçer. O zaman bunu size bir takvim davetiyle birlikte e-postayla göndereceğiz.',
   'next_without_email': 'Herkes yanıt verdikten sonra düzenleyen kişi son zamanı seçer. Görmek için bu bağlantıyı yeniden açın ya da size gönderilmesi için yukarıya e-postanızı ekleyip yeniden kaydedin.',
 
   // Errors while answering
   'err_name': 'Kim olduğunuzu bilsinler diye adınızı ekleyin.',
-  'err_email': 'Bu e-posta doğru görünmüyor — düzeltin ya da boş bırakın.',
-  'err_email_store_why': 'Uygunluğunuz kaydedildi, ancak e-postanız saklanamadı — {why}.',
-  'err_email_store': 'Uygunluğunuz kaydedildi, ancak e-postanız saklanamadı — yeniden kaydetmeyi deneyin.',
+  'err_email': 'Bu e-posta doğru görünmüyor: düzeltin ya da boş bırakın.',
+  'err_email_store_why': 'Uygunluğunuz kaydedildi, ancak e-postanız saklanamadı: {why}.',
+  'err_email_store': 'Uygunluğunuz kaydedildi, ancak e-postanız saklanamadı. Yeniden kaydetmeyi deneyin.',
   'err_save': 'Yanıtınız kaydedilemedi.',
 
   // Removing answers
   'remove_confirm_host': '“{name}” adlı kişinin yanıtları bu anketten kaldırılsın mı? Bu işlem geri alınamaz.',
   'remove_confirm_own': 'Yanıtlarınız bu anketten kaldırılsın mı? Bu işlem geri alınamaz.',
   'remove_confirm_button': 'Kaldır',
-  'err_remove_host': 'Bu yanıt kaldırılamadı — sayfayı yenileyip tekrar deneyin.',
+  'err_remove_host': 'Bu yanıt kaldırılamadı. Sayfayı yenileyip tekrar deneyin.',
   'err_remove_own': 'Bu yanıtları yalnızca veren kişi kaldırabilir.',
   'err_remove': 'Bu yanıtlar kaldırılamadı.',
   'err_confirm': 'Zaman onaylanamadı.',
@@ -113,7 +113,7 @@ const poll: Draft['poll'] = {
   // A booking page: the guest picks one time
   'pick_day': 'Bir gün seçin',
   'pick_time': 'Bir saat seçin',
-  'booking_intro': 'Hangisini seçerseniz randevu hemen alınır — geri göndermeniz gereken başka bir şey yok ve hesap gerekmez.',
+  'booking_intro': 'Hangisini seçerseniz randevu hemen alınır: geri göndermeniz gereken başka bir şey yok ve hesap gerekmez.',
   'booking_email_note': 'Takvim davetiniz bu adrese gelir. Yalnızca bu randevu için kullanılır.',
   'booking': 'Randevu alınıyor…',
   'book_day': 'Bu gün için randevu al',
@@ -125,14 +125,14 @@ const poll: Draft['poll'] = {
   'err_book_name': 'Kiminle görüşeceklerini bilsinler diye adınızı ekleyin.',
   'err_book_email': 'Davetinizin gideceği e-posta adresini ekleyin.',
   'err_book': 'Bu zaman için randevu alınamadı.',
-  'cancel_not_notified': 'Randevu iptal edildi ve sayfa yeniden açıldı — ancak davetlinize e-posta gönderemedik. Lütfen kendisine siz haber verin.',
+  'cancel_not_notified': 'Randevu iptal edildi ve sayfa yeniden açıldı, ancak davetlinize e-posta gönderemedik. Lütfen kendisine siz haber verin.',
   'err_cancel': 'Bu randevu iptal edilemedi.',
 
   // A booking was made but an email bounced (host only)
-  'notify_title': 'Bu zaman için randevu alındı — ancak bir e-posta ulaşmadı.',
+  'notify_title': 'Bu zaman için randevu alındı, ancak bir e-posta ulaşmadı.',
   'notify_your_guest': 'davetliniz',
   'notify_both': 'Siz de {who} de bu konuda e-posta almadınız. Zaman her durumda ayrılmış durumda; onaylamak için doğrudan iletişime geçmeniz iyi olur.',
-  'notify_invitee': '{who} e-postayla bilgilendirilemedi; bu yüzden onaylandığını bilmiyor olabilir. Zaman ayrılmış durumda — doğrudan iletişime geçmek en güvenilir çözüm.',
+  'notify_invitee': '{who} e-postayla bilgilendirilemedi; bu yüzden onaylandığını bilmiyor olabilir. Zaman ayrılmış durumda. Doğrudan iletişime geçmek en güvenilir çözüm.',
   'notify_host': '{who} e-postayı aldı ve ayrıntılar elinde, ancak size gönderdiğimiz kopya geri döndü. Bekliyorduysanız hesabınızdaki adresi kontrol edin.',
 
   // Results
@@ -141,8 +141,8 @@ const poll: Draft['poll'] = {
   'results_nobody': 'Kimse yanıt vermedi.',
   'results_responded_one': '{count} kişi yanıt verdi.',
   'results_responded_other': '{count} kişi yanıt verdi.',
-  'no_responses_host': 'Henüz yanıt yok — başlamak için bağlantıyı paylaşın.',
-  'no_responses_guest': 'Henüz yanıt yok — ilk yanıt sizinki olacak.',
+  'no_responses_host': 'Henüz yanıt yok. Başlamak için bağlantıyı paylaşın.',
+  'no_responses_guest': 'Henüz yanıt yok. İlk yanıt sizinki olacak.',
   'confirmed_chip': '✓ Onaylandı',
   'best_chip': 'En iyi',
   'tally_maybe_one': '{count} gerekirse',
@@ -187,10 +187,10 @@ const poll: Draft['poll'] = {
   'reconnect_to_add': 'Eklemek için yeniden bağlan ({provider})',
   'added_to': 'Eklendi: {providers} ✓',
   'list_two': '{a} ve {b}',
-  'cal_stale': 'Takviminiz yalnızca uygunluk için bağlanmıştı — etkinlik eklemeye izin vermek için bir kez yeniden bağlayın.',
+  'cal_stale': 'Takviminiz yalnızca uygunluk için bağlanmıştı. Etkinlik eklemeye izin vermek için bir kez yeniden bağlayın.',
   'cal_stale_hint': 'Yalnızca uygunluk için bağlı. Bir kez yeniden bağlarsanız bu zaman doğrudan takviminize eklenebilir.',
-  'cal_add_hint': 'Bu zamanı kendi takviminize ekler. İki kez tıklamak sorun değil — aynı etkinliği günceller.',
-  'cal_expired': 'Takvim bağlantınızın süresi doldu — oluşturma ekranından yeniden bağlayın.',
+  'cal_add_hint': 'Bu zamanı kendi takviminize ekler. İki kez tıklamak sorun değil: aynı etkinliği günceller.',
+  'cal_expired': 'Takvim bağlantınızın süresi doldu. Oluşturma ekranından yeniden bağlayın.',
   'cal_add_failed': 'Bu, takviminize eklenemedi.',
   'cal_popups': 'Takviminizi yeniden bağlamak için bu sitede açılır pencerelere izin verin.',
   'cal_claim_failed': 'Takviminizin bağlantısı tamamlanamadı.',

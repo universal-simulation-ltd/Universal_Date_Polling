@@ -16,7 +16,7 @@ export default {
   // The line under the poll's title
   'header_booked': 'This time is booked.', // a booking page that has been booked
   'header_waiting': 'Waiting for your guest to pick a time.', // the host, on their own booking page
-  'header_pick': "Pick the time that suits you — it's booked straight away.", // the guest, on a booking page
+  'header_pick': "Pick the time that suits you: it's booked straight away.", // the guest, on a booking page
   'header_first': 'Be the first to respond.',
   'header_responded_one': '{count} person has responded.',
   'header_responded_other': '{count} people have responded.',
@@ -28,14 +28,14 @@ export default {
 
   // The guest has just booked (booking page)
   'booked_title': "You're booked in.",
-  'booked_via_calendar': 'A calendar invitation is on its way to {email} — accept it and the meeting lands in your calendar.',
-  'booked_emailed': "We've emailed the invite to {email} — open the attachment to add it to your calendar.",
-  'booked_not_emailed': "We couldn't email you a copy just now, so add it to your calendar from the button above — the time itself is booked.",
+  'booked_via_calendar': 'A calendar invitation is on its way to {email}. Accept it and the meeting lands in your calendar.',
+  'booked_emailed': "We've emailed the invite to {email}. Open the attachment to add it to your calendar.",
+  'booked_not_emailed': "We couldn't email you a copy just now, so add it to your calendar from the button above. The time itself is booked.",
 
   // Hints for the host
-  'host_hint': "You're the host — pick the final time below with {button}, and everyone with the link will see it.", // {button} is the "Confirm this time" label (host_hint_button)
+  'host_hint': "You're the host. Pick the final time below with {button}, and everyone with the link will see it.", // {button} is the "Confirm this time" label (host_hint_button)
   'host_hint_button': 'Confirm this time', // must match confirm_this_time without the tick
-  'host_booking_hint': "This is a booking page. Send the link to one person — whichever time they pick is booked immediately, and you'll both get a calendar invite.",
+  'host_booking_hint': "This is a booking page. Send the link to one person. Whichever time they pick is booked immediately, and you'll both get a calendar invite.",
 
   // The private admin link
   'admin_checking': 'Checking your admin link…',
@@ -57,15 +57,15 @@ export default {
   'manage_failed': 'That link has expired or has already been used. Ask for a new one below.',
   'admin_failed_email': 'Gave your email when you made the poll? Ask for a link to it below.', // under admin_failed; "below" is the manage_summary fold-out
   // The poll page, opened without the admin link in a browser that holds it while none of its sessions manages the poll
-  'on_device_elsewhere': "This browser has this poll's private admin link, but isn't managing the poll just now — usually because its session here ended.",
+  'on_device_elsewhere': "This browser has this poll's private admin link, but isn't managing the poll just now, usually because its session here ended.",
   'on_device_manage_here': "Manage it here", // the button under on_device_elsewhere
   'on_device_failed': "This browser's admin link didn't work for this poll. Reload the page to try again, or open the admin link itself.",
-  'signed_in_as': 'Signed in as {email} — {signout}', // {signout} is the "Sign out" button
+  'signed_in_as': 'Signed in as {email} · {signout}', // {signout} is the "Sign out" button
   'sign_out': 'Sign out',
 
   // An expired poll ({count} is how many days after expiry it is deleted)
-  'expired_one': "This poll's link has expired — it's read-only now, and it will be deleted {count} day after it expired, answers and all.",
-  'expired_other': "This poll's link has expired — it's read-only now, and it will be deleted {count} days after it expired, answers and all.",
+  'expired_one': "This poll's link has expired. It's read-only now, and it will be deleted {count} day after it expired, answers and all.",
+  'expired_other': "This poll's link has expired. It's read-only now, and it will be deleted {count} days after it expired, answers and all.",
 
   // Answering the poll
   'respond_title_days': 'Are you free on these days?',
@@ -81,9 +81,9 @@ export default {
   'edit_link_ok': 'Your edit link worked: these are your answers. Change them and save.',
   'edit_link_failed': 'That edit link doesn’t match an answer on this poll. It may have been removed. You can still answer below.',
   'name_claimed': '“{name}” has already answered this poll, and only they can change those answers. If that’s you, open the edit link you were given, or use the device you answered on. If not, add an initial or your surname.',
-  'name_unclaimed': '“{name}” has already answered this poll. Saving will replace those answers — fine if they’re yours. If not, add an initial or your surname so you don’t overwrite someone else.',
+  'name_unclaimed': '“{name}” has already answered this poll. Saving will replace those answers, which is fine if they’re yours. If not, add an initial or your surname so you don’t overwrite someone else.',
   'name_similar': 'Someone has already answered as “{name}”. Add an initial or your surname so people can tell you apart.',
-  'email_note': "Leave your email and you'll get the final date (with a calendar invite) once the host confirms it. Only the host can see it — never other respondents.",
+  'email_note': "Leave your email and you'll get the final date (with a calendar invite) once the host confirms it. Only the host can see it, never other respondents.",
   'all_day': 'All day', // in place of a time range, for a whole-day option
   'answer_yes': 'Yes 👍', // answer button, short; keep the emoji
   'answer_maybe': 'If need be', // answer button: available, but not ideal
@@ -91,24 +91,24 @@ export default {
   'saving': 'Saving…',
   'replace_answers': 'Replace {name}’s answers', // save button when the name has an older answer
   'save_availability': 'Save my availability', // save button
-  'saved': 'Saved — thanks!',
+  'saved': 'Saved, thanks!',
   'removing': 'Removing…',
   'remove_my_answers': 'Remove my answers',
-  'next_with_email': "The host picks the final time once everyone's answered — we'll email it to you then, with a calendar invite.",
+  'next_with_email': "The host picks the final time once everyone's answered. We'll email it to you then, with a calendar invite.",
   'next_without_email': "The host picks the final time once everyone's answered. Open this link again to see it, or add your email above and save again to have it sent to you.",
 
   // Errors while answering
   'err_name': 'Add your name so people know who you are.',
-  'err_email': "That email doesn't look right — fix it or leave it blank.",
-  'err_email_store_why': "Your availability was saved, but your email couldn't be stored — {why}.", // {why} is the server's reason
-  'err_email_store': "Your availability was saved, but your email couldn't be stored — try saving again.",
+  'err_email': "That email doesn't look right: fix it or leave it blank.",
+  'err_email_store_why': "Your availability was saved, but your email couldn't be stored: {why}.", // {why} is the server's reason
+  'err_email_store': "Your availability was saved, but your email couldn't be stored. Try saving again.",
   'err_save': 'Could not save your response.',
 
   // Removing answers
   'remove_confirm_host': 'Remove {name}’s answers from this poll? This can’t be undone.',
   'remove_confirm_own': 'Remove your answers from this poll? This can’t be undone.',
   'remove_confirm_button': 'Remove', // the confirm sheet's button
-  'err_remove_host': 'That answer could not be removed — reload and try again.',
+  'err_remove_host': 'That answer could not be removed. Reload and try again.',
   'err_remove_own': 'Only the person who gave these answers can remove them.',
   'err_remove': 'Could not remove those answers.',
   'err_confirm': 'Could not confirm the time.',
@@ -116,7 +116,7 @@ export default {
   // A booking page: the guest picks one time
   'pick_day': 'Pick a day',
   'pick_time': 'Pick a time',
-  'booking_intro': "Whichever you choose is booked straight away — there's nothing else to send back, and no account needed.",
+  'booking_intro': "Whichever you choose is booked straight away: there's nothing else to send back, and no account needed.",
   'booking_email_note': "Your calendar invite goes here. It's only ever used for this booking.",
   'booking': 'Booking…',
   'book_day': 'Book this day',
@@ -128,14 +128,14 @@ export default {
   'err_book_name': 'Add your name so they know who they’re meeting.',
   'err_book_email': 'Add the email address your invite should go to.',
   'err_book': 'Could not book that time.',
-  'cancel_not_notified': "The booking is cancelled and the page is open again — but we couldn't email your guest. Please let them know yourself.",
+  'cancel_not_notified': "The booking is cancelled and the page is open again, but we couldn't email your guest. Please let them know yourself.",
   'err_cancel': 'Could not cancel that booking.',
 
   // A booking was made but an email bounced (host only)
-  'notify_title': "This time is booked — but an email didn't get through.",
+  'notify_title': "This time is booked, but an email didn't get through.",
   'notify_your_guest': 'your guest', // stands in for the guest's name in the three lines below
   'notify_both': "Neither you nor {who} was emailed about it. The time is held either way, so it's worth contacting them directly to confirm it.",
-  'notify_invitee': "We couldn't email {who}, so they may not know it's confirmed. The time is held — contacting them directly is the reliable fix.",
+  'notify_invitee': "We couldn't email {who}, so they may not know it's confirmed. The time is held. Contacting them directly is the reliable fix.",
   'notify_host': "{who} was emailed and has the details, but our copy to you bounced. Check the address on your account if you'd expected it.",
 
   // Results
@@ -144,8 +144,8 @@ export default {
   'results_nobody': 'Nobody responded.',
   'results_responded_one': '{count} person responded.',
   'results_responded_other': '{count} people responded.',
-  'no_responses_host': 'No responses yet — share the link to get started.',
-  'no_responses_guest': 'No responses yet — yours will be the first.',
+  'no_responses_host': 'No responses yet. Share the link to get started.',
+  'no_responses_guest': 'No responses yet. Yours will be the first.',
   'confirmed_chip': '✓ Confirmed', // small chip on the confirmed option
   'best_chip': 'Best', // small chip on the option most people can make; very short
   'tally_maybe_one': '{count} maybe', // after the yes count: "3 · 1 maybe"
@@ -190,10 +190,10 @@ export default {
   'reconnect_to_add': 'Reconnect {provider} to add it',
   'added_to': 'Added to {providers} ✓', // {providers} is one name, or two joined by list_two
   'list_two': '{a} and {b}', // "Google Calendar and Outlook"
-  'cal_stale': 'Your calendar was connected for availability only — reconnect it once to allow adding events.',
+  'cal_stale': 'Your calendar was connected for availability only. Reconnect it once to allow adding events.',
   'cal_stale_hint': 'Connected for availability only. One reconnect lets this put the time straight in your diary.',
-  'cal_add_hint': 'Puts this time in your own calendar. Safe to click twice — it updates the same event.',
-  'cal_expired': 'Your calendar connection expired — reconnect it on the create screen.',
+  'cal_add_hint': 'Puts this time in your own calendar. Safe to click twice: it updates the same event.',
+  'cal_expired': 'Your calendar connection expired. Reconnect it on the create screen.',
   'cal_add_failed': "Couldn't add this to your calendar.",
   'cal_popups': 'Allow pop-ups for this site to reconnect your calendar.',
   'cal_claim_failed': 'Could not finish connecting your calendar.',

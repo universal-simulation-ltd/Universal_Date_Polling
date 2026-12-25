@@ -106,7 +106,7 @@ describe('buildPollTextList', () => {
   describe('booking mode', () => {
     it('asks the reader to pick rather than to say which work', () => {
       const text = buildPollTextList(timedPoll({ booking_mode: true }))
-      expect(text).toContain("Pick whichever time suits you — it's booked as soon as you choose.")
+      expect(text).toContain("Pick whichever time suits you: it's booked as soon as you choose.")
       expect(text).not.toContain('Which of these times work for you?')
     })
 
@@ -124,7 +124,7 @@ describe('buildPollTextList', () => {
         mode: 'days',
         slots: [{ id: 'd1', start: '2026-06-10T00:00', durationMins: 0 }],
       }))
-      expect(text).toContain("Pick whichever day suits you — it's booked as soon as you choose.")
+      expect(text).toContain("Pick whichever day suits you: it's booked as soon as you choose.")
       expect(text).not.toContain('All times')
     })
 
