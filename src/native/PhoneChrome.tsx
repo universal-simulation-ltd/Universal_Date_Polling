@@ -6,6 +6,7 @@ import {
   translateNav,
   useLanguage,
   useDefaultView,
+  useRateApp,
   useResetAppDefaults,
   type Language,
   type ThemePref,
@@ -159,6 +160,8 @@ function TunePage({ z, view, onBack, onOpen }: { z: number; view: 'create' | 'po
   const global = useThemeStore((s) => s.global)
   const [done, setDone] = useState(false)
   const reset = useResetAppDefaults(resetAppPreferences, useThemeStore)
+  // The phone's store page for this app, once it has one (SDK rateApp.ts).
+  const rate = useRateApp()
 
   const schemeName = (p: ThemePref) => sdk(`prefs.${p}`)
   const follow = (value: string) => sdk('prefs.follow_global').replace('{value}', value)
@@ -208,6 +211,7 @@ function TunePage({ z, view, onBack, onOpen }: { z: number; view: 'create' | 'po
         <Group>
           <LinkRow label={sdk('menu.knowledge_base')} onClick={() => onOpen('kb')} />
           <LinkRow label={sdk('menu.about_app')} onClick={() => onOpen('about')} />
+          {rate && <LinkRow label={rate.label} onClick={() => window.location.assign(rate.href)} />}
         </Group>
 
         <button
