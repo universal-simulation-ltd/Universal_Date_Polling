@@ -295,8 +295,10 @@ export async function setPollLocation(
 
 /** Host-only: set (or clear, with `null`) the last day people can answer. */
 export async function setReplyBy(client: SupabaseClient, pollId: string, day: string | null): Promise<void> {
-  const { error } = await client.from('polls').update({ reply_by: day }).eq('id', pollId)
+  const { data, error } = await client.from('polls').update({ reply_by: day }).eq('id', pollId).select('id')
   if (error) throw error
+  // A refused update isn't an error, only no rows: say so rather than show a day that was never saved.
+  if (!data?.length) throw new Error('Reply-by day not saved')
 }
 
 /** Host-only: turn a poll into (or back out of) a 1:1 booking page. `client`
