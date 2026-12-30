@@ -34,7 +34,8 @@ async function open(browser, { row, host = false, width = 1280, fail = false }) 
   await page.route('**/rest/v1/polls*', (r) => {
     if (r.request().method() !== 'PATCH') return json(r, [])
     saves.push(JSON.parse(r.request().postData() ?? '{}'))
-    return fail ? json(r, { message: 'no' }, 500) : r.fulfill({ status: 204, body: '' })
+    // Refused by a policy is not an error: the save answers with no rows.
+    return fail === 'refused' ? json(r, []) : fail ? json(r, { message: 'no' }, 500) : json(r, [{ id: row.id }])
   })
   if (host) await seedHostSession(page, HOST_ID)
   await page.goto(`${base}/p/reply123`, { waitUntil: 'networkidle' })
@@ -84,6 +85,12 @@ try {
   await t.page.getByLabel('Reply by').fill(day(6))
   await t.page.waitForTimeout(500)
   check('a failed save says so and goes back', (await t.body()).includes('could not be saved') && !(await t.body()).includes('Please reply by'))
+  await t.page.close()
+
+  t = await open(browser, { row: poll({ reply_by: null }), host: true, fail: 'refused' })
+  await t.page.getByLabel('Reply by').fill(day(6))
+  await t.page.waitForTimeout(500)
+  check('so does one the server quietly refused', (await t.body()).includes('could not be saved') && !(await t.body()).includes('Please reply by'))
   await t.page.close()
 } finally {
   await browser.close()
