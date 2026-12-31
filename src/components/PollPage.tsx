@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { askConfirm } from '../native/parts'
 import { phoneApp } from '../native/shell'
 import { openConsentWindow } from '../native/calendarReturn'
-import { Chip, useRevealOnOpen, useTwoStepDue, useUser, useUniversal, ValueChip } from '@unisim/sdk'
+import { Chip, Radio, useRevealOnOpen, useTwoStepDue, useUser, useUniversal, ValueChip } from '@unisim/sdk'
 import type { Availability, Poll, PollBranding, PollResponse, Slot } from '../lib/types'
 import { bookSlot, BookingError, cancelBooking, claimPoll, currentUser, deleteResponse, getPoll, getPollResilient, getRespondentEmails, getResponses, notifyPollHost, notifyRespondents, redeemManageLink, requestManageLink, responseNameForToken, saveResponseEmail, setFinalSlot, signOut, startGuestSession, submitResponse } from '../lib/api'
 import { editTokenFromHash, forgetResponseToken, hashWithoutEditToken, nameStatus, rememberResponseToken, responseTokens } from '../lib/responseToken'
@@ -1269,28 +1269,29 @@ function BookingPanel({ poll, slots, dayMode, activeTz, viewerTz, tzNote, name, 
         {slots.map((slot) => {
           const chosen = picked === slot.id
           return (
-            <button
+            // A label round the suite's Radio (BRANDING.md ▸ Switches and
+            // ticks), so the whole row picks. A radio cannot be unpicked by
+            // itself: the click on the chosen one does that, as the row did.
+            <label
               key={slot.id}
-              type="button"
-              onClick={() => onPick(chosen ? null : slot.id)}
-              aria-pressed={chosen}
-              disabled={busy}
-              className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition disabled:opacity-60 ${
+              className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition ${busy ? 'opacity-60' : 'cursor-pointer'} ${
                 chosen
                   ? 'border-[var(--accent)] bg-[var(--accent-softer)] ring-1 ring-[var(--accent)]'
                   : 'border-slate-200 dark:border-slate-700 hover:border-[var(--accent)]'
               }`}
             >
-              <span
-                aria-hidden="true"
-                className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${chosen ? 'border-[var(--accent)]' : 'border-slate-300 dark:border-slate-700'}`}
-              >
-                {chosen && <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />}
-              </span>
+              <Radio
+                name="booking-slot"
+                checked={chosen}
+                onChange={() => onPick(slot.id)}
+                onClick={() => { if (chosen) onPick(null) }}
+                disabled={busy}
+                style={{ '--u-chip-accent': 'var(--accent)', '--u-chip-accent-dark': 'var(--accent)' } as CSSProperties}
+              />
               <span className="min-w-0">
                 <SlotLine poll={poll} slot={slot} dayMode={dayMode} activeTz={activeTz} viewerTz={viewerTz} tzNote={tzNote} />
               </span>
-            </button>
+            </label>
           )
         })}
       </div>

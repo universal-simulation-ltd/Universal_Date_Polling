@@ -234,7 +234,7 @@ try {
 
     // The SECOND slot deliberately: booking the first would pass just as
     // happily against a panel that ignores the click and always sends slots[0].
-    await page.getByRole('button', { name: /11 Jun/ }).click()
+    await page.getByRole('radio', { name: /11 Jun/ }).click()
     check('the book button enables once a time is picked', await bookButton.isEnabled())
 
     // Name and email are required — the invite has nowhere to go without them.
