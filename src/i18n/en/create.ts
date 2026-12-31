@@ -53,7 +53,7 @@ export default {
   'connect_google': 'Connect Google Calendar', // button
   'connect_outlook': 'Connect Outlook', // button
   'dont_show_again': 'Don\'t show again', // quiet link that hides the prompt for good
-  'cal_later_web': 'You can still connect one any time from your profile menu (top right) → Tune this app → This poll\'s options.',
+  'cal_later_web': 'You can still connect one any time from your profile menu → Tune this app → This poll\'s options.',
   'cal_later_phone': 'You can still connect one any time from Tune (top right) → This poll\'s options.', // phone app: "Tune" is the top-right button
   'verify': 'Verify', // button after typing the emailed code
   'verifying': 'Verifying…',
@@ -96,8 +96,7 @@ export default {
   'link_valid_while': 'Link valid for a while',
   'alerts_on': 'response alerts on',
   'alerts_off': 'no response alerts',
-  'change_these_web': 'Change these in your profile menu (top right) → Tune this app → This poll\'s options.',
-  'change_these_phone': 'Change these in Tune (top right) → This poll\'s options.',
+  'change_these': 'Change these', // button after the line above: opens this poll's options
 
   // Changing the times on a live poll
   'editing_title': 'You\'re changing the times on your live poll.',
@@ -119,7 +118,7 @@ export default {
   'email_hint_alerts': 'Where we\'ll send your response alerts. We\'ll send a quick code to confirm it\'s you.',
   'email_hint_optional': 'Only if you want response alerts or to find your polls from another device. We\'ll send a quick code to confirm it. Leave it blank and you\'ll get a private admin link to manage the poll instead.',
   'email_note_alerts': 'We\'ll send a quick code to confirm it\'s you. That\'s how you\'ll manage this poll later and where we\'ll send your response alerts.',
-  'email_note_web': 'We\'ll send a quick code to confirm it\'s you. That\'s how you\'ll manage this poll later. Want an email each time a guest responds? Turn that on in your profile menu (top right) → Tune this app → This poll\'s options.',
+  'email_note_web': 'We\'ll send a quick code to confirm it\'s you. That\'s how you\'ll manage this poll later. Want an email each time a guest responds? Turn that on in your profile menu → Tune this app → This poll\'s options.',
   'email_note_phone': 'We\'ll send a quick code to confirm it\'s you. That\'s how you\'ll manage this poll later. Want an email each time a guest responds? Turn that on in Tune (top right) → This poll\'s options.',
   'code_label': 'Enter the 6-digit code we emailed to {email}',
   'code_note_alerts': 'Confirming creates your poll and turns on response alerts to this address.',

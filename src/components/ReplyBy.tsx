@@ -41,7 +41,7 @@ export default function ReplyBy({ client, pollId, timezone, value, onChange }: {
   return (
     <div className="text-left">
       <label htmlFor={id} className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-        {t('poll.reply_by_label')} <span className="font-normal text-slate-400">{t('poll.optional')}</span>
+        {t('poll.reply_by_label')} <span className="font-normal text-slate-500 dark:text-slate-400">{t('poll.optional')}</span>
       </label>
       <div className="mt-1.5 flex flex-wrap items-center gap-3">
         <input

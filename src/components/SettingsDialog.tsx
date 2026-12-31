@@ -81,7 +81,8 @@ function WebDialog({ title, description, onClose, children }: {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 dark:bg-slate-950/70 p-0 sm:items-center sm:p-6"
+      // Above the navbar (1000), which floats over the bottom of a phone's screen.
+      className="fixed inset-0 z-[1100] flex items-end justify-center bg-slate-900/40 dark:bg-slate-950/70 p-0 sm:items-center sm:p-6"
       // A click on the BACKDROP closes; one that started inside and drifted out
       // (a drag across a slider or a select) must not, hence the target check.
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}
@@ -105,7 +106,7 @@ function WebDialog({ title, description, onClose, children }: {
             type="button"
             onClick={onClose}
             aria-label={t('common.close')}
-            className="-mr-1 grid h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-300"
+            className="-mr-1 grid h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-300"
           >
             <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
               <path d="M5 5 L15 15 M15 5 L5 15" />

@@ -310,7 +310,7 @@ export default function CalendarWeekView({
           const isToday = localDate(d) === todayStr
           return (
             <div key={d.toISOString()} className="px-1 pb-1 text-center">
-              <div className="text-[11px] uppercase tracking-wide text-slate-400">
+              <div className="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 {new Intl.DateTimeFormat(t.locale, { weekday: 'short' }).format(d)}
               </div>
               <div
@@ -329,6 +329,7 @@ export default function CalendarWeekView({
       {/* Scrollable time grid */}
       <div
         ref={scrollRef}
+        tabIndex={0}
         className="mt-1 max-h-[460px] overflow-y-auto rounded-lg border border-slate-200 dark:border-slate-700"
       >
         <div className="grid" style={{ gridTemplateColumns: `3rem repeat(7, minmax(0, 1fr))` }}>
@@ -337,7 +338,7 @@ export default function CalendarWeekView({
             {Array.from({ length: END_HOUR - START_HOUR }, (_, i) => START_HOUR + i).map((h) => (
               <div
                 key={h}
-                className="absolute right-1.5 -translate-y-1/2 text-[10px] tabular-nums text-slate-400"
+                className="absolute right-1.5 -translate-y-1/2 text-[10px] tabular-nums text-slate-500 dark:text-slate-400"
                 style={{ top: (h - START_HOUR) * HOUR_PX }}
               >
                 {hourLabel(h)}

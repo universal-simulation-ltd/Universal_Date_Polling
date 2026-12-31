@@ -1048,7 +1048,7 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
               type="button"
               onClick={() => setAgainFrom(null)}
               aria-label={t('common.close')}
-              className="-my-1 -mr-2 grid h-7 w-7 shrink-0 place-items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+              className="-my-1 -mr-2 grid h-7 w-7 shrink-0 place-items-center text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
             >
               <span aria-hidden="true">✕</span>
             </button>
@@ -1142,7 +1142,7 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
         {title.trim() !== '' && (
         <div className="mt-6 pop-in">
           <label className="block">
-            <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">{t('create.location_label')} <span className="font-normal text-slate-400">{t('create.optional')}</span></span>
+            <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">{t('create.location_label')} <span className="font-normal text-slate-500 dark:text-slate-400">{t('create.optional')}</span></span>
             <input
               type="text"
               value={location}
@@ -1264,7 +1264,7 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
                   {t('create.dont_show_again')}
                 </button>
               </span>
-              <span className="basis-full text-[11px] text-slate-400">
+              <span className="basis-full text-[11px] text-slate-500 dark:text-slate-400">
                 {phoneApp() ? t('create.cal_later_phone') : t('create.cal_later_web')}
               </span>
             </div>
@@ -1360,7 +1360,13 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
             {!bookingMode && <> · {notifyOnResponse ? t('create.alerts_on') : t('create.alerts_off')}</>}
             {mode === 'times' && <> · {timezone}</>}
           </span>
-          <span className="text-slate-400">{phoneApp() ? t('create.change_these_phone') : t('create.change_these_web')}</span>
+          <button
+            type="button"
+            onClick={() => setSettingsSection('general')}
+            className="-my-1.5 py-1.5 font-medium text-[var(--accent-strong)] underline underline-offset-2 hover:no-underline dark:text-[var(--accent-text)]"
+          >
+            {t('create.change_these')}
+          </button>
         </div>
 
         {/* The options themselves. Until 2026-09-11 this was a "More options"
@@ -1773,7 +1779,7 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
                   aria-label={t('create.custom_colour')}
                   aria-pressed={isHexTheme(theme)}
                   title={t('create.custom_colour')}
-                  className={`grid h-8 w-8 place-items-center rounded-full transition ${isHexTheme(theme) ? 'ring-2 ring-offset-2 dark:ring-offset-slate-900 ring-slate-900 dark:ring-slate-100 text-white' : 'border-2 border-dashed border-slate-300 dark:border-slate-700 text-slate-400 hover:border-slate-400 dark:hover:border-slate-500'}`}
+                  className={`grid h-8 w-8 place-items-center rounded-full transition ${isHexTheme(theme) ? 'ring-2 ring-offset-2 dark:ring-offset-slate-900 ring-slate-900 dark:ring-slate-100 text-white' : 'border-2 border-dashed border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-slate-400 dark:hover:border-slate-500'}`}
                   style={isHexTheme(theme) ? { backgroundColor: theme } : undefined}
                 >
                   {!isHexTheme(theme) && (
@@ -1834,7 +1840,7 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
                   </button>
                 )}
               </div>
-              <p className="mt-1 text-[11px] text-slate-400">{t('create.logo_hint')}</p>
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{t('create.logo_hint')}</p>
               {logoErr && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{logoErr}</p>}
             </div>
 
@@ -2052,7 +2058,7 @@ function TimezoneLine({ timezone, onChange }: { timezone: string; onChange: () =
       <button
         type="button"
         onClick={onChange}
-        className="font-medium text-[var(--accent-strong)] dark:text-[var(--accent-text)] underline underline-offset-2 hover:no-underline"
+        className="-my-1 py-1 font-medium text-[var(--accent-strong)] dark:text-[var(--accent-text)] underline underline-offset-2 hover:no-underline"
       >
         {t('create.tz_change')}
       </button>

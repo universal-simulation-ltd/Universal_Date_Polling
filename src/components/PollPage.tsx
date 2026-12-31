@@ -942,7 +942,7 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
       )}
 
       {isOtpHost && otpUser?.email && (
-        <p className="mt-3 text-center text-xs text-slate-400">
+        <p className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">
           {t.rich('poll.signed_in_as', {
             email: <span className="font-medium text-slate-500 dark:text-slate-400">{otpUser.email}</span>,
             signout: (
@@ -1011,7 +1011,7 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
               />
             </label>
             <label className="block">
-              <span className="text-sm font-medium text-slate-700 dark:text-slate-300">{t('poll.your_email')} <span className="font-normal text-slate-400">{t('poll.optional')}</span></span>
+              <span className="text-sm font-medium text-slate-700 dark:text-slate-300">{t('poll.your_email')} <span className="font-normal text-slate-500 dark:text-slate-400">{t('poll.optional')}</span></span>
               <input
                 type="email"
                 value={email}
@@ -1479,8 +1479,8 @@ function Results({ poll, slots, responses, viewerTz, activeTz, pollUrl, isHost, 
                         </div>
                         <div className="shrink-0 text-sm text-slate-600 dark:text-slate-300">
                           <span className="font-semibold text-slate-900 dark:text-slate-100">{row.yes.length}</span>
-                          {row.maybe.length > 0 && <span className="text-slate-400"> · {t.plural('poll.tally_maybe', row.maybe.length)}</span>}
-                          {row.no.length > 0 && <span className="text-slate-400"> · {t.plural('poll.tally_no', row.no.length)}</span>}
+                          {row.maybe.length > 0 && <span className="text-slate-500 dark:text-slate-400"> · {t.plural('poll.tally_maybe', row.maybe.length)}</span>}
+                          {row.no.length > 0 && <span className="text-slate-500 dark:text-slate-400"> · {t.plural('poll.tally_no', row.no.length)}</span>}
                         </div>
                       </div>
                       <div className="mt-2 h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800">
@@ -1777,7 +1777,7 @@ function TimezoneBar({ pollTz, activeTz, viewerTz, at, onChange }: {
       <span>
         {t.rich('poll.tz_poll_in', {
           tz: <span className="font-medium text-slate-700 dark:text-slate-300">{tzAbbrev(pollTz, at)}</span>,
-          zone: <span className="text-slate-400">({pollTz})</span>,
+          zone: <span className="text-slate-500 dark:text-slate-400">({pollTz})</span>,
         })}
       </span>
       {viewerTz !== pollTz && !viewingOwn && (

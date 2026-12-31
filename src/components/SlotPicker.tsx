@@ -233,7 +233,7 @@ function DayPicker({ slots, onChange }: { slots: Slot[]; onChange: (s: Slot[]) =
       {/* Day grid — click a day to highlight it */}
       <div className="mt-2 grid grid-cols-7 gap-1 text-center">
         {weekdays.map((w, i) => (
-          <div key={i} className="py-1 text-[11px] font-medium text-slate-400">{w}</div>
+          <div key={i} className="py-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">{w}</div>
         ))}
         {cells.map((dateStr, i) => {
           if (dateStr === null) return <div key={`b${i}`} />

@@ -48,7 +48,7 @@ const create: Draft['create'] = {
   'connect_google': 'Google Calendar verbinden',
   'connect_outlook': 'Outlook verbinden',
   'dont_show_again': 'Nicht mehr anzeigen',
-  'cal_later_web': 'Du kannst jederzeit einen verbinden: über dein Profilmenü (oben rechts) → Diese App anpassen → Optionen dieser Umfrage.',
+  'cal_later_web': 'Du kannst jederzeit einen verbinden: über dein Profilmenü → Diese App anpassen → Optionen dieser Umfrage.',
   'cal_later_phone': 'Du kannst jederzeit einen verbinden: über Anpassen (oben rechts) → Optionen dieser Umfrage.',
   'verify': 'Bestätigen',
   'verifying': 'Wird bestätigt…',
@@ -91,8 +91,7 @@ const create: Draft['create'] = {
   'link_valid_while': 'Link eine Weile gültig',
   'alerts_on': 'Antwort-Benachrichtigungen an',
   'alerts_off': 'keine Antwort-Benachrichtigungen',
-  'change_these_web': '– ändern kannst du das in deinem Profilmenü (oben rechts) → Diese App anpassen → Optionen dieser Umfrage.',
-  'change_these_phone': '– ändern kannst du das unter Anpassen (oben rechts) → Optionen dieser Umfrage.',
+  'change_these': 'Ändern',
 
   // Changing the times on a live poll
   'editing_title': 'Du änderst gerade die Zeiten deiner laufenden Umfrage.',
@@ -114,7 +113,7 @@ const create: Draft['create'] = {
   'email_hint_alerts': 'Dorthin schicken wir deine Antwort-Benachrichtigungen. Wir senden dir kurz einen Code, um zu bestätigen, dass du es bist.',
   'email_hint_optional': 'Nur, wenn du Antwort-Benachrichtigungen möchtest oder deine Umfragen auf einem anderen Gerät wiederfinden willst – wir senden dir kurz einen Code zur Bestätigung. Lässt du das Feld leer, bekommst du stattdessen einen privaten Verwaltungslink, um die Umfrage zu verwalten.',
   'email_note_alerts': 'Wir senden dir kurz einen Code, um zu bestätigen, dass du es bist – so verwaltest du diese Umfrage später, und dorthin schicken wir deine Antwort-Benachrichtigungen.',
-  'email_note_web': 'Wir senden dir kurz einen Code, um zu bestätigen, dass du es bist – so verwaltest du diese Umfrage später. Möchtest du jedes Mal eine E-Mail, wenn jemand antwortet? Schalte das in deinem Profilmenü (oben rechts) → Diese App anpassen → Optionen dieser Umfrage ein.',
+  'email_note_web': 'Wir senden dir kurz einen Code, um zu bestätigen, dass du es bist – so verwaltest du diese Umfrage später. Möchtest du jedes Mal eine E-Mail, wenn jemand antwortet? Schalte das in deinem Profilmenü → Diese App anpassen → Optionen dieser Umfrage ein.',
   'email_note_phone': 'Wir senden dir kurz einen Code, um zu bestätigen, dass du es bist – so verwaltest du diese Umfrage später. Möchtest du jedes Mal eine E-Mail, wenn jemand antwortet? Schalte das unter Anpassen (oben rechts) → Optionen dieser Umfrage ein.',
   'code_label': 'Gib den 6-stelligen Code ein, den wir an {email} geschickt haben',
   'code_note_alerts': 'Mit der Bestätigung wird deine Umfrage erstellt, und die Antwort-Benachrichtigungen an diese Adresse werden eingeschaltet.',

@@ -12,7 +12,7 @@ const slots: Draft['slots'] = {
   'duration_hm': '{h} h {m}',
   'previous_month': 'Mois précédent',
   'next_month': 'Mois suivant',
-  'no_days_yet': 'Aucun jour pour l’instant. Cliquez sur les jours à proposer.',
+  'no_days_yet': 'Aucun jour pour l’instant. Choisissez les jours à proposer.',
   'days_selected_one': '{count} jour sélectionné',
   'days_selected_other': '{count} jours sélectionnés',
   'remove_day': 'Retirer {day}',

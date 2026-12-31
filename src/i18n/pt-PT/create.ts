@@ -48,7 +48,7 @@ const create: Draft['create'] = {
   'connect_google': 'Ligar Google Calendar',
   'connect_outlook': 'Ligar Outlook',
   'dont_show_again': 'Não mostrar novamente',
-  'cal_later_web': 'Pode ligar um a qualquer momento no menu de perfil (canto superior direito) → Ajustar esta aplicação → Opções desta sondagem.',
+  'cal_later_web': 'Pode ligar um a qualquer momento no menu de perfil → Ajustar esta aplicação → Opções desta sondagem.',
   'cal_later_phone': 'Pode ligar um a qualquer momento em Ajustar (canto superior direito) → Opções desta sondagem.',
   'verify': 'Verificar',
   'verifying': 'A verificar…',
@@ -91,8 +91,7 @@ const create: Draft['create'] = {
   'link_valid_while': 'Ligação válida durante algum tempo',
   'alerts_on': 'alertas de resposta ativos',
   'alerts_off': 'sem alertas de resposta',
-  'change_these_web': 'Altere-as no menu de perfil (canto superior direito) → Ajustar esta aplicação → Opções desta sondagem.',
-  'change_these_phone': 'Altere-as em Ajustar (canto superior direito) → Opções desta sondagem.',
+  'change_these': 'Alterar',
 
   // Changing the times on a live poll
   'editing_title': 'Está a alterar os horários da sua sondagem ativa.',
@@ -114,7 +113,7 @@ const create: Draft['create'] = {
   'email_hint_alerts': 'Para onde enviaremos os seus alertas de resposta. Enviaremos um código rápido para o confirmar.',
   'email_hint_optional': 'Só se quiser alertas de resposta ou encontrar as suas sondagens a partir de outro dispositivo. Enviaremos um código rápido para o confirmar. Deixe-o em branco e receberá, em vez disso, uma ligação de administração privada para gerir a sondagem.',
   'email_note_alerts': 'Enviaremos um código rápido para o confirmar. É assim que vai gerir esta sondagem mais tarde, e é para lá que enviaremos os seus alertas de resposta.',
-  'email_note_web': 'Enviaremos um código rápido para o confirmar. É assim que vai gerir esta sondagem mais tarde. Quer um e-mail sempre que um convidado responder? Ative-o no menu de perfil (canto superior direito) → Ajustar esta aplicação → Opções desta sondagem.',
+  'email_note_web': 'Enviaremos um código rápido para o confirmar. É assim que vai gerir esta sondagem mais tarde. Quer um e-mail sempre que um convidado responder? Ative-o no menu de perfil → Ajustar esta aplicação → Opções desta sondagem.',
   'email_note_phone': 'Enviaremos um código rápido para o confirmar. É assim que vai gerir esta sondagem mais tarde. Quer um e-mail sempre que um convidado responder? Ative-o em Ajustar (canto superior direito) → Opções desta sondagem.',
   'code_label': 'Introduza o código de 6 dígitos que enviámos para {email}',
   'code_note_alerts': 'Confirmar cria a sua sondagem e ativa os alertas de resposta para este endereço.',

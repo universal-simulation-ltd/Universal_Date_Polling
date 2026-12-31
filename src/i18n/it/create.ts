@@ -48,7 +48,7 @@ const create: Draft['create'] = {
   'connect_google': 'Collega Google Calendar',
   'connect_outlook': 'Collega Outlook',
   'dont_show_again': 'Non mostrare più',
-  'cal_later_web': 'Puoi comunque collegarne uno in qualsiasi momento dal menu del profilo (in alto a destra) → Regola questa app → Opzioni di questo sondaggio.',
+  'cal_later_web': 'Puoi comunque collegarne uno in qualsiasi momento dal menu del profilo → Regola questa app → Opzioni di questo sondaggio.',
   'cal_later_phone': 'Puoi comunque collegarne uno in qualsiasi momento da Regola (in alto a destra) → Opzioni di questo sondaggio.',
   'verify': 'Verifica',
   'verifying': 'Verifica…',
@@ -91,8 +91,7 @@ const create: Draft['create'] = {
   'link_valid_while': 'Link valido per un po’',
   'alerts_on': 'avvisi di risposta attivi',
   'alerts_off': 'nessun avviso di risposta',
-  'change_these_web': 'Modificale nel menu del profilo (in alto a destra) → Regola questa app → Opzioni di questo sondaggio.',
-  'change_these_phone': 'Modificale in Regola (in alto a destra) → Opzioni di questo sondaggio.',
+  'change_these': 'Modifica',
 
   // Changing the times on a live poll
   'editing_title': 'Stai modificando gli orari del tuo sondaggio attivo.',
@@ -114,7 +113,7 @@ const create: Draft['create'] = {
   'email_hint_alerts': 'Dove ti invieremo gli avvisi di risposta. Ti manderemo un codice veloce per confermare che sei tu.',
   'email_hint_optional': 'Solo se vuoi gli avvisi di risposta o ritrovare i tuoi sondaggi da un altro dispositivo: ti manderemo un codice veloce per confermarla. Se la lasci vuota, riceverai invece un link di amministrazione privato per gestire il sondaggio.',
   'email_note_alerts': 'Ti manderemo un codice veloce per confermare che sei tu: è così che gestirai questo sondaggio in seguito, ed è lì che ti invieremo gli avvisi di risposta.',
-  'email_note_web': 'Ti manderemo un codice veloce per confermare che sei tu: è così che gestirai questo sondaggio in seguito. Vuoi un’email ogni volta che un invitato risponde? Attivala nel menu del profilo (in alto a destra) → Regola questa app → Opzioni di questo sondaggio.',
+  'email_note_web': 'Ti manderemo un codice veloce per confermare che sei tu: è così che gestirai questo sondaggio in seguito. Vuoi un’email ogni volta che un invitato risponde? Attivala nel menu del profilo → Regola questa app → Opzioni di questo sondaggio.',
   'email_note_phone': 'Ti manderemo un codice veloce per confermare che sei tu: è così che gestirai questo sondaggio in seguito. Vuoi un’email ogni volta che un invitato risponde? Attivala in Regola (in alto a destra) → Opzioni di questo sondaggio.',
   'code_label': 'Inserisci il codice di 6 cifre che abbiamo inviato a {email}',
   'code_note_alerts': 'Confermando crei il sondaggio e attivi gli avvisi di risposta a questo indirizzo.',

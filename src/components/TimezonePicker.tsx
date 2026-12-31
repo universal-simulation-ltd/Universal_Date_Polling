@@ -75,7 +75,7 @@ export default function TimezonePicker({
         </svg>
         <span className="sr-only">{label}: </span>
         <span className="max-w-[13rem] truncate">{value}</span>
-        <span className="text-slate-400">({tzAbbrev(value, at)})</span>
+        <span className="text-slate-500 dark:text-slate-400">({tzAbbrev(value, at)})</span>
         <svg viewBox="0 0 12 12" className={`w-3 h-3 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true">
           <path d="M2 4 L6 8 L10 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -93,7 +93,7 @@ export default function TimezonePicker({
           />
           <ul role="listbox" aria-label={label} className="mt-4 overflow-hidden rounded-2xl bg-white dark:bg-slate-900 ring-1 ring-slate-200/80 dark:ring-slate-800">
             {matches.length === 0 ? (
-              <li className="px-4 py-3 text-[15px] text-slate-400">{t('slots.no_matching_zones')}</li>
+              <li className="px-4 py-3 text-[15px] text-slate-500 dark:text-slate-400">{t('slots.no_matching_zones')}</li>
             ) : (
               matches.map((z) => {
                 const selected = z === value
@@ -107,7 +107,7 @@ export default function TimezonePicker({
                       className={`flex min-h-[48px] w-full items-center justify-between gap-2 px-4 text-left text-[16px] active:bg-slate-50 dark:active:bg-slate-800 ${selected ? 'font-semibold text-[var(--accent-text)]' : 'text-slate-800 dark:text-slate-200'}`}
                     >
                       <span className="min-w-0 truncate">{z}</span>
-                      <span className="shrink-0 text-[13px] text-slate-400">{selected ? '✓ ' : ''}{tzAbbrev(z, at)}</span>
+                      <span className="shrink-0 text-[13px] text-slate-500 dark:text-slate-400">{selected ? '✓ ' : ''}{tzAbbrev(z, at)}</span>
                     </button>
                   </li>
                 )
@@ -131,7 +131,7 @@ export default function TimezonePicker({
           </div>
           <ul role="listbox" className="max-h-64 overflow-y-auto py-1">
             {matches.length === 0 ? (
-              <li className="px-3 py-2 text-sm text-slate-400">{t('slots.no_matching_zones')}</li>
+              <li className="px-3 py-2 text-sm text-slate-500 dark:text-slate-400">{t('slots.no_matching_zones')}</li>
             ) : (
               matches.map((z) => {
                 const selected = z === value
@@ -145,7 +145,7 @@ export default function TimezonePicker({
                       className={`flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-700 ${selected ? 'font-semibold text-[var(--accent-text)]' : 'text-slate-700 dark:text-slate-300'}`}
                     >
                       <span className="min-w-0 truncate">{z}</span>
-                      <span className="shrink-0 text-xs text-slate-400">{tzAbbrev(z, at)}</span>
+                      <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{tzAbbrev(z, at)}</span>
                     </button>
                   </li>
                 )

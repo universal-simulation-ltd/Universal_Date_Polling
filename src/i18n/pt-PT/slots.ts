@@ -17,7 +17,7 @@ const slots: Draft['slots'] = {
   // Whole days (a month calendar)
   'previous_month': 'Mês anterior',
   'next_month': 'Mês seguinte',
-  'no_days_yet': 'Ainda sem dias. Clique nos dias que quer propor.',
+  'no_days_yet': 'Ainda sem dias. Escolha os dias que quer propor.',
   'days_selected_one': '{count} dia selecionado',
   'days_selected_other': '{count} dias selecionados',
   'remove_day': 'Remover {day}',

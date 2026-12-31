@@ -48,7 +48,7 @@ const create: Draft['create'] = {
   'connect_google': 'Conectar Google Calendar',
   'connect_outlook': 'Conectar Outlook',
   'dont_show_again': 'Não mostrar de novo',
-  'cal_later_web': 'Você ainda pode conectar uma quando quiser pelo menu do perfil (canto superior direito) → Ajustar este app → Opções desta enquete.',
+  'cal_later_web': 'Você ainda pode conectar uma quando quiser pelo menu do perfil → Ajustar este app → Opções desta enquete.',
   'cal_later_phone': 'Você ainda pode conectar uma quando quiser em Ajustar (canto superior direito) → Opções desta enquete.',
   'verify': 'Confirmar',
   'verifying': 'Confirmando…',
@@ -91,8 +91,7 @@ const create: Draft['create'] = {
   'link_valid_while': 'Link válido por um tempo',
   'alerts_on': 'alertas de resposta ativados',
   'alerts_off': 'sem alertas de resposta',
-  'change_these_web': ': mude isso no menu do perfil (canto superior direito) → Ajustar este app → Opções desta enquete.',
-  'change_these_phone': ': mude isso em Ajustar (canto superior direito) → Opções desta enquete.',
+  'change_these': 'Mudar',
 
   // Changing the times on a live poll
   'editing_title': 'Você está mudando os horários da sua enquete publicada.',
@@ -114,7 +113,7 @@ const create: Draft['create'] = {
   'email_hint_alerts': 'Para onde enviaremos seus alertas de resposta. Vamos mandar um código rápido para confirmar que é você.',
   'email_hint_optional': 'Só se você quiser alertas de resposta ou encontrar suas enquetes em outro dispositivo. Vamos mandar um código rápido para confirmá-lo. Deixe em branco e você receberá um link de administração privado para gerenciar a enquete.',
   'email_note_alerts': 'Vamos mandar um código rápido para confirmar que é você: é assim que você vai gerenciar esta enquete depois, e é para lá que enviaremos seus alertas de resposta.',
-  'email_note_web': 'Vamos mandar um código rápido para confirmar que é você: é assim que você vai gerenciar esta enquete depois. Quer um e-mail sempre que um convidado responder? Ative isso no menu do perfil (canto superior direito) → Ajustar este app → Opções desta enquete.',
+  'email_note_web': 'Vamos mandar um código rápido para confirmar que é você: é assim que você vai gerenciar esta enquete depois. Quer um e-mail sempre que um convidado responder? Ative isso no menu do perfil → Ajustar este app → Opções desta enquete.',
   'email_note_phone': 'Vamos mandar um código rápido para confirmar que é você: é assim que você vai gerenciar esta enquete depois. Quer um e-mail sempre que um convidado responder? Ative isso em Ajustar (canto superior direito) → Opções desta enquete.',
   'code_label': 'Digite o código de 6 dígitos que enviamos para {email}',
   'code_note_alerts': 'Ao confirmar, sua enquete é criada e os alertas de resposta para este endereço são ativados.',

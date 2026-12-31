@@ -48,7 +48,7 @@ const create: Draft['create'] = {
   'connect_google': "Google Calendar'ı bağla",
   'connect_outlook': "Outlook'u bağla",
   'dont_show_again': 'Bir daha gösterme',
-  'cal_later_web': 'İstediğiniz zaman yine de bağlayabilirsiniz: profil menünüz (sağ üst) → Bu uygulamayı ayarla → Bu anketin seçenekleri.',
+  'cal_later_web': 'İstediğiniz zaman yine de bağlayabilirsiniz: profil menünüz → Bu uygulamayı ayarla → Bu anketin seçenekleri.',
   'cal_later_phone': 'İstediğiniz zaman yine de bağlayabilirsiniz: Ayarla (sağ üst) → Bu anketin seçenekleri.',
   'verify': 'Doğrula',
   'verifying': 'Doğrulanıyor…',
@@ -91,8 +91,7 @@ const create: Draft['create'] = {
   'link_valid_while': 'Bağlantı bir süre geçerli',
   'alerts_on': 'yanıt bildirimleri açık',
   'alerts_off': 'yanıt bildirimi yok',
-  'change_these_web': 'Bunları profil menünüzden (sağ üst) → Bu uygulamayı ayarla → Bu anketin seçenekleri bölümünden değiştirin.',
-  'change_these_phone': 'Bunları Ayarla (sağ üst) → Bu anketin seçenekleri bölümünden değiştirin.',
+  'change_these': 'Bunları değiştir',
 
   // Changing the times on a live poll
   'editing_title': 'Yayındaki anketinizin zamanlarını değiştiriyorsunuz.',
@@ -114,7 +113,7 @@ const create: Draft['create'] = {
   'email_hint_alerts': 'Yanıt bildirimlerinizi göndereceğimiz adres. Siz olduğunuzu doğrulamak için kısa bir kod göndereceğiz.',
   'email_hint_optional': 'Yalnızca yanıt bildirimleri istiyorsanız ya da anketlerinizi başka bir cihazdan bulmak istiyorsanız. Doğrulamak için kısa bir kod göndereceğiz. Boş bırakırsanız anketi yönetmek için özel bir yönetici bağlantısı alırsınız.',
   'email_note_alerts': 'Siz olduğunuzu doğrulamak için kısa bir kod göndereceğiz. Bu anketi daha sonra bu şekilde yöneteceksiniz ve yanıt bildirimlerinizi de bu adrese göndereceğiz.',
-  'email_note_web': 'Siz olduğunuzu doğrulamak için kısa bir kod göndereceğiz. Bu anketi daha sonra bu şekilde yöneteceksiniz. Bir davetli her yanıt verdiğinde e-posta ister misiniz? Bunu profil menünüzden (sağ üst) → Bu uygulamayı ayarla → Bu anketin seçenekleri bölümünden açın.',
+  'email_note_web': 'Siz olduğunuzu doğrulamak için kısa bir kod göndereceğiz. Bu anketi daha sonra bu şekilde yöneteceksiniz. Bir davetli her yanıt verdiğinde e-posta ister misiniz? Bunu profil menünüzden → Bu uygulamayı ayarla → Bu anketin seçenekleri bölümünden açın.',
   'email_note_phone': 'Siz olduğunuzu doğrulamak için kısa bir kod göndereceğiz. Bu anketi daha sonra bu şekilde yöneteceksiniz. Bir davetli her yanıt verdiğinde e-posta ister misiniz? Bunu Ayarla (sağ üst) → Bu anketin seçenekleri bölümünden açın.',
   'code_label': '{email} adresine gönderdiğimiz 6 haneli kodu girin',
   'code_note_alerts': 'Doğrulamak anketinizi oluşturur ve bu adrese yanıt bildirimlerini açar.',

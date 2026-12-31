@@ -389,7 +389,7 @@ export default function MyPolls({ pollBase, suiteClient, otpClient, onDeleted, o
                     <a href={adminLink(pollBase, poll.id, token)} className="font-medium text-orange-700 dark:text-orange-400 hover:text-orange-800 dark:hover:text-orange-300 hover:underline underline-offset-2">
                       {t('mypolls.open')}
                     </a>
-                    <button type="button" onClick={() => forget(poll.id)} className="font-medium text-slate-400 hover:text-red-700 dark:hover:text-red-400 underline-offset-2 hover:underline">
+                    <button type="button" onClick={() => forget(poll.id)} className="font-medium text-slate-500 dark:text-slate-400 hover:text-red-700 dark:hover:text-red-400 underline-offset-2 hover:underline">
                       {t('mypolls.forget')}
                     </button>
                   </div>
@@ -548,7 +548,7 @@ function PollRow({ as: Tag = 'li', poll, pollBase, selected, onToggleSelect, cop
               <button
                 type="button"
                 onClick={onAskDelete}
-                className="font-medium text-slate-400 hover:text-red-700 dark:hover:text-red-400 underline-offset-2 hover:underline"
+                className="font-medium text-slate-500 dark:text-slate-400 hover:text-red-700 dark:hover:text-red-400 underline-offset-2 hover:underline"
               >
                 {t('common.delete')}
               </button>

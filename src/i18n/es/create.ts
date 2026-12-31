@@ -48,7 +48,7 @@ const create: Draft['create'] = {
   'connect_google': 'Conectar Google Calendar',
   'connect_outlook': 'Conectar Outlook',
   'dont_show_again': 'No volver a mostrar',
-  'cal_later_web': 'Puedes conectar uno cuando quieras desde tu menú de perfil (arriba a la derecha) → Ajustar esta app → Opciones de esta encuesta.',
+  'cal_later_web': 'Puedes conectar uno cuando quieras desde tu menú de perfil → Ajustar esta app → Opciones de esta encuesta.',
   'cal_later_phone': 'Puedes conectar uno cuando quieras desde Ajustar (arriba a la derecha) → Opciones de esta encuesta.',
   'verify': 'Verificar',
   'verifying': 'Verificando…',
@@ -91,8 +91,7 @@ const create: Draft['create'] = {
   'link_valid_while': 'Enlace válido durante un tiempo',
   'alerts_on': 'avisos de respuesta activados',
   'alerts_off': 'sin avisos de respuesta',
-  'change_these_web': 'Cámbialas en tu menú de perfil (arriba a la derecha) → Ajustar esta app → Opciones de esta encuesta.',
-  'change_these_phone': 'Cámbialas en Ajustar (arriba a la derecha) → Opciones de esta encuesta.',
+  'change_these': 'Cambiarlas',
 
   // Changing the times on a live poll
   'editing_title': 'Estás cambiando las horas de tu encuesta publicada.',
@@ -114,7 +113,7 @@ const create: Draft['create'] = {
   'email_hint_alerts': 'Adonde enviaremos tus avisos de respuesta. Te enviaremos un código rápido para confirmar que eres tú.',
   'email_hint_optional': 'Solo si quieres avisos de respuesta o encontrar tus encuestas desde otro dispositivo; te enviaremos un código rápido para confirmarlo. Si lo dejas en blanco, recibirás un enlace de administración privado para gestionar la encuesta.',
   'email_note_alerts': 'Te enviaremos un código rápido para confirmar que eres tú: así gestionarás esta encuesta más adelante, y ahí te enviaremos los avisos de respuesta.',
-  'email_note_web': 'Te enviaremos un código rápido para confirmar que eres tú: así gestionarás esta encuesta más adelante. ¿Quieres un correo cada vez que responda un invitado? Actívalo en tu menú de perfil (arriba a la derecha) → Ajustar esta app → Opciones de esta encuesta.',
+  'email_note_web': 'Te enviaremos un código rápido para confirmar que eres tú: así gestionarás esta encuesta más adelante. ¿Quieres un correo cada vez que responda un invitado? Actívalo en tu menú de perfil → Ajustar esta app → Opciones de esta encuesta.',
   'email_note_phone': 'Te enviaremos un código rápido para confirmar que eres tú: así gestionarás esta encuesta más adelante. ¿Quieres un correo cada vez que responda un invitado? Actívalo en Ajustar (arriba a la derecha) → Opciones de esta encuesta.',
   'code_label': 'Introduce el código de 6 dígitos que enviamos a {email}',
   'code_note_alerts': 'Al confirmar se crea tu encuesta y se activan los avisos de respuesta a esta dirección.',

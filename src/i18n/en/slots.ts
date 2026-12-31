@@ -19,7 +19,7 @@ export default {
   // Whole days (a month calendar)
   'previous_month': 'Previous month', // screen-reader label of the ‹ button
   'next_month': 'Next month', // screen-reader label of the › button
-  'no_days_yet': 'No days yet. Click the days you want to propose.',
+  'no_days_yet': 'No days yet. Choose the days you want to propose.',
   'days_selected_one': '{count} day selected',
   'days_selected_other': '{count} days selected',
   'remove_day': 'Remove {day}', // screen-reader label of the × on a date chip; {day} = "Mon 2 Jun 2026"
