@@ -49,6 +49,8 @@ const universalConfig = {
   // apps don't send it — the stores already count installs. `desktop` is the mode the phone builds
   // are made in (package.json build:mobile), so either check is enough.
   openCount: !(Capacitor.isNativePlatform() || import.meta.env.MODE === 'desktop'),
+  // The SDK's free Universal ID card after two minutes: not for somebody answering a poll.
+  guestPrompt: () => !/\/p\//.test(window.location.pathname),
 }
 
 /** Signing out from the navbar signs the guest host out of this app too.
