@@ -61,6 +61,21 @@ function noteSuiteAccount(uid: string | null): void {
   } catch { /* storage blocked: only a change within the page is seen */ }
 }
 
+// Set while a guest session is being ended. The SDK reloads the page once
+// somebody has signed out (0.338.0), which can cut that off, and the page after
+// it sees nobody: this says there is still one to end.
+const ENDING_KEY = 'unipoll:ending-guest'
+
+function ending(): boolean {
+  try { return localStorage.getItem(ENDING_KEY) !== null } catch { return false }
+}
+function noteEnding(on: boolean): void {
+  try {
+    if (on) localStorage.setItem(ENDING_KEY, '1')
+    else localStorage.removeItem(ENDING_KEY)
+  } catch { /* as above */ }
+}
+
 /**
  * Sign the guest host out of this app when the SUITE session goes away, or is
  * swapped for another account's (the personal / work switch).
@@ -85,8 +100,9 @@ export function useGuestSessionFollowsSuiteSignOut(): void {
     // Nobody is here yet; that is not the same as nobody.
     if (loading) return
     const next = user?.id ?? null
-    const prev = previous.current ?? (next ? suiteAccount() : null)
+    const prev = previous.current ?? (next || ending() ? suiteAccount() : null)
     const done = () => {
+      noteEnding(false)
       // Offline, a session due its refresh reads as nobody: still the same person.
       if (next || previous.current || navigator.onLine) noteSuiteAccount(next)
       previous.current = next
@@ -95,6 +111,7 @@ export function useGuestSessionFollowsSuiteSignOut(): void {
     // ⚠️ Noted only once the session is really gone. The page doing a switch
     // sees the new account a moment before it reloads, and the reload can cut
     // this off: the page after it must still find that there is one to clear.
+    noteEnding(true)
     void supabase.auth.signOut({ scope: 'local' }).then(({ error }) => { if (!error) done() }, () => {})
   }, [user, loading])
 }
