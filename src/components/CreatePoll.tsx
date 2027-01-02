@@ -29,6 +29,7 @@ import SettingsDialog from './SettingsDialog'
 import { CONTAINER_CREATE, centreScrollTop } from '../lib/layout'
 import { useThemeStore } from '../stores/themeStore'
 import { adminLink, pollLink } from '../lib/appUrl'
+import { deviceOwnerKnown } from '../lib/deviceOwner'
 import { hashAdminToken, newAdminToken, rememberAdminToken } from '../lib/adminLink'
 import { PURGE_GRACE_DAYS } from '../lib/myPolls'
 import { replyBySupported } from '../lib/replyBy'
@@ -888,10 +889,12 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
       // host on the next screen and kept on this device.
       const adminToken = adminOk && !suiteLoggedIn ? newAdminToken() : null
       const adminHash = adminToken ? await hashAdminToken(adminToken) : null
+      // Known before the poll is made, so its link is kept the moment it exists.
+      const keepFor = adminToken ? await deviceOwnerKnown() : null
       const poll = freeGated
         ? await createPollGated(client, pollDraft, hostEmail)
         : await createPoll(client, pollDraft, hostUserId, hostEmail, adminHash)
-      if (adminToken) rememberAdminToken(poll.id, adminToken)
+      if (adminToken) rememberAdminToken(poll.id, adminToken, keepFor)
       setCreatedAdminToken(adminToken)
       // The gated create RPC doesn't take a location, so set it as a follow-up
       // (the direct insert above already carries it). Non-fatal — the poll is
@@ -1043,6 +1046,8 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
           until it has polls to show, so the create form stays at the top of
           the page for everybody making their first one. */}
       <MyPolls
+        // A list per account: nothing of the last one's stays on the screen.
+        key={suiteUser?.id ?? 'none'}
         pollBase={pollBase}
         suiteClient={suiteLoggedIn && suiteTwoStep === 'clear' ? suiteClient : null}
         // Any guest session on this device, with an email or without one —

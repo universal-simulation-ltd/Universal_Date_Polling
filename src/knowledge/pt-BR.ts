@@ -94,7 +94,7 @@ Se você criar uma enquete sem entrar com seu Universal ID, também recebe um li
 - **Se você não informou um e-mail**, qualquer pessoa que abrir o link pode gerenciar a enquete: confirmar um horário, alterá-lo ou excluí-la. Ele é a única forma de gerenciar a enquete de outro dispositivo. Abri-lo em outro dispositivo leva a enquete para lá, então o dispositivo que você usava antes deixa de listá-la até você abrir o link nele de novo.
 - **Se você confirmou um e-mail**, a enquete pertence a esse endereço, não ao link. O link só funciona em um dispositivo em que você confirmou o mesmo endereço.
 
-Este dispositivo se lembra do link e, enquanto gerenciar a enquete, a página da enquete permite copiá-lo de novo. Nossos servidores guardam só uma impressão digital de mão única (um hash), nunca o link em si.
+Este dispositivo se lembra do link e, enquanto gerenciar a enquete, a página da enquete permite copiá-lo de novo. Nossos servidores guardam só uma impressão digital de mão única (um hash), nunca o link em si. Um link que você abre ou guarda com a sessão do seu Universal ID iniciada só é usado aqui enquanto essa conta está conectada.
 
 ## Encontrar suas enquetes de novo
 
@@ -161,7 +161,7 @@ Na primeira vez que você salva uma resposta, a enquete entrega a este dispositi
 
 Cada nome só pode ser usado uma vez por enquete; se alguém já respondeu com o seu, acrescente uma inicial ou seu sobrenome. Respostas salvas antes de existirem os links de edição ainda podem ser atualizadas digitando exatamente o mesmo nome, até que o próximo salvamento as vincule àquele dispositivo.
 
-Para poupar digitação, este dispositivo lembra o nome e o e-mail usados na sua última resposta, e as chaves das respostas dadas aqui. O nome e o e-mail informados com a sessão iniciada só são preenchidos enquanto essa conta está conectada. Todos esses dados ficam neste dispositivo.
+Para poupar digitação, este dispositivo lembra o nome e o e-mail usados na sua última resposta, e as chaves das respostas dadas aqui. O que você informa com a sessão do seu Universal ID iniciada, e as chaves dessas respostas, só são usados enquanto essa conta está conectada. Todos esses dados ficam neste dispositivo.
 
 ## Deixar um e-mail é opcional
 

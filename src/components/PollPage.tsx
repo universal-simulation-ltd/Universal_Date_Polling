@@ -4,13 +4,14 @@ import { phoneApp } from '../native/shell'
 import { openConsentWindow } from '../native/calendarReturn'
 import { Chip, Radio, useLeaveWarning, useRevealOnOpen, useTwoStepDue, useUser, useUniversal, ValueChip } from '@unisim/sdk'
 import type { Availability, Poll, PollBranding, PollResponse, Slot } from '../lib/types'
-import { onDeviceOwner } from '../lib/deviceOwner'
+import { deviceOwner, deviceOwnerKnown, onDeviceOwner } from '../lib/deviceOwner'
+import { useWhoIsHere } from '../hooks/useDeviceOwner'
 import { EMAIL_KEY, NAME_KEY, keepDetail, keptDetail } from '../lib/keptDetails'
 import { bookSlot, BookingError, cancelBooking, claimPoll, currentUser, deleteResponse, getPoll, getPollResilient, getRespondentEmails, getResponses, notifyPollHost, notifyRespondents, redeemManageLink, requestManageLink, responseNameForToken, saveResponseEmail, setFinalSlot, signOut, startGuestSession, submitResponse } from '../lib/api'
-import { editTokenFromHash, forgetResponseToken, hashWithoutEditToken, nameStatus, rememberResponseToken, responseTokens } from '../lib/responseToken'
+import { answeredName, editTokenFromHash, forgetAnswered, forgetResponseToken, hashWithoutEditToken, keepAnswered, nameStatus, rememberResponseToken, responseTokens } from '../lib/responseToken'
 import { adminTokenFromHash, hashWithoutAdminToken, rememberAdminToken, storedAdminToken } from '../lib/adminLink'
 import { hashWithoutManageToken, looksLikeEmail, manageTokenFromHash } from '../lib/manageLink'
-import { useOtpUser } from '../lib/otpSession'
+import { useGuestSessionSettled, useOtpUser } from '../lib/otpSession'
 import { supabase } from '../lib/supabase'
 import { themeAttr, themeVars } from '../lib/theme'
 import { useThemeStore } from '../stores/themeStore'
@@ -42,21 +43,6 @@ import { getT } from '../i18n/runtime'
 
 type Load = 'loading' | 'ready' | 'notfound' | 'error'
 
-/** Per poll: the name THIS browser last saved an answer under. Answers are
- *  keyed by (poll, name) on the server. Since migration 0284 an answer is
- *  protected by its edit token (responseToken.ts); this marker still matters
- *  for answers given BEFORE tokens, which anyone can update by name — it is how
- *  the page tells "my own old answer" (saving claims it) from "about to
- *  overwrite Sam's". */
-const answeredKey = (pollId: string) => `unipoll:answered:${pollId}`
-
-function readAnswered(pollId: string): string | null {
-  try {
-    return localStorage.getItem(answeredKey(pollId))
-  } catch {
-    return null
-  }
-}
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 
 /** The host's "email respondents the confirmed time" action, tracked per page
@@ -100,15 +86,21 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   const [name, setName] = useState(() => keptDetail(NAME_KEY))
   const [email, setEmail] = useState(() => keptDetail(EMAIL_KEY))
   // Filled in for whoever is here: again once it is known who that is, and if
-  // they change. What somebody has typed is left alone.
+  // they change. What somebody has typed is left alone, except what an account
+  // has answered with here: that leaves with it.
   const filledIn = useRef({ name, email })
+  const answeredWith = useRef<{ name?: string; email?: string }>({})
   useEffect(() => {
+    let owner = deviceOwner()
     const fill = () => {
       const was = filledIn.current
+      const theirs = owner ? answeredWith.current : {}
+      if (owner) answeredWith.current = {}
+      owner = deviceOwner()
       const now = { name: keptDetail(NAME_KEY), email: keptDetail(EMAIL_KEY) }
       filledIn.current = now
-      setName((v) => (v === was.name ? now.name : v))
-      setEmail((v) => (v === was.email ? now.email : v))
+      setName((v) => (v === was.name || v === theirs.name ? now.name : v))
+      setEmail((v) => (v === was.email || v === theirs.email ? now.email : v))
     }
     fill()
     return onDeviceOwner(fill)
@@ -123,11 +115,36 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   const [saving, setSaving] = useState(false)
   const [savedAt, setSavedAt] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
-  // See answeredKey. Re-read when the poll arrives (the id is a prop, but the
-  // key only matters once there is a poll to answer).
-  const [answeredAs, setAnsweredAs] = useState<string | null>(() => readAnswered(id))
-  // This device's edit tokens for this poll, by exact name (responseToken.ts).
+  // The name last used here to answer this poll, and the edit tokens held for
+  // it by exact name (responseToken.ts), as whoever is here sees them.
+  const [answeredAs, setAnsweredAs] = useState<string | null>(() => answeredName(id))
   const [tokens, setTokens] = useState<Record<string, string>>(() => responseTokens(id))
+  // The admin links below are read for whoever is here on every draw.
+  useWhoIsHere()
+  useEffect(() => {
+    let was = deviceOwner()
+    const join = () => {
+      setTokens((held) => ({ ...held, ...responseTokens(id) }))
+      setAnsweredAs((name) => answeredName(id) ?? name)
+    }
+    join()
+    return onDeviceOwner(() => {
+      const before = was
+      was = deviceOwner()
+      // Nobody's until now: what this page holds is everybody's, or was given
+      // here a moment ago, and stays.
+      if (!before) return join()
+      // An account has gone. Its keys go with it, and so does its answer, unless
+      // there are choices in the form that have not been saved.
+      setTokens(responseTokens(id))
+      setAnsweredAs(answeredName(id))
+      setSavedAt(null)
+      setEditLinkState('idle')
+      if (dirtyRef.current) return
+      prefilledRef.current = ''
+      setMine({})
+    })
+  }, [id])
   const [removing, setRemoving] = useState(false)
   const [confirming, setConfirming] = useState(false)
   // 1:1 booking pages (poll.booking_mode): the guest's own pick, and which slot
@@ -172,6 +189,7 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   // Follows this app's client, so a sign-out anywhere — here, the navbar, or
   // another tab — is reflected without a reload.
   const otpUser = useOtpUser()
+  const guestSettled = useGuestSessionSettled()
 
   async function handleSignOut() {
     await signOut()
@@ -192,22 +210,25 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   useEffect(() => {
     // Wait for the poll, and for this app's own session to be known, so a host
     // who is already signed in here is not sent through a claim they don't need.
-    if (!adminToken || !poll || otpUser === undefined || claimStarted.current) return
+    if (!adminToken || !poll || otpUser === undefined || !guestSettled || claimStarted.current) return
     claimStarted.current = true
     if (hostClientFor(poll)) {
-      rememberAdminToken(poll.id, adminToken)
-      setAdminClaim('done')
+      void deviceOwnerKnown().then((who) => {
+        rememberAdminToken(poll.id, adminToken, who)
+        setAdminClaim('done')
+      })
       return
     }
     void claimWith(poll.id, adminToken)
     // hostClientFor reads suiteUser/otpUser; claimStarted guards re-entry.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [adminToken, poll?.id, otpUser, suiteUser?.id])
+  }, [adminToken, poll?.id, otpUser, guestSettled, suiteUser?.id])
 
   // Swap an admin token for host rights. Not cancelled by a re-render: signing
   // in anonymously changes `otpUser` mid-claim, and the claim must still finish.
   async function claimWith(pollId: string, token: string, from: 'link' | 'device' = 'link') {
     setAdminClaim('claiming')
+    const keepFor = deviceOwnerKnown()
     try {
       // The claim makes THIS app's session the host — an anonymous one if
       // there is no session here yet. No email, no account. When a signed-in
@@ -216,7 +237,7 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
       if (!(await currentUser())) await startGuestSession()
       const ok = await claimPoll(supabase, pollId, token)
       if (!ok) { setAdminClaim(from === 'device' ? 'device_failed' : 'failed'); return }
-      rememberAdminToken(pollId, token)
+      rememberAdminToken(pollId, token, await keepFor)
       // host_user_id (or viewer_manager_id) has changed, so read the poll
       // again; the session hook has picked up a new anonymous session by now.
       const fresh = await getPollResilient(pollId)
@@ -241,7 +262,7 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
     window.history.replaceState(window.history.state, '', pathname + search + hashWithoutManageToken(hash))
   }, [manageToken])
   useEffect(() => {
-    if (!manageToken || !poll || otpUser === undefined || manageStarted.current) return
+    if (!manageToken || !poll || otpUser === undefined || !guestSettled || manageStarted.current) return
     manageStarted.current = true
     // Already the host here: nothing to redeem (and the link stays unspent).
     if (hostClientFor(poll)) { setManageState('done'); return }
@@ -258,7 +279,7 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
     })()
     // hostClientFor reads suiteUser/otpUser; manageStarted guards re-entry.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [manageToken, poll?.id, otpUser, suiteUser?.id])
+  }, [manageToken, poll?.id, otpUser, guestSettled, suiteUser?.id])
 
   // ---- A respondent's own edit link (lib/responseToken.ts) ------------------
   // Opened as /p/<id>#edit=<token>: same handling as the admin link — read
@@ -273,12 +294,16 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   useEffect(() => {
     if (!editToken || !poll) return
     let live = true
+    const before = deviceOwner()
+    const keepFor = deviceOwnerKnown()
     responseNameForToken(poll.id, editToken)
       .then((who) => {
         if (!live) return
         if (!who) { setEditLinkState('failed'); return }
-        rememberResponseToken(poll.id, who, editToken)
-        setTokens(responseTokens(poll.id))
+        void keepFor.then((owner) => rememberResponseToken(poll.id, who, editToken, owner))
+        if (before && deviceOwner() !== before) return
+        setTokens((held) => ({ ...held, [who]: editToken }))
+        answeredWith.current.name = who
         setName(who)
         setEditLinkState('ok')
       })
@@ -470,26 +495,31 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
     // to notify the host once per new person, not on every re-save.
     const isNewResponder = !responses.some((r) => r.name === name.trim())
     setSaving(true)
+    // Kept for whoever pressed Save, even if they have signed out by the time
+    // the answer is in.
+    const before = deviceOwner()
+    const keepFor = deviceOwnerKnown()
+    const stillHere = () => !before || deviceOwner() === before
     try {
       const token = await submitResponse(poll.id, name, availability, myToken)
-      if (token) {
-        rememberResponseToken(poll.id, name, token)
-        setTokens(responseTokens(poll.id))
+      void keepFor.then((who) => {
+        if (token) rememberResponseToken(poll.id, name, token, who)
+        keepDetail(NAME_KEY, name.trim(), who)
+        keepAnswered(poll.id, name.trim(), who)
+      })
+      if (stillHere()) {
+        if (token) setTokens((held) => ({ ...held, [name.trim()]: token }))
+        setAnsweredAs(name.trim())
+        answeredWith.current.name = name
       }
-      keepDetail(NAME_KEY, name.trim())
-      try {
-        localStorage.setItem(answeredKey(poll.id), name.trim())
-      } catch {
-        /* storage blocked: the warning just can't remember this browser */
-      }
-      setAnsweredAs(name.trim())
       if (isNewResponder) void notifyPollHost(poll.id, name.trim())
       // The email row rides on the response row (RLS requires it to exist), so
       // this runs after the availability save. Its failure shouldn't read as
       // "your response wasn't saved" — it was — so it gets its own message.
       try {
         await saveResponseEmail(poll.id, name, email, token ?? myToken)
-        keepDetail(EMAIL_KEY, email.trim())
+        void keepFor.then((who) => keepDetail(EMAIL_KEY, email.trim(), who))
+        if (stillHere()) answeredWith.current.email = email
       } catch (e) {
         // Say WHY. This was a bare `catch {}`, and it swallowed the reason for
         // the whole life of migration 0115: every save failed with a privilege
@@ -500,7 +530,8 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
       }
       dirtyRef.current = false
       setResponses(await getResponses(poll.id))
-      setSavedAt(Date.now())
+      if (stillHere()) setSavedAt(Date.now())
+      else { prefilledRef.current = ''; setMine({}); setName(keptDetail(NAME_KEY)); setEmail(keptDetail(EMAIL_KEY)) }
     } catch (e) {
       setError(errorMessage(e, t('poll.err_save')))
     } finally {
@@ -521,23 +552,22 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
     if (!(await askConfirm(question, { confirm: t('poll.remove_confirm_button'), cancel: t('common.cancel'), danger: true }))) return
     setError(null)
     setRemoving(true)
+    const owner = deviceOwner()
     try {
       const ok = await deleteResponse(client, poll.id, who, asHost ? null : (tokens[who] ?? null))
       if (!ok) {
         setError(asHost ? t('poll.err_remove_host') : t('poll.err_remove_own'))
         return
       }
-      forgetResponseToken(poll.id, who)
-      setTokens(responseTokens(poll.id))
+      forgetResponseToken(poll.id, who, undefined, owner)
+      forgetAnswered(poll.id, who, undefined, owner)
+      setTokens(({ [who]: _gone, ...held }) => held)
       if (who === name.trim()) {
         dirtyRef.current = false
         prefilledRef.current = ''
         setMine({})
         setSavedAt(null)
-        if (answeredAs === who) {
-          try { localStorage.removeItem(answeredKey(poll.id)) } catch { /* ignore */ }
-          setAnsweredAs(null)
-        }
+        if (answeredAs === who) setAnsweredAs(answeredName(poll.id))
       }
       setResponses(await getResponses(poll.id))
     } catch (e) {
@@ -610,10 +640,15 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
       return
     }
     setBooking({ status: 'booking' })
+    const before = deviceOwner()
+    const keepFor = deviceOwnerKnown()
     try {
       const res = await bookSlot(poll.id, slotId, name, email)
-      keepDetail(NAME_KEY, name.trim())
-      keepDetail(EMAIL_KEY, email.trim())
+      void keepFor.then((who) => {
+        keepDetail(NAME_KEY, name.trim(), who)
+        keepDetail(EMAIL_KEY, email.trim(), who)
+      })
+      if (!before || deviceOwner() === before) answeredWith.current = { name, email }
       setPoll({ ...poll, final_slot_id: slotId, final_notified_slot_id: res.invitee ? slotId : poll.final_notified_slot_id })
       setBooking({ status: 'booked', viaCalendar: res.viaCalendar, emailed: res.invitee })
       // Pull the response row back so the banner can say who booked it rather

@@ -94,7 +94,7 @@ Si vous créez un sondage sans vous connecter avec votre Universal ID, vous rece
 - **Si vous n’avez pas donné d’adresse e-mail**, toute personne qui ouvre le lien peut gérer le sondage : confirmer un créneau, le modifier ou le supprimer. C’est le seul moyen de gérer le sondage depuis un autre appareil. L’ouvrir sur un autre appareil y transfère le sondage : l’appareil utilisé jusque-là ne le liste plus, jusqu’à ce que vous y rouvriez le lien.
 - **Si vous avez confirmé une adresse e-mail**, le sondage appartient à cette adresse, pas au lien. Le lien ne fonctionne que sur un appareil où vous avez confirmé la même adresse.
 
-Cet appareil se souvient du lien et, tant qu’il gère le sondage, la page du sondage vous permet de le copier à nouveau. Nos serveurs n’en gardent qu’une empreinte à sens unique (un hachage), jamais le lien lui-même.
+Cet appareil se souvient du lien et, tant qu’il gère le sondage, la page du sondage vous permet de le copier à nouveau. Nos serveurs n’en gardent qu’une empreinte à sens unique (un hachage), jamais le lien lui-même. Un lien ouvert ou gardé en étant connecté avec un Universal ID n’est utilisé ici que lorsque ce compte est connecté.
 
 ## Retrouver vos sondages
 
@@ -161,7 +161,7 @@ La première fois que vous enregistrez une réponse, le sondage remet à cet app
 
 Chaque nom ne peut servir qu’une fois par sondage : si quelqu’un a déjà répondu sous le vôtre, ajoutez une initiale ou votre nom de famille. Les réponses enregistrées avant l’arrivée des liens de modification peuvent encore être mises à jour en tapant exactement le même nom, jusqu’à ce que le prochain enregistrement les lie à cet appareil.
 
-Pour vous éviter de retaper, cet appareil retient le nom et l’adresse e-mail utilisés lors de votre dernière réponse, ainsi que les clés des réponses données ici. Le nom et l’adresse e-mail donnés en étant connecté ne sont remplis que lorsque ce compte est connecté. Toutes ces informations restent sur cet appareil.
+Pour vous éviter de retaper, cet appareil retient le nom et l’adresse e-mail utilisés lors de votre dernière réponse, ainsi que les clés des réponses données ici. Ce que vous donnez en étant connecté avec un Universal ID, ainsi que les clés de ces réponses, ne sert que lorsque ce compte est connecté. Toutes ces informations restent sur cet appareil.
 
 ## Laisser une adresse e-mail est facultatif
 

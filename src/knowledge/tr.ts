@@ -94,7 +94,7 @@ Universal ID'nizle oturum açmadan bir anket oluşturursanız özel bir yönetim
 - **Bir e-posta adresi vermediyseniz**, bağlantıyı açan herkes anketi yönetebilir: bir zamanı onaylayabilir, değiştirebilir veya anketi silebilir. Anketi başka bir cihazdan yönetmenin tek yolu budur. Bağlantı başka bir cihazda açılınca anket o cihaza geçer; önceki cihaz, bağlantıyı orada yeniden açana kadar anketi listelemez.
 - **Bir e-posta adresini doğruladıysanız**, anket bağlantıya değil o adrese aittir. Bağlantı yalnızca aynı adresi doğruladığınız bir cihazda çalışır.
 
-Bu cihaz bağlantıyı hatırlar ve anketi yönettiği sürece anket sayfasından bağlantıyı yeniden kopyalayabilirsiniz. Sunucularımız bağlantının yalnızca tek yönlü bir parmak izini (hash) saklar, bağlantının kendisini asla saklamaz.
+Bu cihaz bağlantıyı hatırlar ve anketi yönettiği sürece anket sayfasından bağlantıyı yeniden kopyalayabilirsiniz. Sunucularımız bağlantının yalnızca tek yönlü bir parmak izini (hash) saklar, bağlantının kendisini asla saklamaz. Universal ID ile oturum açıkken açtığınız veya sakladığınız bir bağlantı, burada yalnızca o hesabın oturumu açıkken kullanılır.
 
 ## Anketlerinizi yeniden bulmak
 
@@ -161,7 +161,7 @@ Bir yanıtı ilk kez kaydettiğinizde anket, bu cihaza o yanıt için özel bir 
 
 Her ad bir ankette yalnızca bir kez kullanılabilir; adınızla daha önce yanıt verilmişse bir baş harf veya soyadınızı ekleyiniz. Düzenleme bağlantılarından önce kaydedilen yanıtlar, bir sonraki kayıt onları o cihaza bağlayana kadar tamamen aynı ad yazılarak güncellenebilir.
 
-Yeniden yazmanıza gerek kalmasın diye bu cihaz, son yanıtınızda kullandığınız adı ve e-posta adresini ve burada verdiğiniz yanıtların anahtarlarını hatırlar. Oturum açıkken verilen ad ve e-posta adresi yalnızca o hesabın oturumu açıkken doldurulur. Bu bilgilerin tümü bu cihazda kalır.
+Yeniden yazmanıza gerek kalmasın diye bu cihaz, son yanıtınızda kullandığınız adı ve e-posta adresini ve burada verdiğiniz yanıtların anahtarlarını hatırlar. Universal ID ile oturum açıkken verdiğiniz bilgiler ve o yanıtların anahtarları yalnızca o hesabın oturumu açıkken kullanılır. Bu bilgilerin tümü bu cihazda kalır.
 
 ## E-posta bırakmak isteğe bağlıdır
 

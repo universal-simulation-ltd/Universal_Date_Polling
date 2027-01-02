@@ -94,7 +94,7 @@ Si creas una encuesta sin iniciar sesión con tu Universal ID, también recibes 
 - **Si no indicaste un correo electrónico**, cualquiera que abra el enlace puede gestionar la encuesta: confirmar una hora, cambiarla o eliminarla. Es la única forma de gestionar la encuesta desde otro dispositivo. Abrirlo en otro dispositivo traslada allí la encuesta, así que el dispositivo que usabas antes deja de mostrarla hasta que vuelvas a abrir el enlace en él.
 - **Si confirmaste un correo electrónico**, la encuesta pertenece a esa dirección, no al enlace. El enlace solo funciona en un dispositivo donde hayas confirmado la misma dirección.
 
-Este dispositivo recuerda el enlace y, mientras gestione la encuesta, la página de la encuesta te permite volver a copiarlo. Nuestros servidores solo guardan una huella de un solo sentido (un hash), nunca el enlace en sí.
+Este dispositivo recuerda el enlace y, mientras gestione la encuesta, la página de la encuesta te permite volver a copiarlo. Nuestros servidores solo guardan una huella de un solo sentido (un hash), nunca el enlace en sí. Un enlace que abras o guardes con la sesión de tu Universal ID iniciada solo se usa aquí mientras esa cuenta tiene la sesión iniciada.
 
 ## Volver a encontrar tus encuestas
 
@@ -161,7 +161,7 @@ La primera vez que guardas una respuesta, la encuesta entrega a este dispositivo
 
 Cada nombre solo puede usarse una vez por encuesta, así que si alguien ya respondió con el tuyo, añade una inicial o tu apellido. Las respuestas guardadas antes de que existieran los enlaces de edición aún pueden actualizarse escribiendo exactamente el mismo nombre, hasta que el siguiente guardado las vincule a ese dispositivo.
 
-Para ahorrarte escribir, este dispositivo recuerda el nombre y el correo que usaste la última vez que respondiste, y las claves de las respuestas que diste aquí. Si los das con la sesión iniciada, tu nombre y tu correo solo se rellenan mientras esa cuenta tiene la sesión iniciada. Todos esos datos se quedan en este dispositivo.
+Para ahorrarte escribir, este dispositivo recuerda el nombre y el correo que usaste la última vez que respondiste, y las claves de las respuestas que diste aquí. Lo que das con la sesión de tu Universal ID iniciada, y las claves de esas respuestas, solo se usan mientras esa cuenta tiene la sesión iniciada. Todos esos datos se quedan en este dispositivo.
 
 ## Dejar un correo es opcional
 

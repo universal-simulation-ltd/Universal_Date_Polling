@@ -94,7 +94,7 @@ Se criar uma sondagem sem iniciar sessão com o seu Universal ID, recebe também
 - **Se não indicou um endereço de e-mail**, qualquer pessoa que abra a ligação pode gerir a sondagem: confirmar um horário, alterá-lo ou eliminá-la. É a única forma de gerir a sondagem a partir de outro dispositivo. Abri-la noutro dispositivo leva a sondagem para lá, pelo que o dispositivo que usava antes deixa de a listar até voltar a abrir a ligação nele.
 - **Se confirmou um endereço de e-mail**, a sondagem pertence a esse endereço, não à ligação. A ligação só funciona num dispositivo em que tenha confirmado o mesmo endereço.
 
-Este dispositivo lembra-se da ligação e, enquanto gerir a sondagem, a página da sondagem permite copiá-la novamente. Os nossos servidores guardam apenas uma impressão digital de sentido único (um hash), nunca a própria ligação.
+Este dispositivo lembra-se da ligação e, enquanto gerir a sondagem, a página da sondagem permite copiá-la novamente. Os nossos servidores guardam apenas uma impressão digital de sentido único (um hash), nunca a própria ligação. Uma ligação aberta ou guardada com a sessão do Universal ID iniciada só é usada aqui enquanto essa conta tem a sessão iniciada.
 
 ## Voltar a encontrar as suas sondagens
 
@@ -161,7 +161,7 @@ Da primeira vez que guarda uma resposta, a sondagem entrega a este dispositivo u
 
 Cada nome só pode ser usado uma vez por sondagem; se alguém já respondeu com o seu, acrescente uma inicial ou o apelido. As respostas guardadas antes de existirem as ligações de edição ainda podem ser atualizadas escrevendo exatamente o mesmo nome, até que a gravação seguinte as associe a esse dispositivo.
 
-Para lhe poupar trabalho, este dispositivo lembra o nome e o endereço de e-mail usados na sua última resposta, e as chaves das respostas dadas aqui. O nome e o endereço de e-mail dados com a sessão iniciada só são preenchidos enquanto essa conta tem a sessão iniciada. Todos esses dados ficam neste dispositivo.
+Para lhe poupar trabalho, este dispositivo lembra o nome e o endereço de e-mail usados na sua última resposta, e as chaves das respostas dadas aqui. O que é dado com a sessão do Universal ID iniciada, e as chaves dessas respostas, só são usados enquanto essa conta tem a sessão iniciada. Todos esses dados ficam neste dispositivo.
 
 ## Deixar um e-mail é opcional
 

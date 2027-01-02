@@ -94,7 +94,7 @@ Wenn du eine Umfrage erstellst, ohne dich mit deiner Universal ID anzumelden, er
 - **Wenn du keine E-Mail-Adresse angegeben hast**, kann jede Person, die den Link öffnet, die Umfrage verwalten: einen Termin bestätigen, ihn ändern oder die Umfrage löschen. Er ist der einzige Weg, die Umfrage von einem anderen Gerät aus zu verwalten. Wird er auf einem anderen Gerät geöffnet, wechselt die Umfrage dorthin: Das bisherige Gerät listet sie nicht mehr auf, bis du den Link dort wieder öffnest.
 - **Wenn du eine E-Mail-Adresse bestätigt hast**, gehört die Umfrage zu dieser Adresse, nicht zum Link. Der Link funktioniert dann nur auf einem Gerät, auf dem du dieselbe Adresse bestätigt hast.
 
-Dieses Gerät merkt sich den Link, und solange es die Umfrage verwaltet, kannst du ihn auf der Umfrageseite erneut kopieren. Unsere Server speichern nur einen nicht umkehrbaren Fingerabdruck (einen Hash) davon, nie den Link selbst.
+Dieses Gerät merkt sich den Link, und solange es die Umfrage verwaltet, kannst du ihn auf der Umfrageseite erneut kopieren. Unsere Server speichern nur einen nicht umkehrbaren Fingerabdruck (einen Hash) davon, nie den Link selbst. Ein Link, den du mit deiner Universal ID angemeldet öffnest oder behältst, wird hier nur verwendet, solange dieses Konto angemeldet ist.
 
 ## Deine Umfragen wiederfinden
 
@@ -161,7 +161,7 @@ Wenn du eine Antwort zum ersten Mal speicherst, erhält dieses Gerät einen priv
 
 Jeder Name kann pro Umfrage nur einmal verwendet werden. Hat schon jemand unter deinem Namen geantwortet, ergänze einen Anfangsbuchstaben oder deinen Nachnamen. Antworten, die vor den Bearbeitungslinks gespeichert wurden, lassen sich weiterhin mit genau demselben Namen aktualisieren, bis das nächste Speichern sie an dieses Gerät bindet.
 
-Damit du nicht alles neu eintippen musst, merkt sich dieses Gerät den Namen und die E-Mail-Adresse deiner letzten Antwort sowie die Schlüssel der hier gegebenen Antworten. Gibst du Namen und E-Mail-Adresse angemeldet an, werden sie nur eingesetzt, solange dieses Konto angemeldet ist. Alle diese Angaben bleiben auf diesem Gerät.
+Damit du nicht alles neu eintippen musst, merkt sich dieses Gerät den Namen und die E-Mail-Adresse deiner letzten Antwort sowie die Schlüssel der hier gegebenen Antworten. Was du mit deiner Universal ID angemeldet angibst, und die Schlüssel dieser Antworten werden nur verwendet, solange dieses Konto angemeldet ist. Alle diese Angaben bleiben auf diesem Gerät.
 
 ## Eine E-Mail-Adresse ist freiwillig
 

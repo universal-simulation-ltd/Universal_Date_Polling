@@ -51,7 +51,7 @@ describe('admin tokens', () => {
   it('are remembered per poll on this device, and can be forgotten', () => {
     const store = memoryStorage()
     const t = newAdminToken()
-    rememberAdminToken('poll1', t, store)
+    rememberAdminToken('poll1', t, null, store)
     expect(storedAdminToken('poll1', store)).toBe(t)
     expect(storedAdminToken('poll2', store)).toBeNull()
     forgetAdminToken('poll1', store)
@@ -62,7 +62,7 @@ describe('admin tokens', () => {
     const store = memoryStorage()
     store.setItem('unipoll-admin-links', '{not json')
     expect(storedAdminToken('poll1', store)).toBeNull()
-    rememberAdminToken('poll1', newAdminToken(), store)
+    rememberAdminToken('poll1', newAdminToken(), null, store)
     expect(storedAdminToken('poll1', store)).not.toBeNull()
   })
 })
@@ -91,12 +91,63 @@ describe('storedAdminTokens', () => {
     const storage = memoryStorage()
     const a = newAdminToken()
     const b = newAdminToken()
-    rememberAdminToken('poll-a', a, storage)
-    rememberAdminToken('poll-b', b, storage)
+    rememberAdminToken('poll-a', a, null, storage)
+    rememberAdminToken('poll-b', b, null, storage)
     storage.setItem('unipoll-admin-links', JSON.stringify({ 'poll-a': a, 'poll-b': b, bad: 'nope' }))
-    expect(storedAdminTokens(storage)).toEqual([{ id: 'poll-a', token: a }, { id: 'poll-b', token: b }])
+    expect(storedAdminTokens(storage)).toEqual([{ id: 'poll-a', token: a, own: false }, { id: 'poll-b', token: b, own: false }])
     forgetAdminToken('poll-a', storage)
-    expect(storedAdminTokens(storage)).toEqual([{ id: 'poll-b', token: b }])
+    expect(storedAdminTokens(storage)).toEqual([{ id: 'poll-b', token: b, own: false }])
     expect(storedAdminTokens(memoryStorage())).toEqual([])
+  })
+})
+
+describe('admin links kept per account', () => {
+  const A = newAdminToken()
+  const B = newAdminToken()
+  const SHARED = newAdminToken()
+  const ids = (s: Storage, who: string | null) => storedAdminTokens(s, who).map((x) => x.id)
+
+  it('are shown to the account that kept them, and come back with it', () => {
+    const s = memoryStorage()
+    rememberAdminToken('pa', A, 'a', s)
+    rememberAdminToken('pb', B, 'b', s)
+    expect(ids(s, 'a')).toEqual(['pa'])
+    expect(ids(s, 'b')).toEqual(['pb'])
+    expect(ids(s, null)).toEqual([])
+    expect(storedAdminToken('pa', s, 'b')).toBeNull()
+    expect(storedAdminToken('pa', s, null)).toBeNull()
+    expect(storedAdminToken('pa', s, 'a')).toBe(A)
+  })
+
+  it('kept signed out or before this, are everybody\u2019s, and an account using one leaves it there', () => {
+    const s = memoryStorage()
+    s.setItem('unipoll-admin-links', JSON.stringify({ old: SHARED }))
+    for (const who of ['a', 'b', null, undefined]) expect(storedAdminToken('old', s, who)).toBe(SHARED)
+    rememberAdminToken('old', SHARED, 'a', s)
+    expect(storedAdminToken('old', s, 'b')).toBe(SHARED)
+    expect(s.length).toBe(1)
+  })
+
+  it('forgotten by one account stay with another that kept its own', () => {
+    const s = memoryStorage()
+    rememberAdminToken('p', A, 'a', s)
+    rememberAdminToken('p', A, 'b', s)
+    forgetAdminToken('p', s, 'b')
+    expect(storedAdminToken('p', s, 'b')).toBeNull()
+    expect(storedAdminToken('p', s, 'a')).toBe(A)
+  })
+
+  it('are never dropped for being many', () => {
+    const s = memoryStorage()
+    for (let i = 0; i < 260; i++) rememberAdminToken(`p${i}`, A, null, s)
+    expect(storedAdminToken('p0', s, null)).toBe(A)
+    expect(ids(s, null)).toHaveLength(260)
+  })
+
+  it('do nothing, quietly, with storage blocked', () => {
+    const s = { ...memoryStorage(), getItem: () => { throw new Error('blocked') }, setItem: () => { throw new Error('blocked') } } as unknown as Storage
+    rememberAdminToken('p', A, 'a', s)
+    forgetAdminToken('p', s, 'a')
+    expect(storedAdminTokens(s, 'a')).toEqual([])
   })
 })

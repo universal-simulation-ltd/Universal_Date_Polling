@@ -18,6 +18,7 @@
 // how the app tells whether the server has that yet.
 
 import { shortId } from './api'
+import { accountKey, deviceOwner, type DeviceOwner } from './deviceOwner'
 
 /** 32 characters from a 32-symbol alphabet: 160 random bits. */
 export const ADMIN_TOKEN_LENGTH = 32
@@ -63,16 +64,20 @@ export async function hashAdminToken(token: string): Promise<string> {
 // ---- Kept on this device ----------------------------------------------------
 // So the host can copy their admin link again from the poll page. Only on this
 // device (localStorage), never sent anywhere; clearing the site's data
-// forgets it. Capped so it cannot grow without end.
+// forgets it. No limit on how many: for a poll made without an account this
+// link is the only way to manage it.
+//
+// Signed in, a link is kept for that account and used only while it is here
+// (lib/deviceOwner.ts). The plain key holds the ones kept signed out, or before
+// accounts were told apart: anybody at this browser has those.
 
 const STORE_KEY = 'unipoll-admin-links'
-const STORE_MAX = 200
 
 type Stored = Record<string, string>
 
-function readStore(storage: Pick<Storage, 'getItem'> | undefined): Stored {
+function readStore(storage: Pick<Storage, 'getItem'> | undefined, who: DeviceOwner): Stored {
   try {
-    const raw = storage?.getItem(STORE_KEY)
+    const raw = storage?.getItem(accountKey(STORE_KEY, who))
     const parsed = raw ? JSON.parse(raw) : {}
     return parsed && typeof parsed === 'object' ? (parsed as Stored) : {}
   } catch {
@@ -88,40 +93,61 @@ function defaultStorage(): Storage | undefined {
   }
 }
 
-export function rememberAdminToken(pollId: string, token: string, storage: Storage | undefined = defaultStorage()): void {
+/** Keep a link for `who` (null = everybody here). Ask `deviceOwnerKnown()` for
+ *  it when the work starts: there is no saving before that is known. */
+export function rememberAdminToken(
+  pollId: string, token: string, who: string | null, storage: Storage | undefined = defaultStorage(),
+): void {
   if (!storage || !isAdminToken(token)) return
-  const all = readStore(storage)
+  // One already held is left where it is.
+  if (storedAdminToken(pollId, storage, who) === token) return
+  const all = readStore(storage, who)
   delete all[pollId]
   all[pollId] = token
-  const ids = Object.keys(all)
-  for (const old of ids.slice(0, Math.max(0, ids.length - STORE_MAX))) delete all[old]
   try {
-    storage.setItem(STORE_KEY, JSON.stringify(all))
+    storage.setItem(accountKey(STORE_KEY, who), JSON.stringify(all))
   } catch {
     /* storage full or blocked — the host still has the link they were shown */
   }
 }
 
-export function storedAdminToken(pollId: string, storage: Storage | undefined = defaultStorage()): string | null {
-  const t = readStore(storage)[pollId]
-  return typeof t === 'string' && isAdminToken(t) ? t : null
+const valid = (t: unknown): t is string => typeof t === 'string' && isAdminToken(t)
+
+export function storedAdminToken(
+  pollId: string, storage: Storage | undefined = defaultStorage(), who: DeviceOwner = deviceOwner(),
+): string | null {
+  const own = who ? readStore(storage, who)[pollId] : null
+  if (valid(own)) return own
+  const t = readStore(storage, null)[pollId]
+  return valid(t) ? t : null
 }
 
-/** Every poll whose admin link this device holds, newest remembered last. */
-export function storedAdminTokens(storage: Storage | undefined = defaultStorage()): { id: string; token: string }[] {
-  return Object.entries(readStore(storage))
-    .filter(([, t]) => typeof t === 'string' && isAdminToken(t))
-    .map(([id, token]) => ({ id, token }))
+/** Every poll whose admin link whoever is here holds: everybody's, then their
+ *  own, each newest remembered last. */
+export function storedAdminTokens(
+  storage: Storage | undefined = defaultStorage(), who: DeviceOwner = deviceOwner(),
+): { id: string; token: string; own: boolean }[] {
+  const list = (w: DeviceOwner) => Object.entries(readStore(storage, w))
+    .filter(([, t]) => valid(t))
+    .map(([id, token]) => ({ id, token, own: !!w }))
+  const own = who ? list(who) : []
+  const mine = new Set(own.map((s) => s.id))
+  return [...list(null).filter((s) => !mine.has(s.id)), ...own]
 }
 
-export function forgetAdminToken(pollId: string, storage: Storage | undefined = defaultStorage()): void {
+/** Out of this account's links and everybody's. Another account's own copy stays. */
+export function forgetAdminToken(
+  pollId: string, storage: Storage | undefined = defaultStorage(), who: DeviceOwner = deviceOwner(),
+): void {
   if (!storage) return
-  const all = readStore(storage)
-  if (!(pollId in all)) return
-  delete all[pollId]
-  try {
-    storage.setItem(STORE_KEY, JSON.stringify(all))
-  } catch {
-    /* ignore */
+  for (const w of new Set([who ?? null, null])) {
+    const all = readStore(storage, w)
+    if (!(pollId in all)) continue
+    delete all[pollId]
+    try {
+      storage.setItem(accountKey(STORE_KEY, w), JSON.stringify(all))
+    } catch {
+      /* ignore */
+    }
   }
 }

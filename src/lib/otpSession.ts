@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useUser } from '@unisim/sdk'
 import { supabase } from './supabase'
 import { shouldClearGuestSession } from './authReturn'
@@ -76,6 +76,24 @@ function noteEnding(on: boolean): void {
   } catch { /* as above */ }
 }
 
+// Whether the check below has been made on this page. A link that takes a poll
+// over (an admin link, an emailed one) gives this app a session, and must not be
+// given the one that is about to be ended.
+let settled = false
+const waiting = new Set<() => void>()
+function settle(): void {
+  settled = true
+  for (const fn of [...waiting]) fn()
+}
+
+/** True once the guest session is known to be staying: see above. */
+export function useGuestSessionSettled(): boolean {
+  return useSyncExternalStore(
+    (fn) => { waiting.add(fn); return () => { waiting.delete(fn) } },
+    () => settled,
+  )
+}
+
 /**
  * Sign the guest host out of this app when the SUITE session goes away, or is
  * swapped for another account's (the personal / work switch).
@@ -97,8 +115,12 @@ export function useGuestSessionFollowsSuiteSignOut(): void {
   const previous = useRef<string | null>(null)
 
   useEffect(() => {
-    // Nobody is here yet; that is not the same as nobody.
-    if (loading) return
+    // Nobody is here yet; that is not the same as nobody. A sign-in that cannot
+    // be checked just now (no signal) does not hold a link up for ever.
+    if (loading) {
+      const timer = window.setTimeout(settle, 5000)
+      return () => window.clearTimeout(timer)
+    }
     const next = user?.id ?? null
     const prev = previous.current ?? (next || ending() ? suiteAccount() : null)
     const done = () => {
@@ -106,12 +128,13 @@ export function useGuestSessionFollowsSuiteSignOut(): void {
       // Offline, a session due its refresh reads as nobody: still the same person.
       if (next || previous.current || navigator.onLine) noteSuiteAccount(next)
       previous.current = next
+      settle()
     }
     if (!shouldClearGuestSession(prev, next)) { done(); return }
     // ⚠️ Noted only once the session is really gone. The page doing a switch
     // sees the new account a moment before it reloads, and the reload can cut
     // this off: the page after it must still find that there is one to clear.
     noteEnding(true)
-    void supabase.auth.signOut({ scope: 'local' }).then(({ error }) => { if (!error) done() }, () => {})
+    void supabase.auth.signOut({ scope: 'local' }).then(({ error }) => { if (!error) done() }, () => {}).finally(settle)
   }, [user, loading])
 }

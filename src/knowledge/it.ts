@@ -94,7 +94,7 @@ Se crei un sondaggio senza accedere con il tuo Universal ID, ricevi anche un lin
 - **Se non hai indicato un indirizzo email**, chiunque apra il link può gestire il sondaggio: confermare un orario, modificarlo o eliminarlo. È l’unico modo per gestire il sondaggio da un altro dispositivo. Aprirlo su un altro dispositivo vi sposta il sondaggio, quindi il dispositivo usato prima smette di elencarlo finché non riapri il link lì.
 - **Se hai confermato un indirizzo email**, il sondaggio appartiene a quell’indirizzo, non al link. Il link funziona solo su un dispositivo in cui hai confermato lo stesso indirizzo.
 
-Questo dispositivo ricorda il link e, finché gestisce il sondaggio, dalla pagina del sondaggio puoi copiarlo di nuovo. I nostri server ne conservano solo un’impronta a senso unico (un hash), mai il link stesso.
+Questo dispositivo ricorda il link e, finché gestisce il sondaggio, dalla pagina del sondaggio puoi copiarlo di nuovo. I nostri server ne conservano solo un’impronta a senso unico (un hash), mai il link stesso. Un link che apri o conservi dopo l’accesso con il tuo Universal ID viene usato qui solo mentre quell’account è connesso.
 
 ## Ritrovare i tuoi sondaggi
 
@@ -161,7 +161,7 @@ La prima volta che salvi una risposta, il sondaggio dà a questo dispositivo una
 
 Ogni nome si può usare una sola volta per sondaggio: se qualcuno ha già risposto con il tuo, aggiungi un’iniziale o il cognome. Le risposte salvate prima che esistessero i link di modifica si possono ancora aggiornare scrivendo esattamente lo stesso nome, finché il salvataggio successivo non le lega a quel dispositivo.
 
-Per risparmiarti di riscriverli, questo dispositivo ricorda il nome e l’indirizzo email usati l’ultima volta che hai risposto, e le chiavi delle risposte date qui. Il nome e l’indirizzo email dati dopo l’accesso vengono inseriti solo mentre quell’account è connesso. Tutto resta su questo dispositivo.
+Per risparmiarti di riscriverli, questo dispositivo ricorda il nome e l’indirizzo email usati l’ultima volta che hai risposto, e le chiavi delle risposte date qui. Quello che dai dopo l’accesso con il tuo Universal ID, e le chiavi di quelle risposte, vengono usati solo mentre quell’account è connesso. Tutto resta su questo dispositivo.
 
 ## Lasciare un’email è facoltativo
 

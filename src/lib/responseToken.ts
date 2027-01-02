@@ -17,6 +17,8 @@
 // Answers given before 0284 have no token: they stay updatable by name, and the
 // first save that asks for a token (this app always asks) claims them.
 
+import { accountKey, deviceOwner, type DeviceOwner } from './deviceOwner'
+
 /** Same shape as an admin token: 32 characters of shortId's alphabet. */
 const TOKEN_RE = /^[a-kmnp-z2-9]{32}$/
 
@@ -43,6 +45,10 @@ export function hashWithoutEditToken(hash: string): string {
 // that is the server's key: "Sam" and "sam" are two different answers. More
 // than one name per poll, because a shared family tablet answers for several
 // people. Capped by poll so it cannot grow without end.
+//
+// Signed in, a key is kept for that account and used only while it is here
+// (lib/deviceOwner.ts). The plain storage key holds the ones kept signed out,
+// or before accounts were told apart: anybody at this browser has those.
 
 const STORE_KEY = 'unipoll-response-tokens'
 const STORE_MAX = 200
@@ -57,9 +63,9 @@ function defaultStorage(): Storage | undefined {
   }
 }
 
-function readStore(storage: Pick<Storage, 'getItem'> | undefined): Stored {
+function readStore(storage: Pick<Storage, 'getItem'> | undefined, who: DeviceOwner): Stored {
   try {
-    const raw = storage?.getItem(STORE_KEY)
+    const raw = storage?.getItem(accountKey(STORE_KEY, who))
     const parsed = raw ? JSON.parse(raw) : {}
     return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Stored) : {}
   } catch {
@@ -67,50 +73,105 @@ function readStore(storage: Pick<Storage, 'getItem'> | undefined): Stored {
   }
 }
 
-function writeStore(storage: Storage, all: Stored): void {
+function writeStore(storage: Storage, all: Stored, who: DeviceOwner): void {
   try {
-    storage.setItem(STORE_KEY, JSON.stringify(all))
+    storage.setItem(accountKey(STORE_KEY, who), JSON.stringify(all))
   } catch {
     /* storage full or blocked — the respondent can still copy their edit link */
   }
 }
 
-/** Every token this device holds for one poll, by exact name. */
-export function responseTokens(pollId: string, storage: Storage | undefined = defaultStorage()): Record<string, string> {
-  const forPoll = readStore(storage)[pollId]
-  if (!forPoll || typeof forPoll !== 'object') return {}
+/** Every token whoever is here holds for one poll, by exact name. */
+export function responseTokens(
+  pollId: string, storage: Storage | undefined = defaultStorage(), who: DeviceOwner = deviceOwner(),
+): Record<string, string> {
   const out: Record<string, string> = {}
-  for (const [name, t] of Object.entries(forPoll)) if (typeof t === 'string' && isEditToken(t)) out[name] = t
+  for (const w of who ? [null, who] : [null]) {
+    const forPoll = readStore(storage, w)[pollId]
+    if (!forPoll || typeof forPoll !== 'object') continue
+    for (const [name, t] of Object.entries(forPoll)) if (typeof t === 'string' && isEditToken(t)) out[name] = t
+  }
   return out
 }
 
+/** Keep a key for `who` (null = everybody here). Ask `deviceOwnerKnown()` for
+ *  it when the work starts: there is no saving before that is known. */
 export function rememberResponseToken(
   pollId: string,
   name: string,
   token: string,
+  who: string | null,
   storage: Storage | undefined = defaultStorage(),
 ): void {
   const n = name.trim()
   if (!storage || !n || !isEditToken(token)) return
-  const all = readStore(storage)
+  // One already held is left where it is.
+  if (responseTokens(pollId, storage, who)[n] === token) return
+  const all = readStore(storage, who)
   const forPoll = { ...(all[pollId] ?? {}), [n]: token }
   // Re-insert at the end so the cap drops the polls touched longest ago.
   delete all[pollId]
   all[pollId] = forPoll
   const ids = Object.keys(all)
   for (const old of ids.slice(0, Math.max(0, ids.length - STORE_MAX))) delete all[old]
-  writeStore(storage, all)
+  writeStore(storage, all, who)
 }
 
-export function forgetResponseToken(pollId: string, name: string, storage: Storage | undefined = defaultStorage()): void {
+/** The answer is gone: out of this account's keys and everybody's. */
+export function forgetResponseToken(
+  pollId: string, name: string, storage: Storage | undefined = defaultStorage(), who: DeviceOwner = deviceOwner(),
+): void {
   if (!storage) return
-  const all = readStore(storage)
-  const forPoll = all[pollId]
   const n = name.trim()
-  if (!forPoll || !(n in forPoll)) return
-  delete forPoll[n]
-  if (Object.keys(forPoll).length === 0) delete all[pollId]
-  writeStore(storage, all)
+  for (const w of new Set([who ?? null, null])) {
+    const all = readStore(storage, w)
+    const forPoll = all[pollId]
+    if (!forPoll || !(n in forPoll)) continue
+    delete forPoll[n]
+    if (Object.keys(forPoll).length === 0) delete all[pollId]
+    writeStore(storage, all, w)
+  }
+}
+
+// ---- Already answered -------------------------------------------------------
+// Per poll: the name last used here to save an answer. An answer is protected by
+// its edit token; this mark still matters for answers given BEFORE tokens
+// (migration 0284), which anyone can update by name — it is how the page tells
+// "my own old answer" (saving claims it) from "about to overwrite Sam's".
+// Per account like the tokens above.
+
+const answeredKey = (pollId: string) => `unipoll:answered:${pollId}`
+
+export function answeredName(
+  pollId: string, storage: Storage | undefined = defaultStorage(), who: DeviceOwner = deviceOwner(),
+): string | null {
+  try {
+    return storage?.getItem(accountKey(answeredKey(pollId), who)) ?? storage?.getItem(answeredKey(pollId)) ?? null
+  } catch {
+    return null
+  }
+}
+
+export function keepAnswered(
+  pollId: string, name: string, who: string | null, storage: Storage | undefined = defaultStorage(),
+): void {
+  if (answeredName(pollId, storage, who) === name) return
+  try {
+    storage?.setItem(accountKey(answeredKey(pollId), who), name)
+  } catch {
+    /* storage blocked: the warning just can't remember this browser */
+  }
+}
+
+/** That name's answer is gone. */
+export function forgetAnswered(
+  pollId: string, name: string, storage: Storage | undefined = defaultStorage(), who: DeviceOwner = deviceOwner(),
+): void {
+  try {
+    for (const key of new Set([accountKey(answeredKey(pollId), who), answeredKey(pollId)])) {
+      if (storage?.getItem(key) === name) storage.removeItem(key)
+    }
+  } catch { /* ignore */ }
 }
 
 // ---- Whose name is this? ----------------------------------------------------

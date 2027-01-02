@@ -15,6 +15,8 @@ import type { MyPoll, Poll } from '../lib/types'
 import { phoneApp } from '../native/shell'
 import { useDeferredDelete } from '../native/deferredDelete'
 import { useT } from '../i18n'
+import { useWhoIsHere } from '../hooks/useDeviceOwner'
+import type { DeviceOwner } from '../lib/deviceOwner'
 
 /** From this many active polls the panel folds itself away, and starts folded.
  *  Below it, the list is short enough to just sit there. The point is that this
@@ -88,7 +90,12 @@ export default function MyPolls({ pollBase, suiteClient, otpClient, onDeleted, o
   // Polls whose private admin link this device still holds but that this
   // session no longer hosts (signed out of the suite, which clears the guest
   // session too). They open with the admin link, which hands the poll back.
-  const [device, setDevice] = useState<{ poll: Poll; token: string }[]>([])
+  // Each account has links of its own (lib/adminLink.ts), so the list says whose
+  // it is and is not shown to anybody else. One read before it was known who is
+  // here holds only everybody's.
+  const who = useWhoIsHere()
+  const [held, setDevice] = useState<{ who: DeviceOwner; rows: { poll: Poll; token: string }[] }>({ who: undefined, rows: [] })
+  const device = held.who === undefined || held.who === who ? held.rows : []
   const [copiedAdminId, setCopiedAdminId] = useState<string | null>(null)
 
   const load = useCallback(async () => {
@@ -125,24 +132,26 @@ export default function MyPolls({ pollBase, suiteClient, otpClient, onDeleted, o
   // A poll that no longer exists is forgotten. Skipped while a session's list
   // failed: "not listed" would then mean nothing.
   useEffect(() => {
-    if (!data || failed) { if (!data) setDevice([]); return }
+    if (!data || failed) { if (!data) setDevice({ who, rows: [] }); return }
     const listed = new Set(data.polls.map((p) => p.id))
-    const missing = storedAdminTokens().filter((s) => !listed.has(s.id)).slice(-20)
-    if (missing.length === 0) { setDevice([]); return }
+    const kept = storedAdminTokens(undefined, who).filter((s) => !listed.has(s.id))
+    // The newest of each: one list must not push the other's off.
+    const missing = [...kept.filter((s) => !s.own).slice(-20), ...kept.filter((s) => s.own).slice(-20)]
+    if (missing.length === 0) { setDevice({ who, rows: [] }); return }
     let live = true
     Promise.all(missing.map(async ({ id, token }) => {
       try {
         const poll = await getPoll(id)
-        if (!poll) { forgetAdminToken(id); return null }
+        if (!poll) { forgetAdminToken(id, undefined, who); return null }
         return { poll, token }
       } catch { return null }
     })).then((rows) => {
       if (!live) return
-      setDevice(rows.filter((r): r is { poll: Poll; token: string } => !!r)
-        .sort((a, b) => Date.parse(b.poll.created_at) - Date.parse(a.poll.created_at)))
+      setDevice({ who, rows: rows.filter((r): r is { poll: Poll; token: string } => !!r)
+        .sort((a, b) => Date.parse(b.poll.created_at) - Date.parse(a.poll.created_at)) })
     })
     return () => { live = false }
-  }, [data, failed])
+  }, [data, failed, who])
 
   async function copyAdmin(poll: Poll, token: string) {
     try {
@@ -156,7 +165,7 @@ export default function MyPolls({ pollBase, suiteClient, otpClient, onDeleted, o
 
   function forget(id: string) {
     forgetAdminToken(id)
-    setDevice((d) => d.filter((r) => r.poll.id !== id))
+    setDevice((d) => ({ ...d, rows: d.rows.filter((r) => r.poll.id !== id) }))
   }
 
   async function copy(poll: MyPoll) {
@@ -190,7 +199,7 @@ export default function MyPolls({ pollBase, suiteClient, otpClient, onDeleted, o
     const gone = new Set(settled.flatMap((r) => (r.status === 'fulfilled' ? r.value : [])))
 
     if (gone.size > 0) {
-      for (const id of gone) forgetAdminToken(id)
+      for (const id of gone) forgetAdminToken(id, undefined, who)
       setData((d) => (d ? { polls: d.polls.filter((p) => !gone.has(p.id)), owners: d.owners } : d))
       onDeleted?.()
     }

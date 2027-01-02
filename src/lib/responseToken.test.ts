@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
-  editTokenFromHash, forgetResponseToken, hashWithoutEditToken, isEditToken, nameStatus, rememberResponseToken,
-  responseTokens,
+  answeredName, editTokenFromHash, forgetAnswered, forgetResponseToken, hashWithoutEditToken, isEditToken,
+  keepAnswered, nameStatus, rememberResponseToken, responseTokens,
 } from './responseToken'
 
 function memoryStorage(): Storage {
@@ -39,8 +39,8 @@ describe('edit tokens in a link', () => {
 describe('tokens kept on this device', () => {
   it('are kept per poll and per exact name, and can be forgotten', () => {
     const store = memoryStorage()
-    rememberResponseToken('p1', ' Sam ', T1, store)
-    rememberResponseToken('p1', 'Alex', T2, store)
+    rememberResponseToken('p1', ' Sam ', T1, null, store)
+    rememberResponseToken('p1', 'Alex', T2, null, store)
     expect(responseTokens('p1', store)).toEqual({ Sam: T1, Alex: T2 })
     expect(responseTokens('p2', store)).toEqual({})
     forgetResponseToken('p1', 'Sam', store)
@@ -53,7 +53,7 @@ describe('tokens kept on this device', () => {
     expect(responseTokens('p1', store)).toEqual({})
     store.setItem('unipoll-response-tokens', JSON.stringify({ p1: { Sam: 'short', Alex: T2 } }))
     expect(responseTokens('p1', store)).toEqual({ Alex: T2 })
-    rememberResponseToken('p1', 'Kim', 'not-a-token', store)
+    rememberResponseToken('p1', 'Kim', 'not-a-token', null, store)
     expect(responseTokens('p1', store)).toEqual({ Alex: T2 })
   })
 })
@@ -80,5 +80,46 @@ describe('whose name is this', () => {
   })
   it('other capitals are a different answer on the server, so only "similar"', () => {
     expect(nameStatus('sam', responses, {}, null)).toBe('similar')
+  })
+})
+
+describe('answers kept per account', () => {
+  it('keys are each account\u2019s own; those kept signed out are everybody\u2019s', () => {
+    const store = memoryStorage()
+    rememberResponseToken('p1', 'Sam', T1, null, store)
+    rememberResponseToken('p1', 'Ann', T2, 'a', store)
+    expect(responseTokens('p1', store, 'a')).toEqual({ Sam: T1, Ann: T2 })
+    expect(responseTokens('p1', store, 'b')).toEqual({ Sam: T1 })
+    expect(responseTokens('p1', store, null)).toEqual({ Sam: T1 })
+    rememberResponseToken('p1', 'Sam', T1, 'b', store)
+    forgetResponseToken('p1', 'Ann', store, 'b')
+    expect(responseTokens('p1', store, 'a')).toEqual({ Sam: T1, Ann: T2 })
+  })
+
+  it('and so is the already answered mark', () => {
+    const store = memoryStorage()
+    keepAnswered('p1', 'Sam', null, store)
+    expect(answeredName('p1', store, 'a')).toBe('Sam')
+    keepAnswered('p1', 'Ann', 'a', store)
+    expect(answeredName('p1', store, 'a')).toBe('Ann')
+    expect(answeredName('p1', store, 'b')).toBe('Sam')
+    forgetAnswered('p1', 'Ann', store, 'a')
+    expect(answeredName('p1', store, 'a')).toBe('Sam')
+    expect(answeredName('p1', store, null)).toBe('Sam')
+  })
+})
+
+describe('deviceOwnerKnown', () => {
+  it('waits until it is known, and says who it was then', async () => {
+    vi.resetModules()
+    const { deviceOwnerKnown, setDeviceOwner } = await import('./deviceOwner')
+    let got: string | null | undefined
+    const asked = deviceOwnerKnown().then((who) => { got = who })
+    await Promise.resolve()
+    expect(got).toBeUndefined()
+    setDeviceOwner('a')
+    setDeviceOwner(null)
+    await asked
+    expect(got).toBe('a')
   })
 })

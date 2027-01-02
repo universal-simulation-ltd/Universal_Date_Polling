@@ -94,7 +94,7 @@ If you create a poll without signing in with your Universal ID, you also get a p
 - **If you didn't give an email address**, anyone who opens the link can manage the poll: confirm a time, change it or delete it. It is the only way to manage the poll from another device. Opening it on another device moves the poll there, so the device you used before stops listing it until you open the link there again.
 - **If you confirmed an email address**, the poll belongs to that address, not to the link. The link only works on a device where you have confirmed the same address.
 
-This device remembers the link, and while it manages the poll, the poll page lets you copy it again. Our servers keep only a one-way fingerprint (a hash) of it, never the link itself.
+This device remembers the link, and while it manages the poll, the poll page lets you copy it again. Our servers keep only a one-way fingerprint (a hash) of it, never the link itself. A link you open or keep while signed in with a Universal ID is used here only while that account is signed in.
 
 ## Finding your polls again
 
@@ -161,7 +161,7 @@ When you first save an answer, the poll gives this device a private key to it. O
 
 Each name can only be used once on a poll, so if someone has already answered under yours, add an initial or your surname. Answers saved before edit links existed can still be updated by typing exactly the same name, until the next save locks them to that device.
 
-To save typing, this device remembers the name and email address you last used to answer a poll, and the keys to answers you gave here. Given while signed in, your name and email address are filled in only while that account is signed in. All of it stays on this device.
+To save typing, this device remembers the name and email address you last used to answer a poll, and the keys to answers you gave here. What you give while signed in with a Universal ID, and the keys to those answers, are used only while that account is signed in. All of it stays on this device.
 
 ## Leaving an email address is optional
 
