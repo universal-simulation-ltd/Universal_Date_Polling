@@ -161,7 +161,7 @@ When you first save an answer, the poll gives this device a private key to it. O
 
 Each name can only be used once on a poll, so if someone has already answered under yours, add an initial or your surname. Answers saved before edit links existed can still be updated by typing exactly the same name, until the next save locks them to that device.
 
-To save typing, this device remembers the name and email address you last used to answer a poll, and the keys to answers you gave here. That stays on this device.
+To save typing, this device remembers the name and email address you last used to answer a poll, and the keys to answers you gave here. Given while signed in, your name and email address are filled in only while that account is signed in. All of it stays on this device.
 
 ## Leaving an email address is optional
 

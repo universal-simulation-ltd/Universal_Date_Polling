@@ -161,7 +161,7 @@ Wenn du eine Antwort zum ersten Mal speicherst, erhält dieses Gerät einen priv
 
 Jeder Name kann pro Umfrage nur einmal verwendet werden. Hat schon jemand unter deinem Namen geantwortet, ergänze einen Anfangsbuchstaben oder deinen Nachnamen. Antworten, die vor den Bearbeitungslinks gespeichert wurden, lassen sich weiterhin mit genau demselben Namen aktualisieren, bis das nächste Speichern sie an dieses Gerät bindet.
 
-Damit du nicht alles neu eintippen musst, merkt sich dieses Gerät den Namen und die E-Mail-Adresse deiner letzten Antwort sowie die Schlüssel der hier gegebenen Antworten. Diese Angaben bleiben auf diesem Gerät.
+Damit du nicht alles neu eintippen musst, merkt sich dieses Gerät den Namen und die E-Mail-Adresse deiner letzten Antwort sowie die Schlüssel der hier gegebenen Antworten. Gibst du Namen und E-Mail-Adresse angemeldet an, werden sie nur eingesetzt, solange dieses Konto angemeldet ist. Alle diese Angaben bleiben auf diesem Gerät.
 
 ## Eine E-Mail-Adresse ist freiwillig
 

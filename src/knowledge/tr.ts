@@ -161,7 +161,7 @@ Bir yanıtı ilk kez kaydettiğinizde anket, bu cihaza o yanıt için özel bir 
 
 Her ad bir ankette yalnızca bir kez kullanılabilir; adınızla daha önce yanıt verilmişse bir baş harf veya soyadınızı ekleyiniz. Düzenleme bağlantılarından önce kaydedilen yanıtlar, bir sonraki kayıt onları o cihaza bağlayana kadar tamamen aynı ad yazılarak güncellenebilir.
 
-Yeniden yazmanıza gerek kalmasın diye bu cihaz, son yanıtınızda kullandığınız adı ve e-posta adresini ve burada verdiğiniz yanıtların anahtarlarını hatırlar. Bu bilgiler bu cihazda kalır.
+Yeniden yazmanıza gerek kalmasın diye bu cihaz, son yanıtınızda kullandığınız adı ve e-posta adresini ve burada verdiğiniz yanıtların anahtarlarını hatırlar. Oturum açıkken verilen ad ve e-posta adresi yalnızca o hesabın oturumu açıkken doldurulur. Bu bilgilerin tümü bu cihazda kalır.
 
 ## E-posta bırakmak isteğe bağlıdır
 

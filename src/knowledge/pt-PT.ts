@@ -161,7 +161,7 @@ Da primeira vez que guarda uma resposta, a sondagem entrega a este dispositivo u
 
 Cada nome só pode ser usado uma vez por sondagem; se alguém já respondeu com o seu, acrescente uma inicial ou o apelido. As respostas guardadas antes de existirem as ligações de edição ainda podem ser atualizadas escrevendo exatamente o mesmo nome, até que a gravação seguinte as associe a esse dispositivo.
 
-Para lhe poupar trabalho, este dispositivo lembra o nome e o endereço de e-mail usados na sua última resposta, e as chaves das respostas dadas aqui. Esses dados ficam neste dispositivo.
+Para lhe poupar trabalho, este dispositivo lembra o nome e o endereço de e-mail usados na sua última resposta, e as chaves das respostas dadas aqui. O nome e o endereço de e-mail dados com a sessão iniciada só são preenchidos enquanto essa conta tem a sessão iniciada. Todos esses dados ficam neste dispositivo.
 
 ## Deixar um e-mail é opcional
 

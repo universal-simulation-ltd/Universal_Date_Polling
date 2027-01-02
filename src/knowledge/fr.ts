@@ -161,7 +161,7 @@ La première fois que vous enregistrez une réponse, le sondage remet à cet app
 
 Chaque nom ne peut servir qu’une fois par sondage : si quelqu’un a déjà répondu sous le vôtre, ajoutez une initiale ou votre nom de famille. Les réponses enregistrées avant l’arrivée des liens de modification peuvent encore être mises à jour en tapant exactement le même nom, jusqu’à ce que le prochain enregistrement les lie à cet appareil.
 
-Pour vous éviter de retaper, cet appareil retient le nom et l’adresse e-mail utilisés lors de votre dernière réponse, ainsi que les clés des réponses données ici. Ces informations restent sur cet appareil.
+Pour vous éviter de retaper, cet appareil retient le nom et l’adresse e-mail utilisés lors de votre dernière réponse, ainsi que les clés des réponses données ici. Le nom et l’adresse e-mail donnés en étant connecté ne sont remplis que lorsque ce compte est connecté. Toutes ces informations restent sur cet appareil.
 
 ## Laisser une adresse e-mail est facultatif
 

@@ -161,7 +161,7 @@ La prima volta che salvi una risposta, il sondaggio dà a questo dispositivo una
 
 Ogni nome si può usare una sola volta per sondaggio: se qualcuno ha già risposto con il tuo, aggiungi un’iniziale o il cognome. Le risposte salvate prima che esistessero i link di modifica si possono ancora aggiornare scrivendo esattamente lo stesso nome, finché il salvataggio successivo non le lega a quel dispositivo.
 
-Per risparmiarti di riscriverli, questo dispositivo ricorda il nome e l’indirizzo email usati l’ultima volta che hai risposto, e le chiavi delle risposte date qui. Restano su questo dispositivo.
+Per risparmiarti di riscriverli, questo dispositivo ricorda il nome e l’indirizzo email usati l’ultima volta che hai risposto, e le chiavi delle risposte date qui. Il nome e l’indirizzo email dati dopo l’accesso vengono inseriti solo mentre quell’account è connesso. Tutto resta su questo dispositivo.
 
 ## Lasciare un’email è facoltativo
 

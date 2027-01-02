@@ -161,7 +161,7 @@ La primera vez que guardas una respuesta, la encuesta entrega a este dispositivo
 
 Cada nombre solo puede usarse una vez por encuesta, así que si alguien ya respondió con el tuyo, añade una inicial o tu apellido. Las respuestas guardadas antes de que existieran los enlaces de edición aún pueden actualizarse escribiendo exactamente el mismo nombre, hasta que el siguiente guardado las vincule a ese dispositivo.
 
-Para ahorrarte escribir, este dispositivo recuerda el nombre y el correo que usaste la última vez que respondiste, y las claves de las respuestas que diste aquí. Esos datos se quedan en este dispositivo.
+Para ahorrarte escribir, este dispositivo recuerda el nombre y el correo que usaste la última vez que respondiste, y las claves de las respuestas que diste aquí. Si los das con la sesión iniciada, tu nombre y tu correo solo se rellenan mientras esa cuenta tiene la sesión iniciada. Todos esos datos se quedan en este dispositivo.
 
 ## Dejar un correo es opcional
 

@@ -9,6 +9,7 @@ import App from './App'
 import { I18nRoot } from './i18n'
 import { UsageTracker } from '@unisim/sdk'
 import { SUITE_SUPABASE_URL, SUITE_SUPABASE_ANON } from './lib/supabase'
+import { useDeviceOwner } from './hooks/useDeviceOwner'
 import { useGuestSessionFollowsSuiteSignOut } from './lib/otpSession'
 import { installBack } from './native/back'
 import './index.css'
@@ -63,6 +64,8 @@ const universalConfig = {
  *  session. See `lib/otpSession.ts`. */
 function GuestSessionSync() {
   useGuestSessionFollowsSuiteSignOut()
+  // Whose name and email address are filled in (lib/keptDetails.ts).
+  useDeviceOwner()
   return null
 }
 

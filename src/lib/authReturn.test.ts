@@ -48,7 +48,12 @@ describe('shouldClearGuestSession', () => {
     expect(shouldClearGuestSession('user-1', 'user-1')).toBe(false)
   })
 
-  it('does not clear when one suite account replaces another', () => {
-    expect(shouldClearGuestSession('user-1', 'user-2')).toBe(false)
+  // This used to expect `false`. It was written when one suite account could
+  // only replace another by signing out first, which clears the guest session
+  // anyway. Since the personal / work switch (SDK 0.331) the two change places
+  // directly, and the polls and address one of them hosted under by email code
+  // were left open to the other.
+  it('clears when one suite account replaces another', () => {
+    expect(shouldClearGuestSession('user-1', 'user-2')).toBe(true)
   })
 })

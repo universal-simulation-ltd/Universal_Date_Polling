@@ -4,6 +4,8 @@ import { phoneApp } from '../native/shell'
 import { openConsentWindow } from '../native/calendarReturn'
 import { Chip, Radio, useLeaveWarning, useRevealOnOpen, useTwoStepDue, useUser, useUniversal, ValueChip } from '@unisim/sdk'
 import type { Availability, Poll, PollBranding, PollResponse, Slot } from '../lib/types'
+import { onDeviceOwner } from '../lib/deviceOwner'
+import { EMAIL_KEY, NAME_KEY, keepDetail, keptDetail } from '../lib/keptDetails'
 import { bookSlot, BookingError, cancelBooking, claimPoll, currentUser, deleteResponse, getPoll, getPollResilient, getRespondentEmails, getResponses, notifyPollHost, notifyRespondents, redeemManageLink, requestManageLink, responseNameForToken, saveResponseEmail, setFinalSlot, signOut, startGuestSession, submitResponse } from '../lib/api'
 import { editTokenFromHash, forgetResponseToken, hashWithoutEditToken, nameStatus, rememberResponseToken, responseTokens } from '../lib/responseToken'
 import { adminTokenFromHash, hashWithoutAdminToken, rememberAdminToken, storedAdminToken } from '../lib/adminLink'
@@ -40,7 +42,6 @@ import { getT } from '../i18n/runtime'
 
 type Load = 'loading' | 'ready' | 'notfound' | 'error'
 
-const NAME_KEY = 'unipoll:name'
 /** Per poll: the name THIS browser last saved an answer under. Answers are
  *  keyed by (poll, name) on the server. Since migration 0284 an answer is
  *  protected by its edit token (responseToken.ts); this marker still matters
@@ -56,7 +57,6 @@ function readAnswered(pollId: string): string | null {
     return null
   }
 }
-const EMAIL_KEY = 'unipoll:email'
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 
 /** The host's "email respondents the confirmed time" action, tracked per page
@@ -97,8 +97,22 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   const colorMode = useThemeStore((s) => s.effective)
   const [poll, setPoll] = useState<Poll | null>(null)
   const [responses, setResponses] = useState<PollResponse[]>([])
-  const [name, setName] = useState(() => localStorage.getItem(NAME_KEY) ?? '')
-  const [email, setEmail] = useState(() => localStorage.getItem(EMAIL_KEY) ?? '')
+  const [name, setName] = useState(() => keptDetail(NAME_KEY))
+  const [email, setEmail] = useState(() => keptDetail(EMAIL_KEY))
+  // Filled in for whoever is here: again once it is known who that is, and if
+  // they change. What somebody has typed is left alone.
+  const filledIn = useRef({ name, email })
+  useEffect(() => {
+    const fill = () => {
+      const was = filledIn.current
+      const now = { name: keptDetail(NAME_KEY), email: keptDetail(EMAIL_KEY) }
+      filledIn.current = now
+      setName((v) => (v === was.name ? now.name : v))
+      setEmail((v) => (v === was.email ? now.email : v))
+    }
+    fill()
+    return onDeviceOwner(fill)
+  }, [])
   const [notifyState, setNotifyState] = useState<NotifyState>({ status: 'idle' })
   const [mine, setMine] = useState<Record<string, Availability | undefined>>({})
   // Choices made since the last save, and which saved answer is in the form
@@ -462,7 +476,7 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
         rememberResponseToken(poll.id, name, token)
         setTokens(responseTokens(poll.id))
       }
-      localStorage.setItem(NAME_KEY, name.trim())
+      keepDetail(NAME_KEY, name.trim())
       try {
         localStorage.setItem(answeredKey(poll.id), name.trim())
       } catch {
@@ -475,7 +489,7 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
       // "your response wasn't saved" — it was — so it gets its own message.
       try {
         await saveResponseEmail(poll.id, name, email, token ?? myToken)
-        localStorage.setItem(EMAIL_KEY, email.trim())
+        keepDetail(EMAIL_KEY, email.trim())
       } catch (e) {
         // Say WHY. This was a bare `catch {}`, and it swallowed the reason for
         // the whole life of migration 0115: every save failed with a privilege
@@ -598,8 +612,8 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
     setBooking({ status: 'booking' })
     try {
       const res = await bookSlot(poll.id, slotId, name, email)
-      localStorage.setItem(NAME_KEY, name.trim())
-      localStorage.setItem(EMAIL_KEY, email.trim())
+      keepDetail(NAME_KEY, name.trim())
+      keepDetail(EMAIL_KEY, email.trim())
       setPoll({ ...poll, final_slot_id: slotId, final_notified_slot_id: res.invitee ? slotId : poll.final_notified_slot_id })
       setBooking({ status: 'booked', viaCalendar: res.viaCalendar, emailed: res.invitee })
       // Pull the response row back so the banner can say who booked it rather

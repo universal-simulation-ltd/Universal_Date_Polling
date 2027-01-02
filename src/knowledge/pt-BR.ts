@@ -161,7 +161,7 @@ Na primeira vez que você salva uma resposta, a enquete entrega a este dispositi
 
 Cada nome só pode ser usado uma vez por enquete; se alguém já respondeu com o seu, acrescente uma inicial ou seu sobrenome. Respostas salvas antes de existirem os links de edição ainda podem ser atualizadas digitando exatamente o mesmo nome, até que o próximo salvamento as vincule àquele dispositivo.
 
-Para poupar digitação, este dispositivo lembra o nome e o e-mail usados na sua última resposta, e as chaves das respostas dadas aqui. Esses dados ficam neste dispositivo.
+Para poupar digitação, este dispositivo lembra o nome e o e-mail usados na sua última resposta, e as chaves das respostas dadas aqui. O nome e o e-mail informados com a sessão iniciada só são preenchidos enquanto essa conta está conectada. Todos esses dados ficam neste dispositivo.
 
 ## Deixar um e-mail é opcional
 

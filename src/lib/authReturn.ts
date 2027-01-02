@@ -51,12 +51,14 @@ export function isOwnEmailLinkReturn(params: Record<string, string>): boolean {
  * Should the guest host's own session be cleared, given how the SUITE session
  * just changed?
  *
- * Yes only when a suite session existed and has now gone: that is the navbar's
- * "Sign out", and it used to leave this app's separate guest session in place,
- * so the page kept naming the account the user had just signed out of. A page
+ * Yes when a suite session existed and is not the one here now. Gone: that is
+ * the navbar's "Sign out", and it used to leave this app's separate guest
+ * session in place, so the page kept naming the account the user had just
+ * signed out of. Replaced: that is the personal / work switch, where the email
+ * address one account hosted under is not the other's to use. A page
  * that never had a suite session (`prev` null) must not be touched — plenty of
  * guest hosts never sign into the suite at all.
  */
 export function shouldClearGuestSession(prev: string | null, next: string | null): boolean {
-  return Boolean(prev) && !next
+  return Boolean(prev) && prev !== next
 }

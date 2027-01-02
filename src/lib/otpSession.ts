@@ -47,8 +47,23 @@ export function useOtpUser(): GuestUser | null | undefined {
   return user
 }
 
+// The suite account last seen in this app. A switch reloads the page, so the
+// account it came from is only known from here.
+const SUITE_KEY = 'unipoll:suite-account'
+
+function suiteAccount(): string | null {
+  try { return localStorage.getItem(SUITE_KEY) } catch { return null }
+}
+function noteSuiteAccount(uid: string | null): void {
+  try {
+    if (uid) localStorage.setItem(SUITE_KEY, uid)
+    else localStorage.removeItem(SUITE_KEY)
+  } catch { /* storage blocked: only a change within the page is seen */ }
+}
+
 /**
- * Sign the guest host out of this app when the SUITE session goes away.
+ * Sign the guest host out of this app when the SUITE session goes away, or is
+ * swapped for another account's (the personal / work switch).
  *
  * The navbar's "Sign out" is the SDK's, and it only clears the suite client —
  * this app's separate guest session survived it, which is why signing out and
@@ -57,16 +72,29 @@ export function useOtpUser(): GuestUser | null | undefined {
  * Mounted once, in App. Deliberately one-directional: signing out of this app's
  * guest session does NOT touch the suite session, which belongs to every other
  * suite app on the domain too.
+ *
+ * ⚠️ `scope: 'local'`, never the default (global). The address somebody hosts
+ * under is often their Universal ID's too, so a global sign-out here would end
+ * the account they have just switched away from, on all their devices.
  */
 export function useGuestSessionFollowsSuiteSignOut(): void {
-  const { user } = useUser()
+  const { user, loading } = useUser()
   const previous = useRef<string | null>(null)
 
   useEffect(() => {
+    // Nobody is here yet; that is not the same as nobody.
+    if (loading) return
     const next = user?.id ?? null
-    if (shouldClearGuestSession(previous.current, next)) {
-      void supabase.auth.signOut()
+    const prev = previous.current ?? (next ? suiteAccount() : null)
+    const done = () => {
+      // Offline, a session due its refresh reads as nobody: still the same person.
+      if (next || previous.current || navigator.onLine) noteSuiteAccount(next)
+      previous.current = next
     }
-    previous.current = next
-  }, [user])
+    if (!shouldClearGuestSession(prev, next)) { done(); return }
+    // ⚠️ Noted only once the session is really gone. The page doing a switch
+    // sees the new account a moment before it reloads, and the reload can cut
+    // this off: the page after it must still find that there is one to clear.
+    void supabase.auth.signOut({ scope: 'local' }).then(({ error }) => { if (!error) done() }, () => {})
+  }, [user, loading])
 }

@@ -148,8 +148,10 @@ export async function currentUser(): Promise<{ id: string; email: string | null 
   return data.user ? { id: data.user.id, email: data.user.email ?? null } : null
 }
 
+/** This app's guest session only. `local`: the default, global, would also end
+ *  the same person's Universal ID sign-in, here and on their other devices. */
 export async function signOut(): Promise<void> {
-  await supabase.auth.signOut()
+  await supabase.auth.signOut({ scope: 'local' })
 }
 
 // ---- Polls -----------------------------------------------------------------
