@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { askConfirm } from '../native/parts'
 import { phoneApp } from '../native/shell'
 import { openConsentWindow } from '../native/calendarReturn'
-import { Chip, Radio, useRevealOnOpen, useTwoStepDue, useUser, useUniversal, ValueChip } from '@unisim/sdk'
+import { Chip, Radio, useLeaveWarning, useRevealOnOpen, useTwoStepDue, useUser, useUniversal, ValueChip } from '@unisim/sdk'
 import type { Availability, Poll, PollBranding, PollResponse, Slot } from '../lib/types'
 import { bookSlot, BookingError, cancelBooking, claimPoll, currentUser, deleteResponse, getPoll, getPollResilient, getRespondentEmails, getResponses, notifyPollHost, notifyRespondents, redeemManageLink, requestManageLink, responseNameForToken, saveResponseEmail, setFinalSlot, signOut, startGuestSession, submitResponse } from '../lib/api'
 import { editTokenFromHash, forgetResponseToken, hashWithoutEditToken, nameStatus, rememberResponseToken, responseTokens } from '../lib/responseToken'
@@ -104,6 +104,7 @@ export default function PollPage({ id, pollBase }: { id: string; pollBase: strin
   // Choices made since the last save, and which saved answer is in the form
   // (see the pre-fill effect).
   const dirtyRef = useRef(false)
+  useLeaveWarning(() => dirtyRef.current)
   const prefilledRef = useRef('')
   const [saving, setSaving] = useState(false)
   const [savedAt, setSavedAt] = useState<number | null>(null)

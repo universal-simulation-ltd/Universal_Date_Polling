@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNod
 import { phoneApp } from '../native/shell'
 import { openConsentWindow, type ConsentWindow } from '../native/calendarReturn'
 import { useT, getT } from '../i18n'
-import { Chip, SignInDialog, useFileDrop, useRevealOnOpen, useOrg, useOrgBranding, useSubscription, useTwoStepDue, useUniversal, useUser } from '@unisim/sdk'
+import { Chip, SignInDialog, useFileDrop, useLeaveWarning, useRevealOnOpen, useOrg, useOrgBranding, useSubscription, useTwoStepDue, useUniversal, useUser } from '@unisim/sdk'
 import type { NewPoll, Poll, PollBranding, PollMode, Slot, Theme } from '../lib/types'
 import { isHexTheme, THEMES } from '../lib/types'
 import { hexOfTheme, themeAttr, themeVars } from '../lib/theme'
@@ -747,6 +747,16 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
     title: string; timezone: string; view: SlotView | null; slots: Slot[]; location: string
     theme: Theme; bookingMode: boolean; validityDays: number | null; notifyOnResponse: boolean
   } | null>(null)
+
+  // A poll half made, or half changed: asked about before the tab closes, and
+  // before switching between a personal and a work account (a reload).
+  const was = beforeEditRef.current
+  useLeaveWarning(
+    phase !== 'done' &&
+      (editingId && was
+        ? title !== was.title || location !== was.location || JSON.stringify(slots) !== JSON.stringify(was.slots)
+        : !!title.trim() || !!location.trim() || slots.length > 0 || !!logoFile),
+  )
 
   // Keep "the host is changing the times" alive while they actually are. The
   // server lets it lapse after EDIT_WINDOW_MS so an abandoned tab can't lock
