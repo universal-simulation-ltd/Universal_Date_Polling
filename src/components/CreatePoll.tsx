@@ -751,11 +751,14 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
   // A poll half made, or half changed: asked about before the tab closes, and
   // before switching between a personal and a work account (a reload).
   const was = beforeEditRef.current
+  // What the form opened with: empty, or an earlier poll run again.
+  const [start, setStart] = useState<{ title: string; location: string; slots: Slot[] }>({ title: '', location: '', slots: [] })
   useLeaveWarning(
     phase !== 'done' &&
       (editingId && was
         ? title !== was.title || location !== was.location || JSON.stringify(slots) !== JSON.stringify(was.slots)
-        : !!title.trim() || !!location.trim() || slots.length > 0 || !!logoFile),
+        : title.trim() !== start.title.trim() || location.trim() !== start.location.trim() ||
+          JSON.stringify(slots) !== JSON.stringify(start.slots) || !!logoFile),
   )
 
   // Keep "the host is changing the times" alive while they actually are. The
@@ -829,6 +832,7 @@ export default function CreatePoll({ pollBase }: { pollBase: string }) {
     const next = againSlots(poll, () => shortId(6))
     setTitle(poll.title)
     setLocation(poll.location ?? '')
+    setStart({ title: poll.title, location: poll.location ?? '', slots: next })
     setTimezone(poll.timezone)
     setView(poll.mode === 'days' ? 'days' : slotViewDefault === 'calendar' ? 'calendar' : 'form')
     setSlots(next)
