@@ -11,6 +11,7 @@
 import { useEffect, useRef } from 'react'
 import { Capacitor } from '@capacitor/core'
 import { App } from '@capacitor/app'
+import { closeTopOverlay } from '@unisim/sdk'
 
 type Handler = () => void
 
@@ -27,6 +28,7 @@ export function installBack(): void {
   })
   if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() !== 'android') return
   void App.addListener('backButton', ({ canGoBack }) => {
+    if (closeTopOverlay()) return // an SDK menu or dialog (the sign-in box) opens over any page
     if (dispatchBack()) return
     if (canGoBack) window.history.back()
     else void App.minimizeApp()
